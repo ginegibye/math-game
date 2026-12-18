@@ -294,7 +294,7 @@
       border: 3px solid #cbd5e1;
       border-radius: 18px;
       padding: 18px 12px;
-      font-size: clamp(1.25rem, 4.2vw, 1.65rem);
+      font-size: clamp(1.2rem, 4vw, 1.6rem);
       font-weight: 900;
       color: var(--text-main);
       cursor: pointer;
@@ -627,6 +627,7 @@
       const STORAGE_KEY = 'math_quiz_mvp_v1';
       const TOTAL_QUESTIONS = 10;
 
+      // 小一國語課本常見詞彙庫（48 詞）
       const WORD_BANK = [
         { word: '蘋果', zhuyin: 'ㄆㄧㄥˊ ㄍㄨㄛˇ' },
         { word: '太陽', zhuyin: 'ㄊㄞˋ ㄧㄤˊ' },
@@ -651,7 +652,31 @@
         { word: '火車', zhuyin: 'ㄏㄨㄛˇ ㄔㄜ' },
         { word: '蛋糕', zhuyin: 'ㄉㄢˋ ㄍㄠ' },
         { word: '鉛筆', zhuyin: 'ㄑㄧㄢ ㄅㄧˇ' },
-        { word: '公園', zhuyin: 'ㄍㄨㄥ ㄩㄢˊ' }
+        { word: '公園', zhuyin: 'ㄍㄨㄥ ㄩㄢˊ' },
+        { word: '上學', zhuyin: 'ㄕㄤˋ ㄒㄩㄝˊ' },
+        { word: '放學', zhuyin: 'ㄈㄤˋ ㄒㄩㄝˊ' },
+        { word: '操場', zhuyin: 'ㄘㄠ ㄔㄤˇ' },
+        { word: '黑板', zhuyin: 'ㄏㄟ ㄅㄢˇ' },
+        { word: '課本', zhuyin: 'ㄎㄜˋ ㄅㄣˇ' },
+        { word: '橡皮擦', zhuyin: 'ㄒㄧㄤˋ ㄆㄧˊ ㄘㄚ' },
+        { word: '喝水', zhuyin: 'ㄏㄜ ㄕㄨㄟˇ' },
+        { word: '洗手', zhuyin: 'ㄒㄧˇ ㄕㄡˇ' },
+        { word: '刷牙', zhuyin: 'ㄕㄨㄚ ㄧㄚˊ' },
+        { word: '睡覺', zhuyin: 'ㄕㄨㄟˋ ㄐㄧㄠˋ' },
+        { word: '蝴蝶', zhuyin: 'ㄏㄨˊ ㄉㄧㄝˊ' },
+        { word: '蝸牛', zhuyin: 'ㄨㄛ ㄋㄧㄡˊ' },
+        { word: '青蛙', zhuyin: 'ㄑㄧㄥ ㄨㄚ' },
+        { word: '公車', zhuyin: 'ㄍㄨㄥ ㄔㄜ' },
+        { word: '紅綠燈', zhuyin: 'ㄏㄨㄥˊ ㄌㄩˋ ㄉㄥ' },
+        { word: '吹風', zhuyin: 'ㄔㄨㄟ ㄈㄥ' },
+        { word: '散步', zhuyin: 'ㄙㄢˋ ㄅㄨˋ' },
+        { word: '唱歌', zhuyin: 'ㄔㄤˋ ㄍㄜ' },
+        { word: '跳舞', zhuyin: 'ㄊㄧㄠˋ ㄨˇ' },
+        { word: '畫畫', zhuyin: 'ㄏㄨㄚˋ ㄏㄨㄚˋ' },
+        { word: '白雲', zhuyin: 'ㄅㄞˊ ㄩㄣˊ' },
+        { word: '大海', zhuyin: 'ㄉㄚˋ ㄏㄞˇ' },
+        { word: '山坡', zhuyin: 'ㄕㄢ ㄆㄛ' },
+        { word: '草莓', zhuyin: 'ㄘㄠˇ ㄇㄟˊ' }
       ];
 
       let state = {
@@ -661,6 +686,7 @@
         combo: 0,
         currentInput: '',
         isLocked: false,
+        wordDeck: [],
         question: { html: '', plain: '', answer: '', choices: [], speakText: '', isUnit: false, isWord: false },
         record: { totalStars: 0, bestAccuracy: 0, milestonesPlayed: [] }
       };
@@ -920,15 +946,76 @@
 
       function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
-      function generateWordQuestion() {
-        const target = WORD_BANK[randInt(0, WORD_BANK.length - 1)];
-        const pool = WORD_BANK.filter(item => item.zhuyin !== target.zhuyin);
-        const distractors = [];
-        while (distractors.length < 3) {
-          const pick = pool[randInt(0, pool.length - 1)];
-          if (!distractors.some(d => d.zhuyin === pick.zhuyin)) distractors.push(pick);
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = randInt(0, i);
+          [copy[i], copy[j]] = [copy[j], copy[i]];
         }
-        const choices = [target, ...distractors].sort(() => Math.random() - 0.5);
+        return copy;
+      }
+
+      // 產生易混淆的注音干擾選項
+      function buildConfusingChoices(targetZhuyin) {
+        const tones = ['', 'ˊ', 'ˇ', 'ˋ', '˙'];
+        const swaps = [
+          ['ㄓ', 'ㄗ'], ['ㄔ', 'ㄘ'], ['ㄕ', 'ㄙ'],
+          ['ㄣ', 'ㄥ'], ['ㄢ', 'ㄤ'],
+          ['ㄅ', 'ㄆ'], ['ㄉ', 'ㄊ'], ['ㄍ', 'ㄎ'], ['ㄐ', 'ㄑ']
+        ];
+        const syllables = targetZhuyin.split(' ');
+        const candidates = new Set();
+
+        // 1. 變換其中一個字的聲調
+        for (let idx = 0; idx < syllables.length; idx++) {
+          const syl = syllables[idx];
+          const base = syl.replace(/[ˊˇˋ˙]/g, '');
+          tones.forEach(t => {
+            const nextSyl = t === '˙' ? '˙' + base : base + t;
+            const next = syllables.slice();
+            next[idx] = nextSyl;
+            const joined = next.join(' ');
+            if (joined !== targetZhuyin) candidates.add(joined);
+          });
+        }
+
+        // 2. 替換捲舌/平舌、鼻音、相近聲母
+        for (let idx = 0; idx < syllables.length; idx++) {
+          swaps.forEach(([a, b]) => {
+            if (syllables[idx].includes(a)) {
+              const next = syllables.slice();
+              next[idx] = next[idx].replace(a, b);
+              const joined = next.join(' ');
+              if (joined !== targetZhuyin) candidates.add(joined);
+            }
+            if (syllables[idx].includes(b)) {
+              const next = syllables.slice();
+              next[idx] = next[idx].replace(b, a);
+              const joined = next.join(' ');
+              if (joined !== targetZhuyin) candidates.add(joined);
+            }
+          });
+        }
+
+        const distractors = shuffle(Array.from(candidates)).slice(0, 3);
+
+        // 3. 若不足 3 個，從詞彙庫補齊
+        if (distractors.length < 3) {
+          const fallback = shuffle(WORD_BANK.map(w => w.zhuyin).filter(z => z !== targetZhuyin && !distractors.includes(z)));
+          while (distractors.length < 3 && fallback.length > 0) {
+            distractors.push(fallback.pop());
+          }
+        }
+
+        return shuffle([targetZhuyin, ...distractors]);
+      }
+
+      function generateWordQuestion() {
+        if (state.wordDeck.length === 0) {
+          state.wordDeck = shuffle(WORD_BANK);
+        }
+        const target = state.wordDeck.pop();
+        const choices = buildConfusingChoices(target.zhuyin);
         return {
           html: target.word,
           plain: `${target.word}（${target.zhuyin}）`,
@@ -996,14 +1083,14 @@
           choicesGrid.classList.add('active');
           speakBtn.style.display = 'inline-flex';
           bopomofoHint.style.display = 'block';
-          bopomofoHint.textContent = '請選出這個詞彙正確的注音';
+          bopomofoHint.textContent = '仔細看聲調與捲舌音，選出正確的注音';
           choicesGrid.innerHTML = '';
-          state.question.choices.forEach(item => {
+          state.question.choices.forEach(zhuyin => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'choice-btn';
-            btn.textContent = item.zhuyin;
-            btn.addEventListener('click', () => evaluateAnswer(item.zhuyin, btn));
+            btn.textContent = zhuyin;
+            btn.addEventListener('click', () => evaluateAnswer(zhuyin, btn));
             choicesGrid.appendChild(btn);
           });
         } else {
@@ -1019,6 +1106,9 @@
 
       function startNewRound() {
         state.currentQIndex = 0; state.correctCount = 0; state.combo = 0;
+        if (state.mode === 'bopomofo') {
+          state.wordDeck = shuffle(WORD_BANK);
+        }
         gameArea.style.display = ''; summaryArea.style.display = 'none';
         generateQuestion();
       }
