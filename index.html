@@ -3414,6 +3414,10 @@
         if (state.isLocked || state.question.type !== 'draw') return;
         const res = evaluateDrawingSimilarity();
         if (res.score >= 72) {
+          const titleEl = document.getElementById('drawTitleDisplay');
+          if (titleEl && state.question.drawTarget) {
+            titleEl.innerHTML = `答案揭曉：<span style="font-size:1.85rem;">${state.question.drawTarget.title}</span>`;
+          }
           evaluateAnswer('PASS_DRAW', null);
         } else {
           playSound('gentle');
@@ -3541,9 +3545,10 @@
           };
         } else if (m === 'g3_draw') {
           const item = drawFromDeck('g3_draw', DRAW_CHALLENGES);
+          const cleanTitle = item.title.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').trim();
           state.question = {
             type: 'draw',
-            html: `<div class="quiz-mode"><div><span class="quiz-tag">AI 塗鴉挑戰</span></div><div style="font-size:1.35rem;font-weight:900;color:#0284c7;margin:4px 0;">題目：${item.title}</div><div>${item.desc}</div></div>`,
+            html: `<div class="quiz-mode"><div><span class="quiz-tag">AI 塗鴉挑戰</span></div><div id="drawTitleDisplay" style="font-size:1.35rem;font-weight:900;color:#0284c7;margin:4px 0;">題目：${cleanTitle} ❓</div><div>${item.desc}</div></div>`,
             plain: item.title,
             answer: 'PASS_DRAW',
             choices: [],
