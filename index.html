@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>數學快問快答＆ㄅㄆㄇ詞彙練習</title>
+  <title>一年級＆三年級 快樂學習大挑戰</title>
   <style>
     :root {
       --bg-color: #f0f9ff;
       --card-bg: #ffffff;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
+      --g1-color: #f97316;
+      --g1-bg: #fff7ed;
+      --g3-color: #0284c7;
+      --g3-bg: #f0f9ff;
       --accent: #f59e0b;
       --success: #10b981;
       --soft-warn: #6366f1;
@@ -17,8 +21,8 @@
       --text-muted: #64748b;
       --key-bg: #f1f5f9;
       --key-active: #e2e8f0;
-      --radius: 20px;
-      --shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      --radius: 22px;
+      --shadow: 0 12px 30px -5px rgba(30, 41, 59, 0.1), 0 8px 12px -6px rgba(0, 0, 0, 0.05);
     }
 
     * {
@@ -30,7 +34,7 @@
 
     body {
       margin: 0;
-      padding: 16px;
+      padding: 14px;
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
       background-color: var(--bg-color);
       background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px);
@@ -42,20 +46,76 @@
       align-items: center;
       justify-content: center;
       overflow-x: hidden;
+      transition: background-color 0.3s ease;
+    }
+
+    body.grade-1 {
+      --bg-color: #fffbeb;
+      --primary: #f97316;
+      --primary-hover: #ea580c;
+      background-image: radial-gradient(#fde68a 1.5px, transparent 1.5px);
+    }
+
+    body.grade-3 {
+      --bg-color: #f0f9ff;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px);
     }
 
     .app-container {
       width: 100%;
-      max-width: 600px;
+      max-width: 680px;
       background: var(--card-bg);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 20px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       position: relative;
       z-index: 1;
+      border: 3px solid rgba(255,255,255,0.8);
+    }
+
+    /* 頂部年級分頁切換 */
+    .grade-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 18px;
+    }
+
+    .grade-tab {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-muted);
+      background: transparent;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .grade-tab.active[data-grade="g1"] {
+      background: linear-gradient(135deg, #fb923c, #f97316);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .grade-tab.active[data-grade="g3"] {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      transform: translateY(-1px);
     }
 
     .header {
@@ -63,12 +123,12 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .title {
-      font-size: 1.25rem;
-      font-weight: 800;
+      font-size: 1.15rem;
+      font-weight: 900;
       color: var(--primary);
       margin: 0;
       display: flex;
@@ -80,7 +140,7 @@
       display: flex;
       gap: 8px;
       font-size: 0.9rem;
-      font-weight: 700;
+      font-weight: 800;
       flex-wrap: wrap;
       align-items: center;
     }
@@ -88,7 +148,7 @@
     .stat-pill {
       background: #fef3c7;
       color: #b45309;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       display: flex;
       align-items: center;
@@ -100,14 +160,33 @@
       color: #0369a1;
     }
 
+    .stat-pill.next-goal {
+      background: #f3e8ff;
+      color: #7e22ce;
+      font-size: 0.82rem;
+    }
+
+    /* 模式按鈕區 */
     .mode-selector {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
 
-    @media (min-width: 560px) {
-      .mode-selector { grid-template-columns: repeat(5, 1fr); }
+    .mode-selector.cols-5 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mode-selector.cols-5 .mode-btn:last-child {
+      grid-column: span 2;
+    }
+
+    @media (min-width: 580px) {
+      .mode-selector.cols-5 {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .mode-selector.cols-5 .mode-btn:last-child {
+        grid-column: auto;
+      }
     }
 
     .mode-btn {
@@ -115,9 +194,9 @@
       background: #f8fafc;
       color: var(--text-muted);
       border-radius: 14px;
-      padding: 9px 6px;
+      padding: 10px 6px;
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       transition: all 0.15s ease;
       line-height: 1.3;
@@ -125,19 +204,19 @@
 
     .mode-btn.active {
       border-color: var(--primary);
-      background: #eff6ff;
+      background: color-mix(in srgb, var(--primary) 10%, white);
       color: var(--primary);
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 22%, transparent);
     }
 
-    .game-area { display: flex; flex-direction: column; gap: 14px; }
+    .game-area { display: flex; flex-direction: column; gap: 13px; }
 
     .progress-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-muted);
     }
 
@@ -159,33 +238,190 @@
       background: #f8fafc;
       border: 3px solid #e2e8f0;
       border-radius: 18px;
-      padding: 22px 14px;
+      padding: 18px 14px;
       text-align: center;
-      min-height: 165px;
+      min-height: 190px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .question-text {
-      font-size: clamp(2rem, 7.5vw, 3rem);
+      font-size: clamp(2rem, 7.2vw, 2.9rem);
       font-weight: 900;
       letter-spacing: 2px;
       color: var(--text-main);
       line-height: 1.4;
+      width: 100%;
     }
 
     .question-text.unit-mode {
-      font-size: clamp(1.55rem, 5.5vw, 2.25rem);
+      font-size: clamp(1.5rem, 5.2vw, 2.2rem);
       letter-spacing: 1px;
     }
 
+    /* 一年級ㄅㄆㄇ＆英文圖文並茂卡片 */
     .question-text.word-mode {
-      font-size: clamp(2.4rem, 9vw, 3.5rem);
-      letter-spacing: 6px;
+      font-size: clamp(2.1rem, 7.5vw, 3.1rem);
+      letter-spacing: 4px;
       color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .word-emoji-box {
+      font-size: clamp(3.6rem, 12vw, 4.8rem);
+      line-height: 1.1;
+      background: #ffffff;
+      border: 3px solid #fed7aa;
+      border-radius: 24px;
+      padding: 10px 22px;
+      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.12);
+    }
+
+    .english-meaning-pill {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #c2410c;
+      background: #ffedd5;
+      padding: 4px 16px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+    }
+
+    /* 一年級時鐘樣式 */
+    .clock-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .clock-svg {
+      width: 168px;
+      height: 168px;
+      filter: drop-shadow(0 8px 14px rgba(249, 115, 22, 0.14));
+    }
+
+    .clock-prompt {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #334155;
+      letter-spacing: 1px;
+    }
+
+    /* 一年級錢幣樣式 */
+    .money-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .coins-tray {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      background: #fff7ed;
+      border: 2px dashed #fdba74;
+      border-radius: 16px;
+      padding: 12px 14px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .coin {
+      border-radius: 50%;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      box-shadow: 0 4px 6px rgba(15, 23, 42, 0.18), inset 0 2px 3px rgba(255,255,255,0.65);
+      border: 3px solid rgba(0,0,0,0.18);
+      line-height: 1;
+      transition: transform 0.15s ease;
+    }
+
+    .coin:hover { transform: scale(1.08); }
+
+    .coin-50 {
+      width: 66px; height: 66px;
+      background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 70%, #a16207);
+      color: #422006;
+      border-color: #ca8a04;
+      font-size: 1.35rem;
+    }
+
+    .coin-10 {
+      width: 58px; height: 58px;
+      background: radial-gradient(circle at 30% 30%, #f8fafc, #cbd5e1 70%, #64748b);
+      color: #0f172a;
+      border-color: #94a3b8;
+      font-size: 1.25rem;
+    }
+
+    .coin-5 {
+      width: 50px; height: 50px;
+      background: radial-gradient(circle at 30% 30%, #f1f5f9, #94a3b8 75%, #475569);
+      color: #0f172a;
+      border-color: #64748b;
+      font-size: 1.15rem;
+    }
+
+    .coin-1 {
+      width: 44px; height: 44px;
+      background: radial-gradient(circle at 30% 30%, #fed7aa, #d97706 70%, #92400e);
+      color: #451a03;
+      border-color: #b45309;
+      font-size: 1.05rem;
+    }
+
+    .coin small {
+      font-size: 0.65em;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .money-answer-line {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #1e293b;
+      letter-spacing: 1px;
+    }
+
+    /* 三年級國語、成語與自然題目樣式 */
+    .question-text.quiz-mode {
+      font-size: clamp(1.16rem, 3.8vw, 1.42rem);
+      letter-spacing: 0.5px;
+      line-height: 1.55;
+      font-weight: 800;
+      text-align: left;
+      width: 100%;
+      padding: 0 6px;
+    }
+
+    .quiz-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .quiz-tag.idiom-tag {
+      background: #fef3c7;
+      color: #b45309;
     }
 
     .answer-box {
@@ -197,37 +433,62 @@
       line-height: 1.15;
     }
 
+    .audio-controls {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .audio-controls.active {
+      display: inline-flex;
+    }
+
     .speak-btn {
-      background: #eff6ff;
-      color: var(--primary);
-      border: 2px solid #93c5fd;
+      background: #fff7ed;
+      color: #ea580c;
+      border: 2px solid #fdba74;
       border-radius: 999px;
-      padding: 9px 20px;
-      font-size: 1.05rem;
+      padding: 8px 18px;
+      font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      box-shadow: 0 3px 0 #bfdbfe;
+      gap: 6px;
+      box-shadow: 0 3px 0 #fed7aa;
     }
 
     .speak-btn:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 #bfdbfe;
+      box-shadow: 0 1px 0 #fed7aa;
+    }
+
+    .auto-speak-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 999px;
     }
 
     .bopomofo-hint {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       font-weight: 700;
     }
 
     .feedback-msg {
-      min-height: 30px;
-      font-size: 1.05rem;
+      min-height: 28px;
+      font-size: 1.02rem;
       font-weight: 800;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .feedback-msg.correct { color: var(--success); }
@@ -271,16 +532,15 @@
     .key-btn.submit-btn {
       background: var(--primary);
       color: #fff;
-      box-shadow: 0 4px 0 #1d4ed8;
+      box-shadow: 0 4px 0 var(--primary-hover);
       font-size: 1.2rem;
     }
 
     .key-btn.submit-btn:active:not(:disabled) {
-      box-shadow: 0 1px 0 #1d4ed8;
-      background: var(--primary-hover);
+      box-shadow: 0 1px 0 var(--primary-hover);
     }
 
-    /* ㄅㄆㄇ 詞彙注音 4 選 1 */
+    /* 4 選 1 選項按鈕（注音 / 時鐘 / 英文 / 國語 / 成語 / 自然） */
     .choices-grid {
       display: none;
       grid-template-columns: repeat(2, 1fr);
@@ -288,13 +548,14 @@
     }
 
     .choices-grid.active { display: grid; }
+    .choices-grid.single-col { grid-template-columns: 1fr; gap: 10px; }
 
     .choice-btn {
       background: #f8fafc;
       border: 3px solid #cbd5e1;
       border-radius: 18px;
-      padding: 18px 12px;
-      font-size: clamp(1.2rem, 4vw, 1.6rem);
+      padding: 16px 14px;
+      font-size: clamp(1.15rem, 3.8vw, 1.55rem);
       font-weight: 900;
       color: var(--text-main);
       cursor: pointer;
@@ -304,25 +565,34 @@
       transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
+    .choices-grid.single-col .choice-btn {
+      font-size: clamp(1.02rem, 3.4vw, 1.2rem);
+      padding: 13px 16px;
+      text-align: left;
+      font-weight: 800;
+    }
+
     .choice-btn:active:not(:disabled) {
       transform: translateY(3px);
       box-shadow: 0 1px 0 #cbd5e1;
     }
 
     .choice-btn.picked-correct {
-      background: #ecfdf5;
-      border-color: var(--success);
-      color: #047857;
+      background: #ecfdf5 !important;
+      border-color: var(--success) !important;
+      color: #047857 !important;
+      box-shadow: 0 4px 0 #6ee7b7 !important;
     }
 
     .choice-btn.picked-gentle {
-      background: #eef2ff;
-      border-color: var(--soft-warn);
-      color: #4338ca;
+      background: #eef2ff !important;
+      border-color: var(--soft-warn) !important;
+      color: #4338ca !important;
     }
 
-    .choice-btn:disabled { opacity: 0.85; cursor: not-allowed; }
+    .choice-btn:disabled { opacity: 0.92; cursor: not-allowed; }
 
+    /* 結算區 */
     .summary-area {
       display: none;
       flex-direction: column;
@@ -364,7 +634,8 @@
 
     .restart-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #047857; }
 
-    .footer { display: flex; justify-content: flex-end; padding-top: 4px; }
+    .footer { display: flex; justify-content: space-between; align-items: center; padding-top: 4px; }
+    .footer-hint { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
     .reset-btn {
       background: transparent;
       border: 1px solid #cbd5e1;
@@ -377,44 +648,44 @@
     }
     .reset-btn:hover { background: #f1f5f9; color: var(--text-main); }
 
-    /* 煙火與里程碑 */
+    /* ================= 華麗煙火與紙花 Canvas ================= */
     #fireworksCanvas {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 900;
+      z-index: 950;
       display: none;
     }
 
     .milestone-banner {
       position: fixed;
-      top: 10%;
+      top: 8%;
       left: 50%;
-      transform: translateX(-50%) scale(0.8);
-      background: linear-gradient(135deg, #fef08a, #fbbf24);
-      color: #78350f;
-      border: 4px solid #fff;
+      transform: translateX(-50%) scale(0.75);
+      background: linear-gradient(135deg, #fef08a, #f59e0b);
+      color: #451a03;
+      border: 4px solid #ffffff;
       border-radius: 999px;
-      padding: 12px 28px;
-      font-size: clamp(1.15rem, 4.2vw, 1.85rem);
+      padding: 13px 28px;
+      font-size: clamp(1.1rem, 4vw, 1.75rem);
       font-weight: 900;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
       z-index: 1020;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
       white-space: nowrap;
     }
 
     .milestone-banner.show { opacity: 1; transform: translateX(-50%) scale(1); }
 
-    /* 熊貓頒獎舞台 */
+    /* ================= 擬真流暢熊貓頒獎舞台 ================= */
     .panda-stage {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.38);
+      background: radial-gradient(circle at 50% 60%, rgba(15, 23, 42, 0.28), rgba(15, 23, 42, 0.55));
       backdrop-filter: blur(2px);
       z-index: 980;
       display: none;
@@ -428,16 +699,16 @@
       top: 18px;
       right: 18px;
       z-index: 1040;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       color: #0f172a;
       border: 2px solid #cbd5e1;
       border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 0.9rem;
-      font-weight: 800;
+      padding: 9px 18px;
+      font-size: 0.92rem;
+      font-weight: 900;
       cursor: pointer;
       display: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
 
     .skip-anim-btn.show { display: block; }
@@ -447,90 +718,148 @@
     .panda-member {
       position: absolute;
       bottom: var(--bottom-pos, 8%);
-      left: -220px;
+      left: -240px;
       transform: scale(var(--scale, 1));
       transform-origin: bottom center;
       display: flex;
       flex-direction: column;
       align-items: center;
       will-change: left, transform;
-      animation: crowdMarch var(--dur, 7.2s) ease-in-out var(--delay, 0s) forwards;
+      animation: crowdMarch var(--dur, 7.6s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
     }
 
     .panda-speech {
       position: absolute;
-      top: -46px;
+      top: -54px;
       background: #ffffff;
       color: #1e293b;
-      padding: 6px 12px;
-      border-radius: 16px;
-      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 18px;
+      border: 2px solid #fde047;
+      font-size: 0.88rem;
       font-weight: 900;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
       white-space: nowrap;
       opacity: 0;
-      animation: miniSpeech var(--dur, 7.2s) ease var(--delay, 0s) forwards;
+      animation: miniSpeech var(--dur, 7.6s) ease var(--delay, 0s) forwards;
     }
 
     .panda-trophy {
       position: absolute;
-      top: 64px;
-      right: -14px;
-      font-size: 2.3rem;
+      top: 52px;
+      right: -18px;
+      font-size: 2.5rem;
       opacity: 0;
-      filter: drop-shadow(0 5px 10px rgba(245, 158, 11, 0.55));
-      animation: miniTrophy var(--dur, 7.2s) cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0s) forwards;
+      filter: drop-shadow(0 6px 14px rgba(245, 158, 11, 0.75));
+      animation: miniTrophy var(--dur, 7.6s) cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0s) forwards;
     }
 
     .panda-svg {
-      width: 148px;
-      height: 148px;
+      width: 156px;
+      height: 156px;
       overflow: visible;
-      animation: pandaBob 0.52s ease-in-out infinite;
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,0.22));
+      animation: pandaWaddle 0.48s ease-in-out infinite;
+    }
+
+    .panda-head {
+      transform-origin: 100px 105px;
+      animation: headTilt 0.96s ease-in-out infinite;
+    }
+
+    .panda-ear-l {
+      transform-origin: 54px 54px;
+      animation: earTwitch 1.4s ease-in-out infinite;
+    }
+
+    .panda-ear-r {
+      transform-origin: 146px 54px;
+      animation: earTwitch 1.4s ease-in-out 0.2s infinite;
+    }
+
+    .panda-leg-l {
+      transform-origin: 76px 168px;
+      animation: legStepL 0.48s ease-in-out infinite;
+    }
+
+    .panda-leg-r {
+      transform-origin: 124px 168px;
+      animation: legStepR 0.48s ease-in-out infinite;
+    }
+
+    .panda-arm-left {
+      transform-origin: 58px 122px;
+      animation: armSwingL 0.48s ease-in-out infinite;
     }
 
     .panda-arm-right {
-      transform-origin: 145px 118px;
-      animation: miniWave var(--dur, 7.2s) ease-in-out var(--delay, 0s) forwards;
+      transform-origin: 144px 118px;
+      animation: miniWave var(--dur, 7.6s) ease-in-out var(--delay, 0s) forwards;
     }
 
     @keyframes crowdMarch {
-      0% { left: -220px; transform: translateX(0) scale(var(--scale, 1)); }
-      26% { left: var(--stop-left, 50%); transform: translateX(-50%) scale(var(--scale, 1)); }
-      72% { left: var(--stop-left, 50%); transform: translateX(-50%) scale(var(--scale, 1)); }
-      100% { left: calc(100vw + 120px); transform: translateX(0) scale(var(--scale, 1)); }
+      0% { left: -240px; transform: translateX(0) scale(var(--scale, 1)); }
+      24% { left: var(--stop-left, 50%); transform: translateX(-50%) scale(var(--scale, 1)); }
+      74% { left: var(--stop-left, 50%); transform: translateX(-50%) scale(var(--scale, 1)); }
+      100% { left: calc(100vw + 150px); transform: translateX(0) scale(var(--scale, 1)); }
     }
 
-    @keyframes pandaBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
+    @keyframes pandaWaddle {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    @keyframes headTilt {
+      0%, 100% { transform: rotate(2deg); }
+      50% { transform: rotate(-3deg); }
+    }
+
+    @keyframes earTwitch {
+      0%, 80%, 100% { transform: rotate(0deg); }
+      90% { transform: rotate(-8deg); }
+    }
+
+    @keyframes legStepL {
+      0%, 100% { transform: translateY(0) rotate(6deg); }
+      50% { transform: translateY(-6px) rotate(-6deg); }
+    }
+
+    @keyframes legStepR {
+      0%, 100% { transform: translateY(-6px) rotate(-6deg); }
+      50% { transform: translateY(0) rotate(6deg); }
+    }
+
+    @keyframes armSwingL {
+      0%, 100% { transform: rotate(8deg); }
+      50% { transform: rotate(-10deg); }
     }
 
     @keyframes miniWave {
-      0%, 26% { transform: rotate(0deg); }
-      32% { transform: rotate(-110deg); }
-      39% { transform: rotate(-78deg); }
-      46% { transform: rotate(-115deg); }
-      53% { transform: rotate(-78deg); }
-      60% { transform: rotate(-110deg); }
-      69%, 100% { transform: rotate(0deg); }
+      0%, 24% { transform: rotate(0deg); }
+      30% { transform: rotate(-118deg); }
+      37% { transform: rotate(-76deg); }
+      44% { transform: rotate(-122deg); }
+      51% { transform: rotate(-76deg); }
+      58% { transform: rotate(-118deg); }
+      65% { transform: rotate(-82deg); }
+      73%, 100% { transform: rotate(0deg); }
     }
 
     @keyframes miniSpeech {
-      0%, 25% { opacity: 0; transform: translateY(8px) scale(0.8); }
-      31%, 68% { opacity: 1; transform: translateY(0) scale(1); }
-      75%, 100% { opacity: 0; transform: translateY(-6px) scale(0.85); }
+      0%, 23% { opacity: 0; transform: translateY(10px) scale(0.8); }
+      29%, 70% { opacity: 1; transform: translateY(0) scale(1); }
+      77%, 100% { opacity: 0; transform: translateY(-8px) scale(0.85); }
     }
 
     @keyframes miniTrophy {
-      0%, 42% { opacity: 0; transform: scale(0.2) rotate(-20deg) translateY(0); }
-      51% { opacity: 1; transform: scale(1.25) rotate(8deg) translateY(-16px); }
-      62% { opacity: 1; transform: scale(1.55) translateY(-34px); }
-      74%, 100% { opacity: 0; transform: scale(1.8) translateY(-65px); }
+      0%, 38% { opacity: 0; transform: scale(0.2) rotate(-25deg) translateY(0); }
+      48% { opacity: 1; transform: scale(1.3) rotate(10deg) translateY(-18px); }
+      62% { opacity: 1; transform: scale(1.65) rotate(-5deg) translateY(-38px); }
+      75%, 100% { opacity: 0; transform: scale(2) translateY(-72px); }
     }
 
-    @media (min-width: 680px) and (orientation: landscape) {
-      .app-container { max-width: 840px; }
+    @media (min-width: 720px) and (orientation: landscape) {
+      .app-container { max-width: 900px; }
       .game-area {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -539,27 +868,29 @@
         gap: 16px;
       }
       .progress-row { grid-column: 1 / -1; }
-      .question-card { min-height: 240px; }
+      .question-card { min-height: 255px; }
     }
   </style>
 </head>
-<body>
+<body class="grade-1">
   <div class="app-container">
+    <!-- 年級大切換 -->
+    <div class="grade-tabs" id="gradeTabs">
+      <button class="grade-tab active" data-grade="g1" type="button">🎒 一年級專區 (6歲)</button>
+      <button class="grade-tab" data-grade="g3" type="button">🚀 三年級專區 (8歲)</button>
+    </div>
+
     <div class="header">
-      <h1 class="title">🌟 數學快問快答＆ㄅㄆㄇ詞彙</h1>
+      <h1 class="title" id="appTitle">🌟 一年級快樂學習</h1>
       <div class="stats-bar">
         <div class="stat-pill">⭐ <span id="totalStars">0</span></div>
         <div class="stat-pill best">🏆 <span id="bestAccuracy">0</span>%</div>
+        <div class="stat-pill next-goal" id="nextGoalPill">🎯 下一站 10⭐</div>
       </div>
     </div>
 
-    <div class="mode-selector" id="modeSelector">
-      <button class="mode-btn active" data-mode="add10">加法 10 以內</button>
-      <button class="mode-btn" data-mode="addsub20">加減法 20 以內</button>
-      <button class="mode-btn" data-mode="mul">乘法暖身<br>(2、5、10)</button>
-      <button class="mode-btn" data-mode="unit3">單位換算<br>(三年級)</button>
-      <button class="mode-btn" data-mode="bopomofo">ㄅㄆㄇ詞彙<br>(小一選注音)</button>
-    </div>
+    <!-- 動態遊戲模式按鈕列 -->
+    <div class="mode-selector cols-5" id="modeSelector"></div>
 
     <div class="game-area" id="gameArea">
       <div class="progress-row">
@@ -569,7 +900,12 @@
 
       <div class="question-card">
         <div class="question-text" id="questionText">3 + 4 = <span class="answer-box" id="answerDisplay">?</span></div>
-        <button class="speak-btn" id="speakBtn" type="button" style="display:none;">🔊 唸出這個詞</button>
+        <div class="audio-controls" id="audioControls">
+          <button class="speak-btn" id="speakBtn" type="button">🔊 唸出這個詞</button>
+          <label class="auto-speak-label">
+            <input type="checkbox" id="autoSpeakCheck" checked> 自動唸題
+          </label>
+        </div>
         <div class="bopomofo-hint" id="bopomofoHint" style="display:none;"></div>
         <div class="feedback-msg" id="feedbackMsg"></div>
       </div>
@@ -610,7 +946,8 @@
     </div>
 
     <div class="footer">
-      <button class="reset-btn" id="parentResetBtn">家長重設紀錄</button>
+      <span class="footer-hint">一、三年級星星紀錄分開計算 ⭐</span>
+      <button class="reset-btn" id="parentResetBtn">重設本年級紀錄</button>
     </div>
   </div>
 
@@ -624,82 +961,575 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = 'math_quiz_mvp_v1';
+      const STORAGE_KEY = 'kids_learning_hub_v2';
       const TOTAL_QUESTIONS = 10;
 
-      // 小一國語課本常見詞彙庫（48 詞）
-      const WORD_BANK = [
-        { word: '蘋果', zhuyin: 'ㄆㄧㄥˊ ㄍㄨㄛˇ' },
-        { word: '太陽', zhuyin: 'ㄊㄞˋ ㄧㄤˊ' },
-        { word: '月亮', zhuyin: 'ㄩㄝˋ ㄌㄧㄤˋ' },
-        { word: '星星', zhuyin: 'ㄒㄧㄥ ˙ㄒㄧㄥ' },
-        { word: '熊貓', zhuyin: 'ㄒㄩㄥˊ ㄇㄠ' },
-        { word: '書包', zhuyin: 'ㄕㄨ ㄅㄠ' },
-        { word: '牛奶', zhuyin: 'ㄋㄧㄡˊ ㄋㄞˇ' },
-        { word: '雨傘', zhuyin: 'ㄩˇ ㄙㄢˇ' },
-        { word: '小狗', zhuyin: 'ㄒㄧㄠˇ ㄍㄡˇ' },
-        { word: '彩虹', zhuyin: 'ㄘㄞˇ ㄏㄨㄥˊ' },
-        { word: '西瓜', zhuyin: 'ㄒㄧ ㄍㄨㄚ' },
-        { word: '飛機', zhuyin: 'ㄈㄟ ㄐㄧ' },
-        { word: '氣球', zhuyin: 'ㄑㄧˋ ㄑㄧㄡˊ' },
-        { word: '餅乾', zhuyin: 'ㄅㄧㄥˇ ㄍㄢ' },
-        { word: '快樂', zhuyin: 'ㄎㄨㄞˋ ㄌㄜˋ' },
-        { word: '學校', zhuyin: 'ㄒㄩㄝˊ ㄒㄧㄠˋ' },
-        { word: '老師', zhuyin: 'ㄌㄠˇ ㄕ' },
-        { word: '朋友', zhuyin: 'ㄆㄥˊ ㄧㄡˇ' },
-        { word: '花朵', zhuyin: 'ㄏㄨㄚ ㄉㄨㄛˇ' },
-        { word: '小鳥', zhuyin: 'ㄒㄧㄠˇ ㄋㄧㄠˇ' },
-        { word: '火車', zhuyin: 'ㄏㄨㄛˇ ㄔㄜ' },
-        { word: '蛋糕', zhuyin: 'ㄉㄢˋ ㄍㄠ' },
-        { word: '鉛筆', zhuyin: 'ㄑㄧㄢ ㄅㄧˇ' },
-        { word: '公園', zhuyin: 'ㄍㄨㄥ ㄩㄢˊ' },
-        { word: '上學', zhuyin: 'ㄕㄤˋ ㄒㄩㄝˊ' },
-        { word: '放學', zhuyin: 'ㄈㄤˋ ㄒㄩㄝˊ' },
-        { word: '操場', zhuyin: 'ㄘㄠ ㄔㄤˇ' },
-        { word: '黑板', zhuyin: 'ㄏㄟ ㄅㄢˇ' },
-        { word: '課本', zhuyin: 'ㄎㄜˋ ㄅㄣˇ' },
-        { word: '橡皮擦', zhuyin: 'ㄒㄧㄤˋ ㄆㄧˊ ㄘㄚ' },
-        { word: '喝水', zhuyin: 'ㄏㄜ ㄕㄨㄟˇ' },
-        { word: '洗手', zhuyin: 'ㄒㄧˇ ㄕㄡˇ' },
-        { word: '刷牙', zhuyin: 'ㄕㄨㄚ ㄧㄚˊ' },
-        { word: '睡覺', zhuyin: 'ㄕㄨㄟˋ ㄐㄧㄠˋ' },
-        { word: '蝴蝶', zhuyin: 'ㄏㄨˊ ㄉㄧㄝˊ' },
-        { word: '蝸牛', zhuyin: 'ㄨㄛ ㄋㄧㄡˊ' },
-        { word: '青蛙', zhuyin: 'ㄑㄧㄥ ㄨㄚ' },
-        { word: '公車', zhuyin: 'ㄍㄨㄥ ㄔㄜ' },
-        { word: '紅綠燈', zhuyin: 'ㄏㄨㄥˊ ㄌㄩˋ ㄉㄥ' },
-        { word: '吹風', zhuyin: 'ㄔㄨㄟ ㄈㄥ' },
-        { word: '散步', zhuyin: 'ㄙㄢˋ ㄅㄨˋ' },
-        { word: '唱歌', zhuyin: 'ㄔㄤˋ ㄍㄜ' },
-        { word: '跳舞', zhuyin: 'ㄊㄧㄠˋ ㄨˇ' },
-        { word: '畫畫', zhuyin: 'ㄏㄨㄚˋ ㄏㄨㄚˋ' },
-        { word: '白雲', zhuyin: 'ㄅㄞˊ ㄩㄣˊ' },
-        { word: '大海', zhuyin: 'ㄉㄚˋ ㄏㄞˇ' },
-        { word: '山坡', zhuyin: 'ㄕㄢ ㄆㄛ' },
-        { word: '草莓', zhuyin: 'ㄘㄠˇ ㄇㄟˊ' }
+      // ==================== 1. 小一ㄅㄆㄇ圖文詞彙庫（保留 200 詞＋擴充捲舌與鼻音辨音詞彙） ====================
+      const WORD_BANK_G1 = [
+        // 水果與食物
+        { word: '蘋果', zhuyin: 'ㄆㄧㄥˊ ㄍㄨㄛˇ', emoji: '🍎' },
+        { word: '香蕉', zhuyin: 'ㄒㄧㄤ ㄐㄧㄠ', emoji: '🍌' },
+        { word: '西瓜', zhuyin: 'ㄒㄧ ㄍㄨㄚ', emoji: '🍉' },
+        { word: '草莓', zhuyin: 'ㄘㄠˇ ㄇㄟˊ', emoji: '🍓' },
+        { word: '葡萄', zhuyin: 'ㄆㄨˊ ㄊㄠˊ', emoji: '🍇' },
+        { word: '橘子', zhuyin: 'ㄐㄩˊ ˙ㄗ', emoji: '🍊' },
+        { word: '鳳梨', zhuyin: 'ㄈㄥˋ ㄌㄧˊ', emoji: '🍍' },
+        { word: '櫻桃', zhuyin: 'ㄧㄥ ㄊㄠˊ', emoji: '🍒' },
+        { word: '桃子', zhuyin: 'ㄊㄠˊ ˙ㄗ', emoji: '🍑' },
+        { word: '檸檬', zhuyin: 'ㄋㄧㄥˊ ㄇㄥˊ', emoji: '🍋' },
+        { word: '芒果', zhuyin: 'ㄇㄤˊ ㄍㄨㄛˇ', emoji: '🥭' },
+        { word: '奇異果', zhuyin: 'ㄑㄧˊ ㄧˋ ㄍㄨㄛˇ', emoji: '🥝' },
+        { word: '番茄', zhuyin: 'ㄈㄢ ㄑㄧㄝˊ', emoji: '🍅' },
+        { word: '玉米', zhuyin: 'ㄩˋ ㄇㄧˇ', emoji: '🌽' },
+        { word: '紅蘿蔔', zhuyin: 'ㄏㄨㄥˊ ㄌㄨㄛˊ ㄅㄛ', emoji: '🥕' },
+        { word: '花椰菜', zhuyin: 'ㄏㄨㄚ ㄧㄝˊ ㄘㄞˋ', emoji: '🥦' },
+        { word: '蘑菇', zhuyin: 'ㄇㄛˊ ㄍㄨ', emoji: '🍄' },
+        { word: '麵包', zhuyin: 'ㄇㄧㄢˋ ㄅㄠ', emoji: '🍞' },
+        { word: '蛋糕', zhuyin: 'ㄉㄢˋ ㄍㄠ', emoji: '🎂' },
+        { word: '餅乾', zhuyin: 'ㄅㄧㄥˇ ㄍㄢ', emoji: '🍪' },
+        { word: '牛奶', zhuyin: 'ㄋㄧㄡˊ ㄋㄞˇ', emoji: '🥛' },
+        { word: '雞蛋', zhuyin: 'ㄐㄧ ㄉㄢˋ', emoji: '🥚' },
+        { word: '漢堡', zhuyin: 'ㄏㄢˋ ㄅㄠˇ', emoji: '🍔' },
+        { word: '薯條', zhuyin: 'ㄕㄨˇ ㄊㄧㄠˊ', emoji: '🍟' },
+        { word: '披薩', zhuyin: 'ㄆㄧ ㄙㄚˋ', emoji: '🍕' },
+        { word: '熱狗', zhuyin: 'ㄖㄜˋ ㄍㄡˇ', emoji: '🌭' },
+        { word: '包子', zhuyin: 'ㄅㄠ ˙ㄗ', emoji: '🥟' },
+        { word: '白飯', zhuyin: 'ㄅㄞˊ ㄈㄢˋ', emoji: '🍚' },
+        { word: '麵條', zhuyin: 'ㄇㄧㄢˋ ㄊㄧㄠˊ', emoji: '🍜' },
+        { word: '冰淇淋', zhuyin: 'ㄅㄧㄥ ㄑㄧˊ ㄌㄧㄣˊ', emoji: '🍦' },
+        { word: '糖果', zhuyin: 'ㄊㄤˊ ㄍㄨㄛˇ', emoji: '🍬' },
+        { word: '棒棒糖', zhuyin: 'ㄅㄤˋ ㄅㄤˋ ㄊㄤˊ', emoji: '🍭' },
+        { word: '巧克力', zhuyin: 'ㄑㄧㄠˇ ㄎㄜˋ ㄌㄧˋ', emoji: '🍫' },
+        { word: '甜甜圈', zhuyin: 'ㄊㄧㄢˊ ㄊㄧㄢˊ ㄑㄩㄢ', emoji: '🍩' },
+        { word: '布丁', zhuyin: 'ㄅㄨˋ ㄉㄧㄥ', emoji: '🍮' },
+        { word: '蜂蜜', zhuyin: 'ㄈㄥ ㄇㄧˋ', emoji: '🍯' },
+        { word: '果汁', zhuyin: 'ㄍㄨㄛˇ ㄓ', emoji: '🧃' },
+        { word: '喝水', zhuyin: 'ㄏㄜ ㄕㄨㄟˇ', emoji: '💧' },
+        { word: '花生', zhuyin: 'ㄏㄨㄚ ㄕㄥ', emoji: '🥜' },
+        { word: '地瓜', zhuyin: 'ㄉㄧˋ ㄍㄨㄚ', emoji: '🍠' },
+
+        // 動物昆蟲
+        { word: '小狗', zhuyin: 'ㄒㄧㄠˇ ㄍㄡˇ', emoji: '🐶' },
+        { word: '小貓', zhuyin: 'ㄒㄧㄠˇ ㄇㄠ', emoji: '🐱' },
+        { word: '熊貓', zhuyin: 'ㄒㄩㄥˊ ㄇㄠ', emoji: '🐼' },
+        { word: '兔子', zhuyin: 'ㄊㄨˋ ˙ㄗ', emoji: '🐰' },
+        { word: '小鳥', zhuyin: 'ㄒㄧㄠˇ ㄋㄧㄠˇ', emoji: '🐦' },
+        { word: '青蛙', zhuyin: 'ㄑㄧㄥ ㄨㄚ', emoji: '🐸' },
+        { word: '蝴蝶', zhuyin: 'ㄏㄨˊ ㄉㄧㄝˊ', emoji: '🦋' },
+        { word: '蝸牛', zhuyin: 'ㄨㄛ ㄋㄧㄡˊ', emoji: '🐌' },
+        { word: '蜜蜂', zhuyin: 'ㄇㄧˋ ㄈㄥ', emoji: '🐝' },
+        { word: '瓢蟲', zhuyin: 'ㄆㄧㄠˊ ㄔㄨㄥˊ', emoji: '🐞' },
+        { word: '螞蟻', zhuyin: 'ㄇㄚˇ ㄧˇ', emoji: '🐜' },
+        { word: '毛毛蟲', zhuyin: 'ㄇㄠˊ ㄇㄠˊ ㄔㄨㄥˊ', emoji: '🐛' },
+        { word: '烏龜', zhuyin: 'ㄨ ㄍㄨㄟ', emoji: '🐢' },
+        { word: '金魚', zhuyin: 'ㄐㄧㄣ ㄩˊ', emoji: '🐠' },
+        { word: '鯨魚', zhuyin: 'ㄐㄧㄥ ㄩˊ', emoji: '🐳' },
+        { word: '海豚', zhuyin: 'ㄏㄞˇ ㄊㄨㄣˊ', emoji: '🐬' },
+        { word: '章魚', zhuyin: 'ㄓㄤ ㄩˊ', emoji: '🐙' },
+        { word: '螃蟹', zhuyin: 'ㄆㄤˊ ㄒㄧㄝˋ', emoji: '🦀' },
+        { word: '企鵝', zhuyin: 'ㄑㄧˋ ㄜˊ', emoji: '🐧' },
+        { word: '獅子', zhuyin: 'ㄕ ˙ㄗ', emoji: '🦁' },
+        { word: '老虎', zhuyin: 'ㄌㄠˇ ㄏㄨˇ', emoji: '🐯' },
+        { word: '大象', zhuyin: 'ㄉㄚˋ ㄒㄧㄤˋ', emoji: '🐘' },
+        { word: '長頸鹿', zhuyin: 'ㄔㄤˊ ㄐㄧㄥˇ ㄌㄨˋ', emoji: '🦒' },
+        { word: '猴子', zhuyin: 'ㄏㄡˊ ˙ㄗ', emoji: '🐵' },
+        { word: '無尾熊', zhuyin: 'ㄨˊ ㄨㄟˇ ㄒㄩㄥˊ', emoji: '🐨' },
+        { word: '恐龍', zhuyin: 'ㄎㄨㄥˇ ㄌㄨㄥˊ', emoji: '🦕' },
+        { word: '小豬', zhuyin: 'ㄒㄧㄠˇ ㄓㄨ', emoji: '🐷' },
+        { word: '乳牛', zhuyin: 'ㄖㄨˇ ㄋㄧㄡˊ', emoji: '🐄' },
+        { word: '綿羊', zhuyin: 'ㄇㄧㄢˊ ㄧㄤˊ', emoji: '🐑' },
+        { word: '小雞', zhuyin: 'ㄒㄧㄠˇ ㄐㄧ', emoji: '🐥' },
+        { word: '鴨子', zhuyin: 'ㄧㄚ ˙ㄗ', emoji: '🦆' },
+        { word: '貓頭鷹', zhuyin: 'ㄇㄠ ㄊㄡˊ ㄧㄥ', emoji: '🦉' },
+        { word: '老鷹', zhuyin: 'ㄌㄠˇ ㄧㄥ', emoji: '🦅' },
+        { word: '天鵝', zhuyin: 'ㄊㄧㄢ ㄜˊ', emoji: '🦢' },
+        { word: '狐狸', zhuyin: 'ㄏㄨˊ ㄌㄧˊ', emoji: '🦊' },
+        { word: '松鼠', zhuyin: 'ㄙㄨㄥ ㄕㄨˇ', emoji: '🐿️' },
+        { word: '刺蝟', zhuyin: 'ㄘˋ ㄨㄟˋ', emoji: '🦔' },
+        { word: '河馬', zhuyin: 'ㄏㄜˊ ㄇㄚˇ', emoji: '🦛' },
+        { word: '斑馬', zhuyin: 'ㄅㄢ ㄇㄚˇ', emoji: '🦓' },
+        { word: '駱駝', zhuyin: 'ㄌㄨㄛˋ ㄊㄨㄛˊ', emoji: '🐫' },
+        { word: '袋鼠', zhuyin: 'ㄉㄞˋ ㄕㄨˇ', emoji: '🦘' },
+        { word: '鱷魚', zhuyin: 'ㄜˋ ㄩˊ', emoji: '🐊' },
+        { word: '鯊魚', zhuyin: 'ㄕㄚ ㄩˊ', emoji: '🦈' },
+        { word: '水母', zhuyin: 'ㄕㄨㄟˇ ㄇㄨˇ', emoji: '🪼' },
+        { word: '孔雀', zhuyin: 'ㄎㄨㄥˇ ㄑㄩㄝˋ', emoji: '🦚' },
+
+        // 自然天氣與風景
+        { word: '太陽', zhuyin: 'ㄊㄞˋ ㄧㄤˊ', emoji: '☀️' },
+        { word: '月亮', zhuyin: 'ㄩㄝˋ ㄌㄧㄤˋ', emoji: '🌙' },
+        { word: '星星', zhuyin: 'ㄒㄧㄥ ˙ㄒㄧㄥ', emoji: '⭐' },
+        { word: '白雲', zhuyin: 'ㄅㄞˊ ㄩㄣˊ', emoji: '☁️' },
+        { word: '彩虹', zhuyin: 'ㄘㄞˇ ㄏㄨㄥˊ', emoji: '🌈' },
+        { word: '下雨', zhuyin: 'ㄒㄧㄚˋ ㄩˇ', emoji: '🌧️' },
+        { word: '閃電', zhuyin: 'ㄕㄢˇ ㄉㄧㄢˋ', emoji: '⚡' },
+        { word: '雪花', zhuyin: 'ㄒㄩㄝˇ ㄏㄨㄚ', emoji: '❄️' },
+        { word: '雪人', zhuyin: 'ㄒㄩㄝˇ ㄖㄣˊ', emoji: '⛄' },
+        { word: '吹風', zhuyin: 'ㄔㄨㄟ ㄈㄥ', emoji: '🌬️' },
+        { word: '大海', zhuyin: 'ㄉㄚˋ ㄏㄞˇ', emoji: '🌊' },
+        { word: '高山', zhuyin: 'ㄍㄠ ㄕㄢ', emoji: '⛰️' },
+        { word: '火山', zhuyin: 'ㄏㄨㄛˇ ㄕㄢ', emoji: '🌋' },
+        { word: '森林', zhuyin: 'ㄙㄣ ㄌㄧㄣˊ', emoji: '🌲' },
+        { word: '大樹', zhuyin: 'ㄉㄚˋ ㄕㄨˋ', emoji: '🌳' },
+        { word: '花朵', zhuyin: 'ㄏㄨㄚ ㄉㄨㄛˇ', emoji: '🌸' },
+        { word: '向日葵', zhuyin: 'ㄒㄧㄤˋ ㄖˋ ㄎㄨㄟˊ', emoji: '🌻' },
+        { word: '葉子', zhuyin: 'ㄧㄝˋ ˙ㄗ', emoji: '🍃' },
+        { word: '小草', zhuyin: 'ㄒㄧㄠˇ ㄘㄠˇ', emoji: '🌱' },
+        { word: '仙人掌', zhuyin: 'ㄒㄧㄢ ㄖㄣˊ ㄓㄤˇ', emoji: '🌵' },
+        { word: '地球', zhuyin: 'ㄉㄧˋ ㄑㄧㄡˊ', emoji: '🌍' },
+        { word: '火焰', zhuyin: 'ㄏㄨㄛˇ ㄧㄢˋ', emoji: '🔥' },
+        { word: '石頭', zhuyin: 'ㄕˊ ㄊㄡˊ', emoji: '🪨' },
+        { word: '沙灘', zhuyin: 'ㄕㄚ ㄊㄢ', emoji: '🏖️' },
+        { word: '公園', zhuyin: 'ㄍㄨㄥ ㄩㄢˊ', emoji: '🏞️' },
+        { word: '城堡', zhuyin: 'ㄔㄥˊ ㄅㄠˇ', emoji: '🏰' },
+        { word: '房子', zhuyin: 'ㄈㄤˊ ˙ㄗ', emoji: '🏠' },
+        { word: '學校', zhuyin: 'ㄒㄩㄝˊ ㄒㄧㄠˋ', emoji: '🏫' },
+        { word: '醫院', zhuyin: 'ㄧ ㄩㄢˋ', emoji: '🏥' },
+        { word: '橋梁', zhuyin: 'ㄑㄧㄠˊ ㄌㄧㄤˊ', emoji: '🌉' },
+
+        // 交通工具
+        { word: '飛機', zhuyin: 'ㄈㄟ ㄐㄧ', emoji: '✈️' },
+        { word: '火車', zhuyin: 'ㄏㄨㄛˇ ㄔㄜ', emoji: '🚂' },
+        { word: '高鐵', zhuyin: 'ㄍㄠ ㄊㄧㄝˇ', emoji: '🚄' },
+        { word: '公車', zhuyin: 'ㄍㄨㄥ ㄔㄜ', emoji: '🚌' },
+        { word: '汽車', zhuyin: 'ㄑㄧˋ ㄔㄜ', emoji: '🚗' },
+        { word: '計程車', zhuyin: 'ㄐㄧˋ ㄔㄥˊ ㄔㄜ', emoji: '🚕' },
+        { word: '警車', zhuyin: 'ㄐㄧㄥˇ ㄔㄜ', emoji: '🚓' },
+        { word: '消防車', zhuyin: 'ㄒㄧㄠ ㄈㄤˊ ㄔㄜ', emoji: '🚒' },
+        { word: '救護車', zhuyin: 'ㄐㄧㄡˋ ㄏㄨˋ ㄔㄜ', emoji: '🚑' },
+        { word: '卡車', zhuyin: 'ㄎㄚˇ ㄔㄜ', emoji: '🚚' },
+        { word: '腳踏車', zhuyin: 'ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ', emoji: '🚲' },
+        { word: '機車', zhuyin: 'ㄐㄧ ㄔㄜ', emoji: '🛵' },
+        { word: '輪船', zhuyin: 'ㄌㄨㄣˊ ㄔㄨㄢˊ', emoji: '🚢' },
+        { word: '帆船', zhuyin: 'ㄈㄢ ㄔㄨㄢˊ', emoji: '⛵' },
+        { word: '火箭', zhuyin: 'ㄏㄨㄛˇ ㄐㄧㄢˋ', emoji: '🚀' },
+        { word: '直升機', zhuyin: 'ㄓˊ ㄕㄥ ㄐㄧ', emoji: '🚁' },
+        { word: '熱氣球', zhuyin: 'ㄖㄜˋ ㄑㄧˋ ㄑㄧㄡˊ', emoji: '🎈' },
+        { word: '紅綠燈', zhuyin: 'ㄏㄨㄥˊ ㄌㄩˋ ㄉㄥ', emoji: '🚦' },
+        { word: '加油站', zhuyin: 'ㄐㄧㄚ ㄧㄡˊ ㄓㄢˋ', emoji: '⛽' },
+        { word: '船錨', zhuyin: 'ㄔㄨㄢˊ ㄇㄠˊ', emoji: '⚓' },
+        { word: '捷運', zhuyin: 'ㄐㄧㄝˊ ㄩㄣˋ', emoji: '🚇' },
+        { word: '校車', zhuyin: 'ㄒㄧㄠˋ ㄔㄜ', emoji: '🚐' },
+        { word: '滑板車', zhuyin: 'ㄏㄨㄚˊ ㄅㄢˇ ㄔㄜ', emoji: '🛴' },
+        { word: '飛碟', zhuyin: 'ㄈㄟ ㄉㄧㄝˊ', emoji: '🛸' },
+        { word: '纜車', zhuyin: 'ㄌㄢˇ ㄔㄜ', emoji: '🚡' },
+
+        // 學校文具與生活用品
+        { word: '書包', zhuyin: 'ㄕㄨ ㄅㄠ', emoji: '🎒' },
+        { word: '鉛筆', zhuyin: 'ㄑㄧㄢ ㄅㄧˇ', emoji: '✏️' },
+        { word: '課本', zhuyin: 'ㄎㄜˋ ㄅㄣˇ', emoji: '📖' },
+        { word: '剪刀', zhuyin: 'ㄐㄧㄢˇ ㄉㄠ', emoji: '✂️' },
+        { word: '尺子', zhuyin: 'ㄔˇ ˙ㄗ', emoji: '📏' },
+        { word: '雨傘', zhuyin: 'ㄩˇ ㄙㄢˇ', emoji: '☂️' },
+        { word: '氣球', zhuyin: 'ㄑㄧˋ ㄑㄧㄡˊ', emoji: '🎈' },
+        { word: '禮物', zhuyin: 'ㄌㄧˇ ㄨˋ', emoji: '🎁' },
+        { word: '時鐘', zhuyin: 'ㄕˊ ㄓㄨㄥ', emoji: '⏰' },
+        { word: '手錶', zhuyin: 'ㄕㄡˇ ㄅㄧㄠˇ', emoji: '⌚' },
+        { word: '眼鏡', zhuyin: 'ㄧㄢˇ ㄐㄧㄥˋ', emoji: '👓' },
+        { word: '帽子', zhuyin: 'ㄇㄠˋ ˙ㄗ', emoji: '🧢' },
+        { word: '鞋子', zhuyin: 'ㄒㄧㄝˊ ˙ㄗ', emoji: '👟' },
+        { word: '襪子', zhuyin: 'ㄨㄚˋ ˙ㄗ', emoji: '🧦' },
+        { word: '衣服', zhuyin: 'ㄧ ㄈㄨˊ', emoji: '👕' },
+        { word: '褲子', zhuyin: 'ㄎㄨˋ ˙ㄗ', emoji: '👖' },
+        { word: '裙子', zhuyin: 'ㄑㄩㄣˊ ˙ㄗ', emoji: '👗' },
+        { word: '牙刷', zhuyin: 'ㄧㄚˊ ㄕㄨㄚ', emoji: '🪥' },
+        { word: '肥皂', zhuyin: 'ㄈㄟˊ ㄗㄠˋ', emoji: '🧼' },
+        { word: '毛巾', zhuyin: 'ㄇㄠˊ ㄐㄧㄣ', emoji: '🧻' },
+        { word: '枕頭', zhuyin: 'ㄓㄣˇ ㄊㄡˊ', emoji: '🛏️' },
+        { word: '電話', zhuyin: 'ㄉㄧㄢˋ ㄏㄨㄚˋ', emoji: '☎️' },
+        { word: '電腦', zhuyin: 'ㄉㄧㄢˋ ㄋㄠˇ', emoji: '💻' },
+        { word: '電視', zhuyin: 'ㄉㄧㄢˋ ㄕˋ', emoji: '📺' },
+        { word: '相機', zhuyin: 'ㄒㄧㄤˋ ㄐㄧ', emoji: '📷' },
+        { word: '鑰匙', zhuyin: 'ㄧㄠˋ ˙ㄕ', emoji: '🔑' },
+        { word: '檯燈', zhuyin: 'ㄊㄞˊ ㄉㄥ', emoji: '🛋️' },
+        { word: '水桶', zhuyin: 'ㄕㄨㄟˇ ㄊㄨㄥˇ', emoji: '🪣' },
+        { word: '掃把', zhuyin: 'ㄙㄠˋ ㄅㄚˇ', emoji: '🧹' },
+        { word: '籃球', zhuyin: 'ㄌㄢˊ ㄑㄧㄡˊ', emoji: '🏀' },
+        { word: '足球', zhuyin: 'ㄗㄨˊ ㄑㄧㄡˊ', emoji: '⚽' },
+        { word: '棒球', zhuyin: 'ㄅㄤˋ ㄑㄧㄡˊ', emoji: '⚾' },
+        { word: '鋼琴', zhuyin: 'ㄍㄤ ㄑㄧㄣˊ', emoji: '🎹' },
+        { word: '吉他', zhuyin: 'ㄐㄧˊ ㄊㄚ', emoji: '🎸' },
+        { word: '皇冠', zhuyin: 'ㄏㄨㄤˊ ㄍㄨㄢ', emoji: '👑' },
+
+        // 動作、人物與表情
+        { word: '快樂', zhuyin: 'ㄎㄨㄞˋ ㄌㄜˋ', emoji: '😄' },
+        { word: '生氣', zhuyin: 'ㄕㄥ ㄑㄧˋ', emoji: '😠' },
+        { word: '難過', zhuyin: 'ㄋㄢˊ ㄍㄨㄛˋ', emoji: '😢' },
+        { word: '驚訝', zhuyin: 'ㄐㄧㄥ ㄧㄚˋ', emoji: '😲' },
+        { word: '睡覺', zhuyin: 'ㄕㄨㄟˋ ㄐㄧㄠˋ', emoji: '😴' },
+        { word: '刷牙', zhuyin: 'ㄕㄨㄚ ㄧㄚˊ', emoji: '😁' },
+        { word: '洗手', zhuyin: 'ㄒㄧˇ ㄕㄡˇ', emoji: '🧼' },
+        { word: '唱歌', zhuyin: 'ㄔㄤˋ ㄍㄜ', emoji: '🎤' },
+        { word: '跳舞', zhuyin: 'ㄊㄧㄠˋ ㄨˇ', emoji: '💃' },
+        { word: '畫畫', zhuyin: 'ㄏㄨㄚˋ ㄏㄨㄚˋ', emoji: '🎨' },
+        { word: '跑步', zhuyin: 'ㄆㄠˇ ㄅㄨˋ', emoji: '🏃' },
+        { word: '游泳', zhuyin: 'ㄧㄡˊ ㄩㄥˇ', emoji: '🏊' },
+        { word: '騎車', zhuyin: 'ㄑㄧˊ ㄔㄜ', emoji: '🚴' },
+        { word: '看書', zhuyin: 'ㄎㄢˋ ㄕㄨ', emoji: '📚' },
+        { word: '寫字', zhuyin: 'ㄒㄧㄝˇ ㄗˋ', emoji: '✍️' },
+        { word: '拍手', zhuyin: 'ㄆㄞ ㄕㄡˇ', emoji: '👏' },
+        { word: '愛心', zhuyin: 'ㄞˋ ㄒㄧㄣ', emoji: '❤️' },
+        { word: '老師', zhuyin: 'ㄌㄠˇ ㄕ', emoji: '👩‍🏫' },
+        { word: '醫生', zhuyin: 'ㄧ ㄕㄥ', emoji: '👨‍⚕️' },
+        { word: '警察', zhuyin: 'ㄐㄧㄥˇ ㄔㄚˊ', emoji: '👮' },
+        { word: '廚師', zhuyin: 'ㄔㄨˊ ㄕ', emoji: '👨‍🍳' },
+        { word: '寶寶', zhuyin: 'ㄅㄠˇ ㄅㄠ', emoji: '👶' },
+        { word: '爺爺', zhuyin: 'ㄧㄝˊ ˙ㄧㄝ', emoji: '👴' },
+        { word: '奶奶', zhuyin: 'ㄋㄞˇ ˙ㄋㄞ', emoji: '👵' },
+        { word: '朋友', zhuyin: 'ㄆㄥˊ ㄧㄡˇ', emoji: '🤝' },
+
+        // ★ 強化擴充：捲舌 vs. 非捲舌 (ㄓ/ㄗ, ㄔ/ㄘ, ㄕ/ㄙ) 與鼻音尾音 (ㄣ/ㄥ, ㄢ/ㄤ, ㄧㄣ/ㄧㄥ)
+        { word: '蜘蛛', zhuyin: 'ㄓ ㄓㄨ', emoji: '🕷️' },
+        { word: '竹子', zhuyin: 'ㄓㄨˊ ˙ㄗ', emoji: '竹' },
+        { word: '粽子', zhuyin: 'ㄗㄨㄥˋ ˙ㄗ', emoji: '粽' },
+        { word: '字典', zhuyin: 'ㄗˋ ㄉㄧㄢˇ', emoji: '📕' },
+        { word: '桌子', zhuyin: 'ㄓㄨㄛ ˙ㄗ', emoji: '🪑' },
+        { word: '菜刀', zhuyin: 'ㄘㄞˋ ㄉㄠ', emoji: '🔪' },
+        { word: '茶杯', zhuyin: 'ㄔㄚˊ ㄅㄟ', emoji: '🍵' },
+        { word: '餐具', zhuyin: 'ㄘㄢ ㄐㄩˋ', emoji: '🍽️' },
+        { word: '長褲', zhuyin: 'ㄔㄤˊ ㄎㄨˋ', emoji: '👖' },
+        { word: '手指', zhuyin: 'ㄕㄡˇ ㄓˇ', emoji: '👆' },
+        { word: '梳子', zhuyin: 'ㄕㄨ ˙ㄗ', emoji: '🪮' },
+        { word: '絲瓜', zhuyin: 'ㄙ ㄍㄨㄚ', emoji: '🥒' },
+        { word: '寺廟', zhuyin: 'ㄙˋ ㄇㄧㄠˋ', emoji: '🛕' },
+        { word: '四季', zhuyin: 'ㄙˋ ㄐㄧˋ', emoji: '🍂' },
+        { word: '沙漠', zhuyin: 'ㄕㄚ ㄇㄛˋ', emoji: '🏜️' },
+        { word: '聲音', zhuyin: 'ㄕㄥ ㄧㄣ', emoji: '🔊' },
+        { word: '針線', zhuyin: 'ㄓㄣ ㄒㄧㄢˋ', emoji: '🧵' },
+        { word: '風箏', zhuyin: 'ㄈㄥ ㄓㄥ', emoji: '🪁' },
+        { word: '心情', zhuyin: 'ㄒㄧㄣ ㄑㄧㄥˊ', emoji: '😊' },
+        { word: '星星', zhuyin: 'ㄒㄧㄥ ㄒㄧㄥ', emoji: '🌟' },
+        { word: '親人', zhuyin: 'ㄑㄧㄣ ㄖㄣˊ', emoji: '👨‍👩‍👧' },
+        { word: '清早', zhuyin: 'ㄑㄧㄥ ㄗㄠˇ', emoji: '🌅' },
+        { word: '森林', zhuyin: 'ㄙㄣ ㄌㄧㄣˊ', emoji: '🌳' },
+        { word: '生病', zhuyin: 'ㄕㄥ ㄅㄧㄥˋ', emoji: '🤒' },
+        { word: '藍天', zhuyin: 'ㄌㄢˊ ㄊㄧㄢ', emoji: '🌤️' },
+        { word: '狼狗', zhuyin: 'ㄌㄤˊ ㄍㄡˇ', emoji: '🐺' },
+        { word: '餅乾', zhuyin: 'ㄅㄧㄥˇ ㄍㄢ', emoji: '🍘' },
+        { word: '冰塊', zhuyin: 'ㄅㄧㄥ ㄎㄨㄞˋ', emoji: '🧊' },
+        { word: '盆栽', zhuyin: 'ㄆㄣˊ ㄗㄞ', emoji: '🪴' },
+        { word: '帳篷', zhuyin: 'ㄓㄤˋ ㄆㄥˊ', emoji: '⛺' },
+        { word: '彩虹', zhuyin: 'ㄘㄞˇ ㄏㄨㄥˊ', emoji: '🌈' },
+        { word: '襯衫', zhuyin: 'ㄔㄣˋ ㄕㄢ', emoji: '👔' },
+        { word: '早餐', zhuyin: 'ㄗㄠˇ ㄘㄢ', emoji: '🥪' },
+        { word: '洗澡', zhuyin: 'ㄒㄧˇ ㄗㄠˇ', emoji: '🛁' },
+        { word: '照鏡', zhuyin: 'ㄓㄠˋ ㄐㄧㄥˋ', emoji: '🪞' },
+        { word: '草地', zhuyin: 'ㄘㄠˇ ㄉㄧˋ', emoji: '🌿' },
+        { word: '春天', zhuyin: 'ㄔㄨㄣ ㄊㄧㄢ', emoji: '🌷' },
+        { word: '雙手', zhuyin: 'ㄕㄨㄤ ㄕㄡˇ', emoji: '🙌' },
+        { word: '松樹', zhuyin: 'ㄙㄨㄥ ㄕㄨˋ', emoji: '🌲' },
+        { word: '診所', zhuyin: 'ㄓㄣˇ ㄙㄨㄛˇ', emoji: '🏥' }
       ];
 
+      // ==================== 2. 小一英文 ABC 單字圖文庫（60 個生活基礎單字） ====================
+      const ENGLISH_G1_BANK = [
+        // 水果與食物 (15)
+        { en: 'Apple', zh: '蘋果', emoji: '🍎' },
+        { en: 'Banana', zh: '香蕉', emoji: '🍌' },
+        { en: 'Orange', zh: '橘子', emoji: '🍊' },
+        { en: 'Grape', zh: '葡萄', emoji: '🍇' },
+        { en: 'Watermelon', zh: '西瓜', emoji: '🍉' },
+        { en: 'Strawberry', zh: '草莓', emoji: '🍓' },
+        { en: 'Lemon', zh: '檸檬', emoji: '🍋' },
+        { en: 'Bread', zh: '麵包', emoji: '🍞' },
+        { en: 'Cake', zh: '蛋糕', emoji: '🎂' },
+        { en: 'Cookie', zh: '餅乾', emoji: '🍪' },
+        { en: 'Milk', zh: '牛奶', emoji: '🥛' },
+        { en: 'Egg', zh: '雞蛋', emoji: '🥚' },
+        { en: 'Ice cream', zh: '冰淇淋', emoji: '🍦' },
+        { en: 'Pizza', zh: '披薩', emoji: '🍕' },
+        { en: 'Candy', zh: '糖果', emoji: '🍬' },
+        // 動物 (18)
+        { en: 'Dog', zh: '小狗', emoji: '🐶' },
+        { en: 'Cat', zh: '小貓', emoji: '🐱' },
+        { en: 'Panda', zh: '熊貓', emoji: '🐼' },
+        { en: 'Rabbit', zh: '兔子', emoji: '🐰' },
+        { en: 'Bird', zh: '小鳥', emoji: '🐦' },
+        { en: 'Fish', zh: '魚', emoji: '🐠' },
+        { en: 'Frog', zh: '青蛙', emoji: '🐸' },
+        { en: 'Lion', zh: '獅子', emoji: '🦁' },
+        { en: 'Tiger', zh: '老虎', emoji: '🐯' },
+        { en: 'Elephant', zh: '大象', emoji: '🐘' },
+        { en: 'Monkey', zh: '猴子', emoji: '🐵' },
+        { en: 'Pig', zh: '小豬', emoji: '🐷' },
+        { en: 'Cow', zh: '乳牛', emoji: '🐄' },
+        { en: 'Duck', zh: '鴨子', emoji: '🦆' },
+        { en: 'Bee', zh: '蜜蜂', emoji: '🐝' },
+        { en: 'Butterfly', zh: '蝴蝶', emoji: '🦋' },
+        { en: 'Turtle', zh: '烏龜', emoji: '🐢' },
+        { en: 'Whale', zh: '鯨魚', emoji: '🐳' },
+        // 自然與天氣 (10)
+        { en: 'Sun', zh: '太陽', emoji: '☀️' },
+        { en: 'Moon', zh: '月亮', emoji: '🌙' },
+        { en: 'Star', zh: '星星', emoji: '⭐' },
+        { en: 'Cloud', zh: '白雲', emoji: '☁️' },
+        { en: 'Rainbow', zh: '彩虹', emoji: '🌈' },
+        { en: 'Rain', zh: '下雨', emoji: '🌧️' },
+        { en: 'Snow', zh: '雪花', emoji: '❄️' },
+        { en: 'Tree', zh: '大樹', emoji: '🌳' },
+        { en: 'Flower', zh: '花朵', emoji: '🌸' },
+        { en: 'Fire', zh: '火', emoji: '🔥' },
+        // 交通工具 (7)
+        { en: 'Car', zh: '汽車', emoji: '🚗' },
+        { en: 'Bus', zh: '公車', emoji: '🚌' },
+        { en: 'Train', zh: '火車', emoji: '🚂' },
+        { en: 'Airplane', zh: '飛機', emoji: '✈️' },
+        { en: 'Bike', zh: '腳踏車', emoji: '🚲' },
+        { en: 'Boat', zh: '船', emoji: '⛵' },
+        { en: 'Rocket', zh: '火箭', emoji: '🚀' },
+        // 物品與日常 (10)
+        { en: 'Book', zh: '書本', emoji: '📖' },
+        { en: 'Pencil', zh: '鉛筆', emoji: '✏️' },
+        { en: 'Bag', zh: '書包', emoji: '🎒' },
+        { en: 'Ball', zh: '球', emoji: '⚽' },
+        { en: 'Gift', zh: '禮物', emoji: '🎁' },
+        { en: 'Hat', zh: '帽子', emoji: '🧢' },
+        { en: 'Shoe', zh: '鞋子', emoji: '👟' },
+        { en: 'Clock', zh: '時鐘', emoji: '⏰' },
+        { en: 'Umbrella', zh: '雨傘', emoji: '☂️' },
+        { en: 'House', zh: '房子', emoji: '🏠' }
+      ];
+
+      // ==================== 3. 三年級國語題庫（純國語文，成語已獨立移出） ====================
+      const CHINESE_G3_BANK = [
+        // 同音字與形近字辨析
+        { tag: '選字填空', q: '我們約好明天「（　）」一起去公園玩。', a: '再', opts: ['再', '在', '載', '栽'] },
+        { tag: '選字填空', q: '妹妹正「（　）」客廳裡安靜地看故事書。', a: '在', opts: ['在', '再', '載', '栽'] },
+        { tag: '選字填空', q: '這份自然科的「（　）」業，我已經寫完了。', a: '作', opts: ['作', '做', '坐', '座'] },
+        { tag: '選字填空', q: '媽媽在廚房裡「（　）」了香噴噴的蛋炒飯。', a: '做', opts: ['做', '作', '坐', '座'] },
+        { tag: '選字填空', q: '上公車時，要把博愛「（　）」讓給有需要的人。', a: '座', opts: ['座', '坐', '做', '作'] },
+        { tag: '選字填空', q: '太陽「（　）」經下山了，天色慢慢變暗。', a: '已', opts: ['已', '以', '己', '乙'] },
+        { tag: '選字填空', q: '哥哥可「（　）」自己整理書包，不用大人幫忙。', a: '以', opts: ['以', '已', '己', '乙'] },
+        { tag: '選字填空', q: '自己的事情要自「（　）」動手完成。', a: '己', opts: ['己', '已', '以', '乙'] },
+        { tag: '選字填空', q: '這顆紅通通的蘋果「（　）」起來又香又甜。', a: '聞', opts: ['聞', '問', '間', '門'] },
+        { tag: '選字填空', q: '上課有不懂的地方，要舉手發「（　）」。', a: '問', opts: ['問', '聞', '間', '門'] },
+        { tag: '選字填空', q: '今天的「（　）」氣非常晴朗，適合去郊遊。', a: '天', opts: ['天', '夫', '大', '太'] },
+        { tag: '選字填空', q: '花園裡的玫瑰花開得十分美「（　）」。', a: '麗', opts: ['麗', '力', '立', '粒'] },
+        { tag: '選字填空', q: '弟弟把桌上的積木排「（　）」得很整齊。', a: '列', opts: ['列', '烈', '裂', '例'] },
+        { tag: '選字填空', q: '今天吹起一「（　）」涼風，讓人覺得好舒服。', a: '陣', opts: ['陣', '陳', '真', '鎮'] },
+        { tag: '選字填空', q: '過馬路時要「（　）」意左右來車，確保安全。', a: '注', opts: ['注', '住', '柱', '駐'] },
+        { tag: '選字填空', q: '我們全家都「（　）」在高雄市仁武區。', a: '住', opts: ['住', '注', '柱', '駐'] },
+        { tag: '選字填空', q: '運動會大隊接力時，大家拼命往終點「（　）」去。', a: '衝', opts: ['衝', '重', '種', '蟲'] },
+        { tag: '選字填空', q: '這只大西瓜拿起來「（　）」量十足，一定很甜。', a: '重', opts: ['重', '衝', '種', '蟲'] },
+        { tag: '選字填空', q: '農夫伯伯在田裡辛勤地「（　）」植蔬菜。', a: '種', opts: ['種', '重', '衝', '蟲'] },
+        { tag: '選字填空', q: '這道數學題目很簡「（　）」，我一下子就算出來了。', a: '單', opts: ['單', '彈', '擔', '膽'] },
+        { tag: '選字填空', q: '請大家「（　）」靜下來，準備開始聽寫測驗。', a: '安', opts: ['安', '按', '案', '暗'] },
+        { tag: '選字填空', q: '進入電梯後，請幫忙「（　）」一下關門鍵。', a: '按', opts: ['按', '安', '案', '暗'] },
+        { tag: '選字填空', q: '我們要愛「（　）」地球資源，隨手關燈省水。', a: '惜', opts: ['惜', '借', '錯', '措'] },
+        { tag: '選字填空', q: '我向圖書館「（　）」了三本有趣的科學漫畫。', a: '借', opts: ['借', '惜', '錯', '措'] },
+        { tag: '選字填空', q: '做錯事沒關係，只要勇敢「（　）」正就好。', a: '改', opts: ['改', '故', '放', '政'] },
+        // 部首與多音字、修辭
+        { tag: '部首偵探', q: '請問「森、林、樹、橋」這四個字都是哪一個部首？', a: '木部', opts: ['木部', '林部', '竹部', '艸部'] },
+        { tag: '部首偵探', q: '請問「海、河、湖、游」這四個字都是哪一個部首？', a: '水部', opts: ['水部', '冰部', '言部', '手部'] },
+        { tag: '部首偵探', q: '請問「語、說、話、請」這四個字都是哪一個部首？', a: '言部', opts: ['言部', '口部', '心部', '人部'] },
+        { tag: '部首偵探', q: '請問「跑、跳、路、跟」這四個字都是哪一個部首？', a: '足部', opts: ['足部', '走部', '止部', '手部'] },
+        { tag: '部首偵探', q: '請問「晴、暖、時、明」這四個字都是哪一個部首？', a: '日部', opts: ['日部', '目部', '月部', '火部'] },
+        { tag: '多音字挑戰', q: '「銀行」的「行」應該怎麼念？', a: 'ㄏㄤˊ', opts: ['ㄏㄤˊ', 'ㄒㄧㄥˊ', 'ㄏㄥˊ', 'ㄒㄧㄥˋ'] },
+        { tag: '多音字挑戰', q: '「人行道」的「行」應該怎麼念？', a: 'ㄒㄧㄥˊ', opts: ['ㄒㄧㄥˊ', 'ㄏㄤˊ', 'ㄏㄥˊ', 'ㄒㄧㄥˋ'] },
+        { tag: '多音字挑戰', q: '「快樂」的「樂」應該怎麼念？', a: 'ㄌㄜˋ', opts: ['ㄌㄜˋ', 'ㄩㄝˋ', 'ㄧㄠˋ', 'ㄌㄠˋ'] },
+        { tag: '多音字挑戰', q: '「音樂課」的「樂」應該怎麼念？', a: 'ㄩㄝˋ', opts: ['ㄩㄝˋ', 'ㄌㄜˋ', 'ㄧㄠˋ', 'ㄌㄠˋ'] },
+        { tag: '多音字挑戰', q: '「長大」的「長」應該怎麼念？', a: 'ㄓㄤˇ', opts: ['ㄓㄤˇ', 'ㄔㄤˊ', 'ㄔㄤˇ', 'ㄓㄤˋ'] },
+        { tag: '修辭小高手', q: '「太陽公公露出了笑臉」這句話用了哪一種修辭？', a: '擬人法', opts: ['擬人法', '設問法', '誇飾法', '排比法'] },
+        { tag: '修辭小高手', q: '「彎彎的月亮像一艘小船」這句話用了哪一種修辭？', a: '譬喻法', opts: ['譬喻法', '擬人法', '設問法', '對偶法'] },
+        { tag: '修辭小高手', q: '「為什麼天空會下雨呢？原來是水蒸氣遇冷凝結。」這是？', a: '設問法', opts: ['設問法', '譬喻法', '擬人法', '感嘆法'] },
+        { tag: '相反詞配對', q: '「勇敢」的相反詞是哪一個？', a: '膽小', opts: ['膽小', '堅強', '大方', '活潑'] },
+        { tag: '相反詞配對', q: '「謙虛」的相反詞是哪一個？', a: '驕傲', opts: ['驕傲', '禮貌', '誠實', '認真'] },
+        { tag: '相似詞配對', q: '「五顏六色」和哪一個詞的意思最相近？', a: '五彩繽紛', opts: ['五彩繽紛', '黑白分明', '一乾二淨', '風平浪靜'] },
+        { tag: '標點符號', q: '表示話還沒說完，或是聲音延續，應該用哪個標點符號？', a: '刪節號（……）', opts: ['刪節號（……）', '驚嘆號（！）', '問號（？）', '頓號（、）'] },
+        { tag: '標點符號', q: '列舉同類詞語時（例如：蘋果、香蕉、西瓜），中間要用什麼？', a: '頓號（、）', opts: ['頓號（、）', '分號（；）', '冒號（：）', '句號（。）'] },
+        { tag: '量詞填空', q: '天空中飄著一「（　）」白雲，真美麗。', a: '朵', opts: ['朵', '條', '張', '雙'] },
+        { tag: '量詞填空', q: '書桌上放著一「（　）」故事書。', a: '本', opts: ['本', '顆', '隻', '輛'] }
+      ];
+
+      // ==================== 4. 三年級獨立成語題庫（40 題：意思辨析、情境填空、故事典故） ====================
+      const IDIOM_G3_BANK = [
+        // 意思辨析
+        { tag: '成語意思辨析', q: '比喻做事多此一舉，反而弄巧成拙的成語是哪一個？', a: '畫蛇添足', opts: ['畫蛇添足', '井底之蛙', '守株待兔', '狐假虎威'] },
+        { tag: '成語意思辨析', q: '比喻見識短淺、只看到一小片天空的人，叫做什麼？', a: '井底之蛙', opts: ['井底之蛙', '如魚得水', '畫龍點睛', '對牛彈琴'] },
+        { tag: '成語意思辨析', q: '比喻不主動努力，只妄想靠運氣不勞而獲的成語是？', a: '守株待兔', opts: ['守株待兔', '亡羊補牢', '水落石出', '一石二鳥'] },
+        { tag: '成語意思辨析', q: '發現錯誤後趕快想辦法補救，還來得及，這叫做？', a: '亡羊補牢', opts: ['亡羊補牢', '刻舟求劍', '掩耳盜鈴', '杯弓蛇影'] },
+        { tag: '成語意思辨析', q: '比喻藉著別人的威勢來嚇唬人，這個成語是？', a: '狐假虎威', opts: ['狐假虎威', '虎頭蛇尾', '龍飛鳳舞', '雞飛狗跳'] },
+        { tag: '成語意思辨析', q: '形容人讀書非常用功、專心致志，可以用哪個成語？', a: '手不釋卷', opts: ['手不釋卷', '三心二意', '七上八下', '目瞪口呆'] },
+        { tag: '成語意思辨析', q: '形容天氣非常晴朗、天空中沒有一絲雲朵，叫做？', a: '晴空萬里', opts: ['晴空萬里', '傾盆大雨', '天寒地凍', '烏雲密布'] },
+        { tag: '成語意思辨析', q: '形容大家意見一致、一起合作努力，這叫做？', a: '同心協力', opts: ['同心協力', '各自為政', '半途而廢', '自言自語'] },
+        { tag: '成語意思辨析', q: '做事只做一半就放棄，無法堅持到底，叫做？', a: '半途而廢', opts: ['半途而廢', '持之以恆', '全神貫注', '一舉兩得'] },
+        { tag: '成語意思辨析', q: '形容非常驚訝，眼睛睜得大大的、說不出話來，叫做？', a: '目瞪口呆', opts: ['目瞪口呆', '眉開眼笑', '手舞足蹈', '心平氣和'] },
+        { tag: '成語意思辨析', q: '比喻自己欺騙自己，以為捂住耳朵別人就聽不到？', a: '掩耳盜鈴', opts: ['掩耳盜鈴', '自相矛盾', '畫餅充飢', '坐井觀天'] },
+        { tag: '成語意思辨析', q: '形容說話或做事非常有條理，前呼後應、井然有序？', a: '井井有條', opts: ['井井有條', '亂七八糟', '手忙腳亂', '一塌糊塗'] },
+        { tag: '成語意思辨析', q: '形容做事一開始很認真，但後來草草結束、不負責任？', a: '虎頭蛇尾', opts: ['虎頭蛇尾', '有始有終', '精益求精', '一絲不苟'] },
+        { tag: '成語意思辨析', q: '形容做一件事，同時可以得到兩種好處？', a: '一舉兩得', opts: ['一舉兩得', '得不償失', '兩全其美', '一無所有'] },
+        { tag: '成語意思辨析', q: '比喻不了解對方的程度，講了對方也聽不懂？', a: '對牛彈琴', opts: ['對牛彈琴', '知音難覓', '言之有理', '口若懸河'] },
+        // 情境填空
+        { tag: '成語情境填空', q: '今天是大隊接力比賽，我們班（　　），終於贏得第一名！', a: '同心協力', opts: ['同心協力', '各自為政', '畫蛇添足', '守株待兔'] },
+        { tag: '成語情境填空', q: '小明寫作文已經很完整了，卻又硬加不相干的句子，真是（　　）。', a: '畫蛇添足', opts: ['畫蛇添足', '畫龍點睛', '亡羊補牢', '如魚得水'] },
+        { tag: '成語情境填空', q: '這次數學沒考好沒關係，只要（　　）趕快訂正，下次一定會進步。', a: '亡羊補牢', opts: ['亡羊補牢', '半途而廢', '掩耳盜鈴', '刻舟求劍'] },
+        { tag: '成語情境填空', q: '這隻小狗在草地上跑得（　　），看起來好開心。', a: '活蹦亂跳', opts: ['活蹦亂跳', '無精打采', '目瞪口呆', '一動不動'] },
+        { tag: '成語情境填空', q: '老師走進教室時，原本吵鬧的同學立刻（　　）。', a: '鴉雀無聲', opts: ['鴉雀無聲', '人聲鼎沸', '雞飛狗跳', '歡聲雷動'] },
+        { tag: '成語情境填空', q: '妹妹只要一拿到最喜歡的繪本，就會（　　）地看個不停。', a: '全神貫注', opts: ['全神貫注', '三心二意', '東張西望', '心不在焉'] },
+        { tag: '成語情境填空', q: '我們要把房間整理得（　　），找東西才會方便。', a: '一塵不染', opts: ['一塵不染', '滿地狼藉', '烏煙瘴氣', '五花八門'] },
+        { tag: '成語情境填空', q: '聽到媽媽週末要帶我們去遊樂園，弟弟開心到（　　）。', a: '手舞足蹈', opts: ['手舞足蹈', '垂頭喪氣', '怒髮衝冠', '提心吊膽'] },
+        { tag: '成語情境填空', q: '你不能光靠運氣等著撿到錢，這樣跟（　　）有什麼不一樣？', a: '守株待兔', opts: ['守株待兔', '勤能補拙', '聞雞起舞', '水滴石穿'] },
+        { tag: '成語情境填空', q: '我們應該多讀書、多旅行，才不會變成沒見過世面的（　　）。', a: '井底之蛙', opts: ['井底之蛙', '千里眼', '百事通', '智多星'] },
+        { tag: '成語情境填空', q: '學騎腳踏車雖然會跌倒，但只要（　　），一定能學會。', a: '持之以恆', opts: ['持之以恆', '半途而廢', '一曝十寒', '虎頭蛇尾'] },
+        { tag: '成語情境填空', q: '公園裡開滿了紅的、黃的、紫的花朵，真是（　　）。', a: '百花齊放', opts: ['百花齊放', '草木皆兵', '冰天雪地', '落葉歸根'] },
+        { tag: '成語情境填空', q: '聽到背後傳來奇怪的聲音，哥哥嚇得（　　）不敢回頭。', a: '毛骨悚然', opts: ['毛骨悚然', '眉開眼笑', '心曠神怡', '神清氣爽'] },
+        { tag: '成語情境填空', q: '這家店的蛋糕非常好吃，每天排隊的人都（　　）。', a: '絡繹不絕', opts: ['絡繹不絕', '冷冷清清', '空無一人', '門可羅雀'] },
+        { tag: '成語情境填空', q: '他明明知道是自己打破花瓶，卻說謊賴給小貓，真是（　　）。', a: '自欺欺人', opts: ['自欺欺人', '誠實守信', '光明磊落', '實事求是'] },
+        // 成語故事典故
+        { tag: '成語故事', q: '古代有個賣矛又賣盾的人，說自己的矛什麼都能刺穿、盾什麼都刺不破。這是哪個故事？', a: '自相矛盾', opts: ['自相矛盾', '刻舟求劍', '葉公好龍', '拔苗助長'] },
+        { tag: '成語故事', q: '一個農夫急著想讓禾苗長高，就把禾苗一株一株往上拔，結果全枯死了。這是？', a: '拔苗助長', opts: ['拔苗助長', '守株待兔', '亡羊補牢', '愚公移山'] },
+        { tag: '成語故事', q: '一個楚國人搭船時劍掉進河裡，他卻在船邊刻記號說「劍從這裡掉下去」。這是？', a: '刻舟求劍', opts: ['刻舟求劍', '井底之蛙', '畫蛇添足', '對牛彈琴'] },
+        { tag: '成語故事', q: '古代有個老人覺得家門前的大山太擋路，決定帶著子孫一天天把山挖平。這是？', a: '愚公移山', opts: ['愚公移山', '鐵杵磨針', '聞雞起舞', '水落石出'] },
+        { tag: '成語故事', q: '大詩人李白小時候看到老婆婆把鐵棒磨成繡花針，從此發奮讀書。這是？', a: '鐵杵磨針', opts: ['鐵杵磨針', '鑿壁偷光', '懸樑刺股', '囊螢映雪'] },
+        { tag: '成語故事', q: '只要天天努力不間斷，就像水滴不斷滴在石頭上也能滴穿石頭。這是？', a: '水滴石穿', opts: ['水滴石穿', '一舉兩得', '海市蜃樓', '風和日麗'] },
+        { tag: '成語故事', q: '祖逖一聽到公雞叫就起床練劍，形容非常勤奮努力的成語是？', a: '聞雞起舞', opts: ['聞雞起舞', '守株待兔', '虎頭蛇尾', '坐享其成'] },
+        { tag: '成語故事', q: '有人喝醉酒看到杯子裡倒映著牆上的弓影，誤以為是蛇而嚇得生病。這是？', a: '杯弓蛇影', opts: ['杯弓蛇影', '狐假虎威', '打草驚蛇', '畫蛇添足'] },
+        { tag: '成語故事', q: '一隻聰明的小狐狸走在老虎前面，讓森林裡的動物都害怕逃跑。這是？', a: '狐假虎威', opts: ['狐假虎威', '如魚得水', '對牛彈琴', '亡羊補牢'] },
+        { tag: '成語故事', q: '戰國時有個人家裡沒油燈，就在牆上鑿一個小洞借鄰居的燈光讀書。這是？', a: '鑿壁偷光', opts: ['鑿壁偷光', '手不釋卷', '聞雞起舞', '鐵杵磨針'] }
+      ];
+
+      // ==================== 5. 三年級自然題庫 (55 題) ====================
+      const SCIENCE_G3_BANK = [
+        // 植物的身體
+        { tag: '植物的身體', q: '植物哪一個部位主要負責抓住土壤，並吸收水分和養分？', a: '根', opts: ['根', '葉', '花', '果實'] },
+        { tag: '植物的身體', q: '植物製造養分（光合作用）和蒸散水分最主要的部位是？', a: '葉', opts: ['葉', '根', '種子', '花瓣'] },
+        { tag: '植物的身體', q: '植物哪一個部位負責把根部吸收的水分輸送到葉子？', a: '莖', opts: ['莖', '花', '果實', '種子'] },
+        { tag: '植物的身體', q: '地瓜（甘藷）我們平常吃的部分，是植物的哪一個器官？', a: '塊根（根）', opts: ['塊根（根）', '果實', '花朵', '葉子'] },
+        { tag: '植物的身體', q: '馬鈴薯我們平常吃的部分，其實是植物的哪一個部位？', a: '塊莖（莖）', opts: ['塊莖（莖）', '根部', '種子', '花苞'] },
+        { tag: '植物的身體', q: '葉子在莖上排列得錯開不重疊，最主要是為了什麼？', a: '充分照到陽光', opts: ['充分照到陽光', '比較好看', '躲避昆蟲', '方便開花'] },
+        { tag: '植物的身體', q: '花朵授粉成功、花瓣凋謝後，哪個部位會發育成果實？', a: '子房（雌蕊）', opts: ['子房（雌蕊）', '花萼', '雄蕊', '葉柄'] },
+        { tag: '植物的身體', q: '果實裡面通常包著什麼，可以長出新的小植物？', a: '種子', opts: ['種子', '根毛', '花蜜', '樹皮'] },
+        { tag: '植物的身體', q: '葉片上可以看到一條一條的紋路，這叫做什麼？', a: '葉脈', opts: ['葉脈', '年輪', '氣孔', '根系'] },
+        { tag: '植物的身體', q: '網狀脈的植物，它的根系通常屬於哪一種？', a: '軸根系', opts: ['軸根系', '鬚根系', '氣生根', '水生根'] },
+        { tag: '植物的身體', q: '平行脈的植物（例如稻子、玉米），它的根系通常是？', a: '鬚根系', opts: ['鬚根系', '軸根系', '塊根', '板根'] },
+        // 磁鐵的奧秘
+        { tag: '磁鐵的奧秘', q: '磁鐵哪一個部位的磁力最強？', a: '兩端（磁極）', opts: ['兩端（磁極）', '正中間', '只有N極', '整支都一樣強'] },
+        { tag: '磁鐵的奧秘', q: '把兩塊磁鐵的 N 極和 N 極靠近，會發生什麼現象？', a: '互相排斥', opts: ['互相排斥', '互相吸引', '沒有反應', '磁力消失'] },
+        { tag: '磁鐵的奧秘', q: '把磁鐵的 N 極和 S 極靠近，會發生什麼現象？', a: '互相吸引', opts: ['互相吸引', '互相排斥', '沒有反應', '變成兩塊'] },
+        { tag: '磁鐵的奧秘', q: '下列哪一種物品「不能」被磁鐵吸引？', a: '塑膠尺與銅幣', opts: ['塑膠尺與銅幣', '鐵釘', '迴紋針', '鐵製剪刀'] },
+        { tag: '磁鐵的奧秘', q: '將磁鐵自由懸掛靜止後，N 極會指向哪一個方向？', a: '北方', opts: ['北方', '南方', '東方', '西方'] },
+        { tag: '磁鐵的奧秘', q: '指北針的指針其實就是一個小磁鐵，它是利用什麼原理？', a: '異極相吸、同極相斥', opts: ['異極相吸、同極相斥', '熱脹冷縮', '浮力原理', '空氣壓力'] },
+        { tag: '磁鐵的奧秘', q: '如果在磁鐵和迴紋針之間隔著一張薄紙片，磁鐵還能吸住迴紋針嗎？', a: '可以，磁力能穿透薄紙', opts: ['可以，磁力能穿透薄紙', '完全吸不住', '紙片會燃燒', '迴紋針會變大'] },
+        { tag: '磁鐵的奧秘', q: '一塊長條形磁鐵不小心摔斷成兩截，斷掉的每一截會有幾個磁極？', a: '仍有 N 極和 S 極', opts: ['仍有 N 極和 S 極', '只剩 N 極', '只剩 S 極', '完全沒有磁極'] },
+        { tag: '磁鐵的奧秘', q: '下列哪一種生活用品利用了磁鐵的原理？', a: '冰箱門磁條與文具盒', opts: ['冰箱門磁條與文具盒', '橡皮擦', '玻璃水杯', '木頭鉛筆'] },
+        // 空氣與風
+        { tag: '空氣與風', q: '把空杯子倒扣壓進水裡，水沒有流進杯子裡，這證明空氣有什麼特性？', a: '空氣佔有空間', opts: ['空氣佔有空間', '空氣有顏色', '空氣有香味', '空氣會發光'] },
+        { tag: '空氣與風', q: '空氣流動時就會形成什麼？', a: '風', opts: ['風', '雲', '彩虹', '露水'] },
+        { tag: '空氣與風', q: '風向計的箭頭指向「東方」，表示現在吹的是什麼風？', a: '東風', opts: ['東風', '西風', '南風', '北風'] },
+        { tag: '空氣與風', q: '擠壓充滿空氣的塑膠袋，鬆手後塑膠袋會彈回來，這表示空氣可以？', a: '被壓縮且具有彈性', opts: ['被壓縮且具有彈性', '變成石頭', '永遠消失', '變成水'] },
+        { tag: '空氣與風', q: '下列哪一種做法可以讓風車轉得最快？', a: '用電風扇強風吹', opts: ['用電風扇強風吹', '放在無風的教室裡', '用嘴巴輕輕吹', '蓋上蓋子'] },
+        { tag: '空氣與風', q: '我們看不見空氣，也摸不到空氣，但可以透過什麼察覺它的存在？', a: '樹葉搖動與呼吸感覺', opts: ['樹葉搖動與呼吸感覺', '用顯微鏡看顏色', '用耳朵聽聲音', '用舌頭嘗味道'] },
+        // 溶解與廚房科學
+        { tag: '溶解的秘密', q: '把食鹽放進水中攪拌後不見了，鹽水喝起來鹹鹹的，這叫做什麼現象？', a: '溶解', opts: ['溶解', '蒸發', '凝固', '沉澱'] },
+        { tag: '溶解的秘密', q: '下列哪一種物質放進水裡攪拌後「不會」溶解？', a: '沙子和胡椒粉', opts: ['沙子和胡椒粉', '砂糖', '食鹽', '小蘇打粉'] },
+        { tag: '溶解的秘密', q: '怎樣可以讓冰糖在水裡溶解得更快？', a: '用熱水並攪拌', opts: ['用熱水並攪拌', '用冰水不動它', '放在冰箱裡', '減少水量'] },
+        { tag: '溶解的秘密', q: '在一杯固定水量的水中一直加食鹽，最後杯底出現無法溶解的鹽粒，這表示？', a: '達到溶解飽和（溶解量有限）', opts: ['達到溶解飽和（溶解量有限）', '食鹽壞掉了', '水變冰塊了', '湯匙太小了'] },
+        { tag: '廚房的科學', q: '紫色高麗菜汁遇到檸檬汁（酸性）時，顏色會變成什麼色？', a: '偏紅色（粉紅色）', opts: ['偏紅色（粉紅色）', '偏綠色', '黑色', '無色透明'] },
+        { tag: '廚房的科學', q: '紫色高麗菜汁遇到小蘇打水（鹼性）時，顏色會變成什麼色？', a: '偏藍綠色', opts: ['偏藍綠色', '鮮紅色', '紫色不變', '金黃色'] },
+        { tag: '廚房的科學', q: '小蘇打粉加上白醋會產生許多氣泡，這些氣泡主要是哪一種氣體？', a: '二氧化碳', opts: ['二氧化碳', '氧氣', '氫氣', '水蒸氣'] },
+        // 水的三態與天氣
+        { tag: '水的三態變化', q: '水在 0℃ 以下會結成固態，叫做什麼？', a: '冰', opts: ['冰', '水蒸氣', '雲', '露水'] },
+        { tag: '水的三態變化', q: '濕衣服曬在太陽下會變乾，是因為水變成看不見的什麼跑到空氣中？', a: '水蒸氣', opts: ['水蒸氣', '小冰晶', '白煙', '泡沫'] },
+        { tag: '水的三態變化', q: '從冰箱拿出的冰飲料杯壁上出現小水珠，這些小水珠是怎麼來的？', a: '空氣中的水蒸氣遇冷凝結', opts: ['空氣中的水蒸氣遇冷凝結', '杯子破洞漏水', '冰塊穿過杯子', '飲料滿出來'] },
+        { tag: '水的三態變化', q: '煮開水時，壺嘴冒出的「白煙」其實是什麼？', a: '水蒸氣遇冷變成的小水滴', opts: ['水蒸氣遇冷變成的小水滴', '純水蒸氣氣體', '燒焦的煙霧', '灰塵'] },
+        { tag: '天氣觀測', q: '測量氣溫時，溫度計應該放在哪裡測量最準確？', a: '通風且陰涼的地方', opts: ['通風且陰涼的地方', '陽光直接曝曬下', '密閉的車廂內', '熱水杯旁邊'] },
+        { tag: '天氣觀測', q: '測量雨量時，應該使用哪一種形狀的容器當作雨量器？', a: '上下一樣粗的直筒容器', opts: ['上下一樣粗的直筒容器', '上寬下窄的漏斗', '上窄下寬的瓶子', '淺淺的盤子'] },
+        { tag: '天氣觀測', q: '雨量的計算單位通常是什麼？', a: '毫米（mm）', opts: ['毫米（mm）', '公斤（kg）', '公尺（m）', '公升（L）'] },
+        // 動物與生活常識
+        { tag: '動物的身體', q: '昆蟲的身體分成頭、胸、腹三部分，而且胸部有幾隻腳？', a: '6 隻腳（3對）', opts: ['6 隻腳（3對）', '8 隻腳（4對）', '4 隻腳', '10 隻腳'] },
+        { tag: '動物的身體', q: '蜘蛛有 8 隻腳，身體分成頭胸部和腹部，請問蜘蛛是昆蟲嗎？', a: '不是昆蟲', opts: ['不是昆蟲', '是昆蟲', '是兩棲類', '是爬蟲類'] },
+        { tag: '動物的身體', q: '魚類主要用身體的哪一個構造在水中呼吸？', a: '鰓', opts: ['鰓', '肺', '魚鰭', '魚鱗'] },
+        { tag: '動物的身體', q: '青蛙小時候（蝌蚪）用鰓呼吸，長大後主要用什麼呼吸？', a: '肺和皮膚', opts: ['肺和皮膚', '還是用鰓', '用尾巴', '用嘴巴喝水'] },
+        { tag: '力與運動', q: '推不動重重的書桌，最主要是因為書桌和地面之間有什麼力在阻擋？', a: '摩擦力', opts: ['摩擦力', '磁力', '浮力', '風力'] },
+        { tag: '力與運動', q: '在鞋底刻上深深的紋路，最主要的目的是什麼？', a: '增加摩擦力，防止滑倒', opts: ['增加摩擦力，防止滑倒', '減少摩擦力', '讓鞋子變輕', '省材料'] },
+        { tag: '力與運動', q: '用力拉橡皮筋，橡皮筋變長了；鬆手後又恢復原狀，這是因為？', a: '物體受力形變與彈力', opts: ['物體受力形變與彈力', '磁力作用', '熱脹冷縮', '溶解現象'] },
+        { tag: '地球與環境', q: '地球上大部分的水資源都是鹹的，它們主要分布在哪裡？', a: '海洋', opts: ['海洋', '河流', '地下水', '湖泊'] },
+        { tag: '生活科學', q: '使用溫度計讀取刻度時，眼睛應該和液柱頂端保持什麼角度？', a: '平視（一樣高）', opts: ['平視（一樣高）', '從上往下俯視', '從下往上仰視', '閉一隻眼斜看'] },
+        { tag: '生活科學', q: '量筒在測量液體體積時，應該放在哪裡讀數才準確？', a: '平坦的桌面上', opts: ['平坦的桌面上', '拿在手上晃動', '斜斜靠在書本上', '舉高過頭頂'] },
+        { tag: '生活科學', q: '下列哪一種行為最符合節約能源與愛護環境？', a: '隨手關燈並自備環保杯', opts: ['隨手關燈並自備環保杯', '冷氣開整天不關', '洗手水龍頭開最大', '每天用免洗餐具'] },
+        { tag: '生活科學', q: '太陽每天從東方升起，中午時影子會變得比較長還是比較短？', a: '比較短', opts: ['比較短', '比較長', '完全不會變', '影子會變成紅色'] },
+        { tag: '生活科學', q: '影子產生的三個必要條件是：光源、物體，以及什麼？', a: '不透光（能擋住光線）', opts: ['不透光（能擋住光線）', '一定要有風', '一定要有水', '物體必須會動'] },
+        { tag: '動物的運動', q: '鳥類能夠在天空飛翔，主要是靠身體的哪一個構造？', a: '翅膀與羽毛', opts: ['翅膀與羽毛', '前腳', '尾巴', '嘴巴'] },
+        { tag: '動物的運動', q: '蚯蚓沒有腳，它是靠身體一伸一縮蠕動前進，主要生活在哪裡？', a: '潮濕鬆軟的泥土裡', opts: ['潮濕鬆軟的泥土裡', '大樹樹梢上', '深海珊瑚礁', '乾燥的沙漠石頭上'] }
+      ];
+
+      // ==================== 6. 年級與模式設定（小一 5 類、小三 5 類） ====================
+      const GRADE_CONFIG = {
+        g1: {
+          title: '🌟 一年級快樂學習',
+          bodyClass: 'grade-1',
+          defaultMode: 'g1_addsub20',
+          modes: [
+            { id: 'g1_addsub20', label: '➕ 加減法20<br>(數字鍵盤)' },
+            { id: 'g1_bopomofo', label: '🔤 ㄅㄆㄇ詞彙<br>(捲舌與鼻音)' },
+            { id: 'g1_clock', label: '⏰ 認識時鐘<br>(整點與半點)' },
+            { id: 'g1_money', label: '💰 認識錢幣<br>(50元內算總額)' },
+            { id: 'g1_english', label: 'ABC 英文單字<br>(圖文配對)' }
+          ]
+        },
+        g3: {
+          title: '🚀 三年級挑戰王',
+          bodyClass: 'grade-3',
+          defaultMode: 'g3_mul2x1',
+          modes: [
+            { id: 'g3_mul2x1', label: '✖️ 兩位數乘法<br>(進階計算)' },
+            { id: 'g3_unit', label: '📏 單位換算<br>(長度/重量/時間)' },
+            { id: 'g3_chinese', label: '📖 國語大挑戰<br>(字詞/部首/修辭)' },
+            { id: 'g3_idiom', label: '📜 成語故事<br>(填空與意思)' },
+            { id: 'g3_science', label: '🔬 自然小博士<br>(植物/磁鐵/水)' }
+          ]
+        }
+      };
+
+      const MILESTONES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
       let state = {
-        mode: 'add10',
+        grade: 'g1',
+        mode: 'g1_addsub20',
         currentQIndex: 0,
         correctCount: 0,
         combo: 0,
         currentInput: '',
         isLocked: false,
-        wordDeck: [],
-        question: { html: '', plain: '', answer: '', choices: [], speakText: '', isUnit: false, isWord: false },
-        record: { totalStars: 0, bestAccuracy: 0, milestonesPlayed: [] }
+        decks: {
+          g1_bopomofo: [],
+          g1_english: [],
+          g3_chinese: [],
+          g3_idiom: [],
+          g3_science: []
+        },
+        question: {
+          type: 'keypad', // 'keypad' | 'bopomofo' | 'clock' | 'english' | 'quiz'
+          html: '',
+          plain: '',
+          answer: '',
+          choices: [],
+          speakText: '',
+          speakLang: 'zh-TW',
+          speakBtnLabel: '🔊 唸出這個詞',
+          isUnit: false
+        },
+        records: {
+          g1: { totalStars: 0, bestAccuracy: 0, milestonesPlayed: [] },
+          g3: { totalStars: 0, bestAccuracy: 0, milestonesPlayed: [] }
+        }
       };
 
+      // DOM 參照
+      const gradeTabs = document.querySelectorAll('.grade-tab');
+      const appTitle = document.getElementById('appTitle');
       const totalStarsEl = document.getElementById('totalStars');
       const bestAccuracyEl = document.getElementById('bestAccuracy');
-      const modeButtons = document.querySelectorAll('.mode-btn');
+      const nextGoalPill = document.getElementById('nextGoalPill');
+      const modeSelector = document.getElementById('modeSelector');
       const gameArea = document.getElementById('gameArea');
       const summaryArea = document.getElementById('summaryArea');
       const progressText = document.getElementById('progressText');
       const comboBadge = document.getElementById('comboBadge');
       const questionText = document.getElementById('questionText');
+      const audioControls = document.getElementById('audioControls');
       const speakBtn = document.getElementById('speakBtn');
+      const autoSpeakCheck = document.getElementById('autoSpeakCheck');
       const bopomofoHint = document.getElementById('bopomofoHint');
       const feedbackMsg = document.getElementById('feedbackMsg');
       const keypad = document.getElementById('keypad');
@@ -718,21 +1548,26 @@
       const pandaCrowd = document.getElementById('pandaCrowd');
       const skipAnimBtn = document.getElementById('skipAnimBtn');
 
-      function speakWord(text) {
+      function currentRecord() {
+        return state.records[state.grade];
+      }
+
+      function speakWord(text, lang = 'zh-TW') {
+        if (!text) return;
         if (!('speechSynthesis' in window)) {
-          bopomofoHint.textContent = '此裝置不支援語音朗讀，請家長協助唸出詞彙。';
+          bopomofoHint.textContent = '此裝置不支援語音朗讀，請看圖片猜猜看！';
           return;
         }
         try {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = 'zh-TW';
-          utter.rate = 0.88;
+          utter.lang = lang;
+          utter.rate = lang === 'en-US' ? 0.85 : 0.88;
           window.speechSynthesis.speak(utter);
         } catch (e) {}
       }
 
-      // Web Audio API
+      // ==================== 音效引擎 ====================
       let audioCtx = null;
       function getAudioContext() {
         if (!audioCtx) {
@@ -752,22 +1587,33 @@
           const gain = ctx.createGain();
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
           gain.gain.setValueAtTime(0.18, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
           osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.36);
+          osc.start(now); osc.stop(now + 0.37);
         } else if (type === 'fanfare') {
-          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((freq, i) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now + i * 0.11);
-            gain.gain.setValueAtTime(0.16, now + i * 0.11);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.5);
+            osc.frequency.setValueAtTime(freq, now + i * 0.1);
+            gain.gain.setValueAtTime(0.17, now + i * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.55);
             osc.connect(gain); gain.connect(ctx.destination);
-            osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.52);
+            osc.start(now + i * 0.1); osc.stop(now + i * 0.1 + 0.57);
           });
+        } else if (type === 'launch') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.25);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.27);
         } else if (type === 'gentle') {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -781,7 +1627,7 @@
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.setValueAtTime(440, now);
           gain.gain.setValueAtTime(0.05, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
           osc.connect(gain); gain.connect(ctx.destination);
@@ -789,11 +1635,14 @@
         }
       }
 
-      // 煙火與熊貓動畫系統
+      // ==================== 華麗物理煙火與紙花引擎 ====================
       let fwParticles = [];
+      let fwRockets = [];
+      let fwConfetti = [];
       let fwAnimId = null;
       let fwTimers = [];
       let stageTimer = null;
+      let nextQuestionTimer = null;
       let activeNextCallback = null;
 
       function resizeCanvas() {
@@ -803,48 +1652,206 @@
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
 
-      function spawnBurst(x, y, count, palette, level) {
-        const speedBase = level === 'super' ? 4.2 : level === 'grand' ? 3.5 : 2.5;
-        const speedSpread = level === 'super' ? 8.5 : level === 'grand' ? 6.5 : 4.2;
+      function launchRocket(targetX, targetY, palette, style) {
+        playSound('launch');
+        fwRockets.push({
+          x: targetX + (Math.random() - 0.5) * 120,
+          y: fireworksCanvas.height + 10,
+          targetX,
+          targetY,
+          vy: -(11 + Math.random() * 4),
+          vx: (targetX - (targetX + (Math.random() - 0.5) * 120)) * 0.02,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          palette,
+          style,
+          trail: []
+        });
+        if (!fwAnimId) runFireworksLoop();
+      }
+
+      function spawnExplosion(x, y, palette, style) {
+        const isGrand = style === 'grand' || style === 'super' || style === 'heart' || style === 'star';
+        const count = style === 'super' ? 110 : isGrand ? 80 : 50;
+        const speedBase = style === 'super' ? 3.8 : isGrand ? 3.0 : 2.2;
+        const speedSpread = style === 'super' ? 8.5 : isGrand ? 6.5 : 4.5;
+
         for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
-          const speed = speedBase + Math.random() * speedSpread;
+          let vx, vy;
+          const t = (Math.PI * 2 * i) / count;
+
+          if (style === 'heart') {
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            const scale = 0.42 + Math.random() * 0.08;
+            vx = hx * scale;
+            vy = hy * scale;
+          } else if (style === 'star') {
+            const r = (i % 2 === 0 ? 1 : 0.45) * (6.8 + Math.random() * 1.2);
+            const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+            vx = Math.cos(angle) * r;
+            vy = Math.sin(angle) * r;
+          } else {
+            const angle = t + (Math.random() - 0.5) * 0.25;
+            const speed = speedBase + Math.random() * speedSpread;
+            vx = Math.cos(angle) * speed;
+            vy = Math.sin(angle) * speed;
+          }
+
           fwParticles.push({
-            x, y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
+            x, y, vx, vy,
             life: 1,
-            decay: 0.01 + Math.random() * 0.012,
+            decay: 0.009 + Math.random() * 0.011,
             color: palette[Math.floor(Math.random() * palette.length)],
-            size: level === 'super' ? 4 + Math.random() * 3 : level === 'grand' ? 3.5 + Math.random() * 2.5 : 2.8 + Math.random() * 1.8,
-            twinkle: level !== 'normal' && Math.random() < 0.45
+            size: style === 'super' ? 3.8 + Math.random() * 2.8 : 3 + Math.random() * 2.2,
+            twinkle: isGrand && Math.random() < 0.55,
+            subBurst: (style === 'grand' || style === 'super') && i % 18 === 0,
+            trail: []
           });
         }
       }
 
+      function spawnConfettiRain(amount) {
+        const colors = ['#facc15', '#fb7185', '#38bdf8', '#4ade80', '#c084fc', '#fb923c', '#ffffff'];
+        for (let i = 0; i < amount; i++) {
+          fwConfetti.push({
+            x: Math.random() * fireworksCanvas.width,
+            y: -20 - Math.random() * 260,
+            vx: (Math.random() - 0.5) * 2.5,
+            vy: 2.2 + Math.random() * 3.2,
+            w: 8 + Math.random() * 7,
+            h: 5 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.18,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            life: 1
+          });
+        }
+        if (!fwAnimId) runFireworksLoop();
+      }
+
       function runFireworksLoop() {
         fwCtx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+
+        for (let i = fwRockets.length - 1; i >= 0; i--) {
+          const r = fwRockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 8) r.trail.shift();
+          r.x += r.vx;
+          r.y += r.vy;
+          r.vy *= 0.97;
+
+          fwCtx.save();
+          for (let j = 0; j < r.trail.length; j++) {
+            fwCtx.globalAlpha = (j / r.trail.length) * 0.7;
+            fwCtx.fillStyle = r.color;
+            fwCtx.beginPath();
+            fwCtx.arc(r.trail[j].x, r.trail[j].y, 2.5, 0, Math.PI * 2);
+            fwCtx.fill();
+          }
+          fwCtx.restore();
+
+          if (r.y <= r.targetY || r.vy > -1.5) {
+            spawnExplosion(r.x, r.y, r.palette, r.style);
+            fwRockets.splice(i, 1);
+          }
+        }
+
         for (let i = fwParticles.length - 1; i >= 0; i--) {
           const p = fwParticles[i];
-          p.x += p.vx; p.y += p.vy; p.vy += 0.065; p.vx *= 0.985; p.vy *= 0.985; p.life -= p.decay;
-          if (p.life <= 0) { fwParticles.splice(i, 1); continue; }
+          p.trail.push({ x: p.x, y: p.y });
+          if (p.trail.length > 5) p.trail.shift();
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.068;
+          p.vx *= 0.982;
+          p.vy *= 0.982;
+          p.life -= p.decay;
+
+          if (p.subBurst && p.life < 0.45) {
+            p.subBurst = false;
+            for (let k = 0; k < 10; k++) {
+              const a = (Math.PI * 2 * k) / 10;
+              fwParticles.push({
+                x: p.x, y: p.y,
+                vx: Math.cos(a) * 2.5,
+                vy: Math.sin(a) * 2.5,
+                life: 0.65,
+                decay: 0.022,
+                color: '#ffffff',
+                size: 2.2,
+                twinkle: true,
+                subBurst: false,
+                trail: []
+              });
+            }
+          }
+
+          if (p.life <= 0) {
+            fwParticles.splice(i, 1);
+            continue;
+          }
+
           fwCtx.save();
-          fwCtx.globalAlpha = p.twinkle ? Math.max(0, p.life * (0.35 + 0.65 * Math.sin(Date.now() * 0.05))) : Math.max(0, p.life);
+          const alpha = p.twinkle
+            ? Math.max(0, p.life * (0.3 + 0.7 * Math.sin(Date.now() * 0.06 + i)))
+            : Math.max(0, p.life);
+
+          if (p.trail.length > 1) {
+            fwCtx.strokeStyle = p.color;
+            fwCtx.lineWidth = p.size * 0.75;
+            fwCtx.globalAlpha = alpha * 0.45;
+            fwCtx.beginPath();
+            fwCtx.moveTo(p.trail[0].x, p.trail[0].y);
+            for (let t = 1; t < p.trail.length; t++) {
+              fwCtx.lineTo(p.trail[t].x, p.trail[t].y);
+            }
+            fwCtx.stroke();
+          }
+
+          fwCtx.globalAlpha = alpha;
           fwCtx.fillStyle = p.color;
-          fwCtx.beginPath(); fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); fwCtx.fill();
+          fwCtx.shadowBlur = 10;
+          fwCtx.shadowColor = p.color;
+          fwCtx.beginPath();
+          fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fwCtx.fill();
           fwCtx.restore();
         }
-        if (fwParticles.length > 0) fwAnimId = requestAnimationFrame(runFireworksLoop);
-        else { fireworksCanvas.style.display = 'none'; fwAnimId = null; }
+
+        for (let i = fwConfetti.length - 1; i >= 0; i--) {
+          const c = fwConfetti[i];
+          c.x += c.vx + Math.sin(Date.now() * 0.004 + i) * 0.8;
+          c.y += c.vy;
+          c.rot += c.rotSpeed;
+          if (c.y > fireworksCanvas.height + 30) {
+            fwConfetti.splice(i, 1);
+            continue;
+          }
+          fwCtx.save();
+          fwCtx.translate(c.x, c.y);
+          fwCtx.rotate(c.rot);
+          fwCtx.fillStyle = c.color;
+          fwCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          fwCtx.restore();
+        }
+
+        if (fwParticles.length > 0 || fwRockets.length > 0 || fwConfetti.length > 0) {
+          fwAnimId = requestAnimationFrame(runFireworksLoop);
+        } else {
+          fireworksCanvas.style.display = 'none';
+          fwAnimId = null;
+        }
       }
 
       function showBanner(text, duration) {
         milestoneBanner.textContent = text;
         milestoneBanner.classList.add('show');
-        setTimeout(() => milestoneBanner.classList.remove('show'), duration);
+        const t = setTimeout(() => milestoneBanner.classList.remove('show'), duration);
+        fwTimers.push(t);
       }
 
-      function triggerFireworks(level, customDuration) {
+      function triggerFireworks(style, durationMs, withConfetti = false) {
         resizeCanvas();
         fireworksCanvas.style.display = 'block';
         playSound('fanfare');
@@ -852,98 +1859,275 @@
         const palettes = {
           normal: ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6'],
           grand: ['#facc15', '#fb923c', '#f43f5e', '#38bdf8', '#4ade80', '#e879f9', '#ffffff'],
+          heart: ['#fb7185', '#f43f5e', '#fda4af', '#facc15', '#ffffff'],
+          star: ['#fde047', '#facc15', '#38bdf8', '#a78bfa', '#ffffff'],
           super: ['#fde047', '#ff6b6b', '#4ecdc4', '#a78bfa', '#f472b6', '#38bdf8', '#ffffff']
         };
-        const bursts = level === 'super' ? 24 : level === 'grand' ? 10 : 5;
-        const interval = level === 'super' ? 360 : level === 'grand' ? 360 : 480;
-        const duration = customDuration || (level === 'grand' ? 4600 : 3400);
-        for (let i = 0; i < bursts; i++) {
+
+        const waves = style === 'super' ? 22 : style === 'grand' ? 11 : (style === 'heart' || style === 'star') ? 9 : 6;
+        const interval = Math.max(280, Math.floor((durationMs - 1200) / waves));
+
+        if (withConfetti) {
+          spawnConfettiRain(style === 'super' ? 140 : 75);
+        }
+
+        for (let i = 0; i < waves; i++) {
           const t = setTimeout(() => {
-            spawnBurst(w * (0.1 + Math.random() * 0.8), h * (0.1 + Math.random() * 0.52), level === 'super' ? 95 : level === 'grand' ? 70 : 42, palettes[level], level);
-            if (!fwAnimId) runFireworksLoop();
+            const tx = w * (0.14 + Math.random() * 0.72);
+            const ty = h * (0.14 + Math.random() * 0.42);
+            launchRocket(tx, ty, palettes[style] || palettes.grand, style);
           }, i * interval);
           fwTimers.push(t);
         }
-        return duration;
       }
 
-      function pandaSvgMarkup() {
-        return `<svg class="panda-svg" viewBox="0 0 200 200"><circle cx="52" cy="52" r="22" fill="#1e293b"/><circle cx="148" cy="52" r="22" fill="#1e293b"/><ellipse cx="100" cy="148" rx="48" ry="42" fill="#1e293b"/><ellipse cx="100" cy="146" rx="34" ry="30" fill="#ffffff"/><ellipse cx="52" cy="136" rx="16" ry="28" transform="rotate(24 52 136)" fill="#1e293b"/><g class="panda-arm-right"><ellipse cx="152" cy="132" rx="16" ry="28" transform="rotate(-24 152 132)" fill="#1e293b"/><circle cx="164" cy="154" r="10" fill="#334155"/></g><ellipse cx="74" cy="184" rx="18" ry="12" fill="#1e293b"/><ellipse cx="126" cy="184" rx="18" ry="12" fill="#1e293b"/><ellipse cx="100" cy="92" rx="58" ry="48" fill="#ffffff" stroke="#1e293b" stroke-width="3"/><ellipse cx="76" cy="88" rx="16" ry="19" transform="rotate(14 76 88)" fill="#1e293b"/><ellipse cx="124" cy="88" rx="16" ry="19" transform="rotate(-14 124 88)" fill="#1e293b"/><circle cx="78" cy="86" r="6" fill="#ffffff"/><circle cx="122" cy="86" r="6" fill="#ffffff"/><circle cx="79" cy="85" r="2.8" fill="#0f172a"/><circle cx="121" cy="85" r="2.8" fill="#0f172a"/><ellipse cx="60" cy="106" rx="9" ry="5" fill="#fda4af" opacity="0.8"/><ellipse cx="140" cy="106" rx="9" ry="5" fill="#fda4af" opacity="0.8"/><ellipse cx="100" cy="102" rx="9" ry="6" fill="#1e293b"/><path d="M88 112 Q100 122 112 112" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`;
+      // ==================== 擬真關節分層熊貓 SVG ====================
+      function pandaSvgMarkup(hasCrown = false, hasCape = false) {
+        const crownSvg = hasCrown
+          ? `<g transform="translate(72, 16)">
+               <polygon points="4,28 12,8 28,20 44,8 52,28" fill="#facc15" stroke="#ca8a04" stroke-width="2.5" stroke-linejoin="round"/>
+               <circle cx="12" cy="7" r="3.5" fill="#f43f5e"/>
+               <circle cx="28" cy="18" r="4" fill="#38bdf8"/>
+               <circle cx="44" cy="7" r="3.5" fill="#10b981"/>
+             </g>`
+          : '';
+        const capeSvg = hasCape
+          ? `<path d="M58 116 Q32 162 42 186 L158 186 Q168 162 142 116 Z" fill="#ef4444" opacity="0.9"/>`
+          : '';
+        return `<svg class="panda-svg" viewBox="0 0 200 200">
+          ${capeSvg}
+          <g class="panda-leg-l">
+            <ellipse cx="76" cy="182" rx="19" ry="13" fill="#1e293b"/>
+            <ellipse cx="76" cy="185" rx="11" ry="7" fill="#475569"/>
+          </g>
+          <g class="panda-leg-r">
+            <ellipse cx="124" cy="182" rx="19" ry="13" fill="#1e293b"/>
+            <ellipse cx="124" cy="185" rx="11" ry="7" fill="#475569"/>
+          </g>
+          <ellipse cx="100" cy="146" rx="48" ry="42" fill="#1e293b"/>
+          <ellipse cx="100" cy="145" rx="34" ry="30" fill="#ffffff"/>
+          <g class="panda-arm-left">
+            <ellipse cx="52" cy="136" rx="15" ry="27" transform="rotate(24 52 136)" fill="#1e293b"/>
+          </g>
+          <g class="panda-arm-right">
+            <ellipse cx="152" cy="132" rx="15" ry="27" transform="rotate(-24 152 132)" fill="#1e293b"/>
+            <circle cx="163" cy="153" r="9.5" fill="#475569"/>
+          </g>
+          <g class="panda-head">
+            <g class="panda-ear-l"><circle cx="52" cy="52" r="21" fill="#1e293b"/></g>
+            <g class="panda-ear-r"><circle cx="148" cy="52" r="21" fill="#1e293b"/></g>
+            <ellipse cx="100" cy="92" rx="57" ry="47" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+            <ellipse cx="76" cy="88" rx="16" ry="19" transform="rotate(14 76 88)" fill="#1e293b"/>
+            <ellipse cx="124" cy="88" rx="16" ry="19" transform="rotate(-14 124 88)" fill="#1e293b"/>
+            <circle cx="78" cy="86" r="6.5" fill="#ffffff"/>
+            <circle cx="122" cy="86" r="6.5" fill="#ffffff"/>
+            <circle cx="79.5" cy="85" r="3" fill="#0f172a"/>
+            <circle cx="120.5" cy="85" r="3" fill="#0f172a"/>
+            <circle cx="81" cy="83.5" r="1.3" fill="#ffffff"/>
+            <circle cx="122" cy="83.5" r="1.3" fill="#ffffff"/>
+            <ellipse cx="59" cy="105" rx="9.5" ry="5.5" fill="#fda4af" opacity="0.85"/>
+            <ellipse cx="141" cy="105" rx="9.5" ry="5.5" fill="#fda4af" opacity="0.85"/>
+            <ellipse cx="100" cy="101" rx="9" ry="6" fill="#1e293b"/>
+            <path d="M87 111 Q100 123 113 111" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            ${crownSvg}
+          </g>
+        </svg>`;
       }
 
-      function triggerPandaParade(count, durationMs) {
+      const SPEECH_LINES = [
+        '太厲害啦！🏆', '獎盃送給你！🎉', '超級天才！⭐',
+        '繼續加油喔！🐼', '好棒好棒！👏', '100分表現！👑'
+      ];
+
+      function triggerPandaParade(count, durationMs, hasCrown = false, hasCape = false) {
         playSound('fanfare');
         pandaCrowd.innerHTML = '';
         for (let i = 0; i < count; i++) {
           const member = document.createElement('div');
           member.className = 'panda-member';
           let stopLeft = '50%', bottomPos = '8%', scale = 1.25, delay = 0;
-          if (count === 5) {
-            stopLeft = ['16%', '33%', '50%', '67%', '84%'][i];
-            bottomPos = i % 2 === 0 ? '11%' : '6%';
-            scale = 1.05; delay = i * 0.14;
-          } else if (count === 30) {
-            const row = i % 3, col = Math.floor(i / 3);
-            stopLeft = `${10 + col * 8.8}%`;
-            bottomPos = row === 0 ? '4%' : row === 1 ? '17%' : '30%';
-            scale = row === 0 ? 0.72 : row === 1 ? 0.58 : 0.46;
-            delay = (col * 0.08) + (row * 0.12);
+
+          if (count === 1) {
+            stopLeft = '50%'; bottomPos = '9%'; scale = 1.32; delay = 0;
+          } else if (count === 5) {
+            stopLeft = ['15%', '32.5%', '50%', '67.5%', '85%'][i];
+            bottomPos = i % 2 === 0 ? '12%' : '6%';
+            scale = 1.05; delay = i * 0.13;
+          } else if (count <= 15) {
+            const cols = 5;
+            const row = Math.floor(i / cols);
+            const col = i % cols;
+            stopLeft = `${14 + col * 18}%`;
+            bottomPos = `${5 + row * 13}%`;
+            scale = 0.88 - row * 0.1;
+            delay = col * 0.1 + row * 0.14;
+          } else if (count <= 25) {
+            const cols = 8;
+            const row = Math.floor(i / cols);
+            const col = i % cols;
+            stopLeft = `${10 + col * 11.4}%`;
+            bottomPos = `${4 + row * 12}%`;
+            scale = 0.74 - row * 0.08;
+            delay = col * 0.08 + row * 0.12;
+          } else {
+            const cols = 12;
+            const row = Math.floor(i / cols);
+            const col = i % cols;
+            stopLeft = `${7 + col * 7.8}%`;
+            bottomPos = `${4 + row * 12.5}%`;
+            scale = 0.68 - row * 0.08;
+            delay = col * 0.06 + row * 0.1;
           }
+
           member.style.setProperty('--stop-left', stopLeft);
           member.style.setProperty('--bottom-pos', bottomPos);
-          member.style.setProperty('--scale', scale);
+          member.style.setProperty('--scale', scale.toFixed(2));
           member.style.setProperty('--dur', `${(durationMs / 1000).toFixed(1)}s`);
           member.style.setProperty('--delay', `${delay.toFixed(2)}s`);
-          const showSpeech = count === 1 || count === 5 || (count === 30 && i % 6 === 0);
-          member.innerHTML = `${showSpeech ? '<div class="panda-speech">嗨！獎盃送你🏆</div>' : ''}<div class="panda-trophy">🏆</div>${pandaSvgMarkup()}`;
+
+          const showSpeech = count <= 5 || (i % Math.max(4, Math.floor(count / 6)) === 0);
+          const line = SPEECH_LINES[i % SPEECH_LINES.length];
+          member.innerHTML = `${showSpeech ? `<div class="panda-speech">${line}</div>` : ''}<div class="panda-trophy">🏆</div>${pandaSvgMarkup(hasCrown, hasCape)}`;
           pandaCrowd.appendChild(member);
         }
         pandaStage.classList.add('active');
         skipAnimBtn.classList.add('show');
         clearTimeout(stageTimer);
-        stageTimer = setTimeout(() => stopMilestoneAnimations(false), durationMs + 600);
+        stageTimer = setTimeout(() => stopMilestoneAnimations(false), durationMs + 700);
+      }
+
+      function clearAllTimers() {
+        fwTimers.forEach(clearTimeout);
+        fwTimers = [];
+        clearTimeout(stageTimer);
+        clearTimeout(nextQuestionTimer);
+        nextQuestionTimer = null;
       }
 
       function stopMilestoneAnimations(invokeCallback) {
-        fwTimers.forEach(clearTimeout); fwTimers = [];
-        clearTimeout(stageTimer); fwParticles = [];
+        clearAllTimers();
+        fwParticles = [];
+        fwRockets = [];
+        fwConfetti = [];
         fireworksCanvas.style.display = 'none';
         milestoneBanner.classList.remove('show');
         pandaStage.classList.remove('active');
         pandaCrowd.innerHTML = '';
         skipAnimBtn.classList.remove('show');
         if (invokeCallback && typeof activeNextCallback === 'function') {
-          const cb = activeNextCallback; activeNextCallback = null; cb();
-        } else activeNextCallback = null;
+          const cb = activeNextCallback;
+          activeNextCallback = null;
+          cb();
+        } else {
+          activeNextCallback = null;
+        }
       }
 
       skipAnimBtn.addEventListener('click', () => stopMilestoneAnimations(true));
 
-      function loadRecord() {
+      function runMilestoneShow(totalStars) {
+        const played = currentRecord().milestonesPlayed;
+        const hit = MILESTONES.find(m => totalStars >= m && !played.includes(m));
+        if (!hit) return 0;
+
+        played.push(hit);
+        let dur = 0;
+
+        switch (hit) {
+          case 10:
+            dur = 3800;
+            showBanner('🎉 集滿 10 顆星星！繽紛小煙火秀！', dur - 200);
+            triggerFireworks('normal', dur, false);
+            break;
+          case 20:
+            dur = 5000;
+            showBanner('🎆 集滿 20 顆星星！雙重子母彈煙火！', dur - 200);
+            triggerFireworks('grand', dur, false);
+            break;
+          case 30:
+            dur = 7800;
+            showBanner('🏆 集滿 30 顆星星！皇冠熊貓來頒獎囉！', dur - 300);
+            triggerPandaParade(1, 7000, true, false);
+            break;
+          case 40:
+            dur = 8200;
+            showBanner('🐼 集滿 40 顆星星！5 隻熊貓樂隊＋煙火！', dur - 300);
+            triggerFireworks('normal', dur, false);
+            triggerPandaParade(5, 7400, true, false);
+            break;
+          case 50:
+            dur = 8800;
+            showBanner('🎊 集滿 50 顆星星！15 隻熊貓方陣＋紙花雨！', dur - 300);
+            triggerFireworks('grand', dur, true);
+            triggerPandaParade(15, 7800, true, false);
+            break;
+          case 60:
+            dur = 5600;
+            showBanner('💖 集滿 60 顆星星！愛心與星星特製煙火！', dur - 200);
+            triggerFireworks('heart', dur, true);
+            setTimeout(() => triggerFireworks('star', dur - 1200, false), 1100);
+            break;
+          case 70:
+            dur = 9200;
+            showBanner('🦸 集滿 70 顆星星！20 隻披風熊貓超人團！', dur - 300);
+            triggerFireworks('grand', dur, true);
+            triggerPandaParade(20, 8200, true, true);
+            break;
+          case 80:
+            dur = 6800;
+            showBanner('🌌 集滿 80 顆星星！全螢幕極光煙火瀑布！', dur - 200);
+            triggerFireworks('super', dur, true);
+            break;
+          case 90:
+            dur = 9800;
+            showBanner('🎪 集滿 90 顆星星！25 隻熊貓嘉年華大遊行！', dur - 300);
+            triggerFireworks('super', dur, true);
+            triggerPandaParade(25, 8600, true, true);
+            break;
+          case 100:
+            dur = 11500;
+            showBanner('👑 傳說百星達成！35 隻熊貓＋超級煙火盛典！', dur - 300);
+            triggerFireworks('super', dur, true);
+            triggerPandaParade(35, 10200, true, true);
+            break;
+        }
+        return dur;
+      }
+
+      // ==================== 紀錄讀寫 ====================
+      function loadRecords() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
-            const p = JSON.parse(raw);
-            state.record.totalStars = Number.isFinite(p.totalStars) ? p.totalStars : 0;
-            state.record.bestAccuracy = Number.isFinite(p.bestAccuracy) ? p.bestAccuracy : 0;
-            state.record.milestonesPlayed = Array.isArray(p.milestonesPlayed) ? p.milestonesPlayed : [];
+            const parsed = JSON.parse(raw);
+            ['g1', 'g3'].forEach(g => {
+              if (parsed[g]) {
+                state.records[g].totalStars = Number.isFinite(parsed[g].totalStars) ? parsed[g].totalStars : 0;
+                state.records[g].bestAccuracy = Number.isFinite(parsed[g].bestAccuracy) ? parsed[g].bestAccuracy : 0;
+                state.records[g].milestonesPlayed = Array.isArray(parsed[g].milestonesPlayed) ? parsed[g].milestonesPlayed : [];
+              }
+            });
           }
-        } catch (e) {
-          state.record = { totalStars: 0, bestAccuracy: 0, milestonesPlayed: [] };
-        }
+        } catch (e) {}
         renderStats();
       }
 
-      function saveRecord() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.record)); } catch (e) {}
+      function saveRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+        } catch (e) {}
         renderStats();
       }
 
       function renderStats() {
-        totalStarsEl.textContent = state.record.totalStars;
-        bestAccuracyEl.textContent = state.record.bestAccuracy;
+        const rec = currentRecord();
+        totalStarsEl.textContent = rec.totalStars;
+        bestAccuracyEl.textContent = rec.bestAccuracy;
+        const nextM = MILESTONES.find(m => rec.totalStars < m);
+        nextGoalPill.textContent = nextM ? `🎯 下一站 ${nextM}⭐` : '👑 已達 100⭐ 傳說！';
       }
 
+      // ==================== 工具函式 ====================
       function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
       function shuffle(arr) {
@@ -955,18 +2139,86 @@
         return copy;
       }
 
-      // 產生易混淆的注音干擾選項
+      function drawFromDeck(deckKey, sourceArray) {
+        if (!state.decks[deckKey] || state.decks[deckKey].length === 0) {
+          state.decks[deckKey] = shuffle(sourceArray);
+        }
+        return state.decks[deckKey].pop();
+      }
+
+      // ==================== SVG 時鐘繪製器（整點與半點） ====================
+      function renderClockSvg(hour, minute) {
+        const cx = 100, cy = 100, r = 86;
+        let ticks = '';
+        for (let i = 0; i < 12; i++) {
+          const angle = (i * 30 - 90) * Math.PI / 180;
+          const x1 = cx + Math.cos(angle) * 74;
+          const y1 = cy + Math.sin(angle) * 74;
+          const x2 = cx + Math.cos(angle) * 82;
+          const y2 = cy + Math.sin(angle) * 82;
+          ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#94a3b8" stroke-width="${i % 3 === 0 ? 4 : 2.5}" stroke-linecap="round"/>`;
+        }
+        let nums = '';
+        for (let n = 1; n <= 12; n++) {
+          const angle = (n * 30 - 90) * Math.PI / 180;
+          const nx = cx + Math.cos(angle) * 61;
+          const ny = cy + Math.sin(angle) * 61 + 5.5;
+          nums += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">${n}</text>`;
+        }
+        const hourAngle = ((hour % 12) + minute / 60) * 30 - 90;
+        const minAngle = minute * 6 - 90;
+        const hx = cx + Math.cos(hourAngle * Math.PI / 180) * 42;
+        const hy = cy + Math.sin(hourAngle * Math.PI / 180) * 42;
+        const mx = cx + Math.cos(minAngle * Math.PI / 180) * 60;
+        const my = cy + Math.sin(minAngle * Math.PI / 180) * 60;
+
+        return `<svg class="clock-svg" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="${r}" fill="#ffffff" stroke="#fb923c" stroke-width="8"/>
+          <circle cx="100" cy="100" r="${r - 4}" fill="none" stroke="#ffedd5" stroke-width="3"/>
+          ${ticks}
+          ${nums}
+          <line x1="100" y1="100" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+          <line x1="100" y1="100" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="7" fill="#1e293b"/>
+          <circle cx="100" cy="100" r="3" fill="#ffffff"/>
+        </svg>`;
+      }
+
+      // ==================== 強化版ㄅㄆㄇ干擾選項生成器（優先替換捲舌/非捲舌與鼻音尾音） ====================
       function buildConfusingChoices(targetZhuyin) {
         const tones = ['', 'ˊ', 'ˇ', 'ˋ', '˙'];
-        const swaps = [
+        // 第一優先：台灣小孩最常混淆的捲舌與鼻音尾音
+        const prioritySwaps = [
           ['ㄓ', 'ㄗ'], ['ㄔ', 'ㄘ'], ['ㄕ', 'ㄙ'],
-          ['ㄣ', 'ㄥ'], ['ㄢ', 'ㄤ'],
-          ['ㄅ', 'ㄆ'], ['ㄉ', 'ㄊ'], ['ㄍ', 'ㄎ'], ['ㄐ', 'ㄑ']
+          ['ㄧㄣ', 'ㄧㄥ'], ['ㄣ', 'ㄥ'], ['ㄢ', 'ㄤ']
         ];
-        const syllables = targetZhuyin.split(' ');
-        const candidates = new Set();
+        // 第二優先：其他相近聲母
+        const secondarySwaps = [
+          ['ㄅ', 'ㄆ'], ['ㄉ', 'ㄊ'], ['ㄍ', 'ㄎ'], ['ㄐ', 'ㄑ'], ['ㄋ', 'ㄌ']
+        ];
 
-        // 1. 變換其中一個字的聲調
+        const syllables = targetZhuyin.split(' ');
+        const priorityCandidates = new Set();
+        const toneCandidates = new Set();
+        const secondaryCandidates = new Set();
+
+        for (let idx = 0; idx < syllables.length; idx++) {
+          const syl = syllables[idx];
+          prioritySwaps.forEach(([a, b]) => {
+            if (syl.includes(a)) {
+              const next = syllables.slice();
+              next[idx] = syl.replace(a, b);
+              const joined = next.join(' ');
+              if (joined !== targetZhuyin) priorityCandidates.add(joined);
+            } else if (syl.includes(b)) {
+              const next = syllables.slice();
+              next[idx] = syl.replace(b, a);
+              const joined = next.join(' ');
+              if (joined !== targetZhuyin) priorityCandidates.add(joined);
+            }
+          });
+        }
+
         for (let idx = 0; idx < syllables.length; idx++) {
           const syl = syllables[idx];
           const base = syl.replace(/[ˊˇˋ˙]/g, '');
@@ -975,145 +2227,365 @@
             const next = syllables.slice();
             next[idx] = nextSyl;
             const joined = next.join(' ');
-            if (joined !== targetZhuyin) candidates.add(joined);
+            if (joined !== targetZhuyin) toneCandidates.add(joined);
           });
         }
 
-        // 2. 替換捲舌/平舌、鼻音、相近聲母
         for (let idx = 0; idx < syllables.length; idx++) {
-          swaps.forEach(([a, b]) => {
-            if (syllables[idx].includes(a)) {
+          const syl = syllables[idx];
+          secondarySwaps.forEach(([a, b]) => {
+            if (syl.includes(a)) {
               const next = syllables.slice();
-              next[idx] = next[idx].replace(a, b);
+              next[idx] = syl.replace(a, b);
               const joined = next.join(' ');
-              if (joined !== targetZhuyin) candidates.add(joined);
-            }
-            if (syllables[idx].includes(b)) {
+              if (joined !== targetZhuyin) secondaryCandidates.add(joined);
+            } else if (syl.includes(b)) {
               const next = syllables.slice();
-              next[idx] = next[idx].replace(b, a);
+              next[idx] = syl.replace(b, a);
               const joined = next.join(' ');
-              if (joined !== targetZhuyin) candidates.add(joined);
+              if (joined !== targetZhuyin) secondaryCandidates.add(joined);
             }
           });
         }
 
-        const distractors = shuffle(Array.from(candidates)).slice(0, 3);
+        const distractors = [];
+        const addFrom = (arr) => {
+          shuffle(Array.from(arr)).forEach(item => {
+            if (distractors.length < 3 && !distractors.includes(item) && item !== targetZhuyin) {
+              distractors.push(item);
+            }
+          });
+        };
 
-        // 3. 若不足 3 個，從詞彙庫補齊
+        // 優先抓 2 個捲舌/鼻音易混淆項，再補聲調與其他選項
+        addFrom(priorityCandidates);
+        addFrom(toneCandidates);
+        addFrom(secondaryCandidates);
+
         if (distractors.length < 3) {
-          const fallback = shuffle(WORD_BANK.map(w => w.zhuyin).filter(z => z !== targetZhuyin && !distractors.includes(z)));
+          const fallback = shuffle(WORD_BANK_G1.map(w => w.zhuyin).filter(z => z !== targetZhuyin && !distractors.includes(z)));
           while (distractors.length < 3 && fallback.length > 0) {
             distractors.push(fallback.pop());
           }
         }
-
         return shuffle([targetZhuyin, ...distractors]);
       }
 
-      function generateWordQuestion() {
-        if (state.wordDeck.length === 0) {
-          state.wordDeck = shuffle(WORD_BANK);
-        }
-        const target = state.wordDeck.pop();
-        const choices = buildConfusingChoices(target.zhuyin);
-        return {
-          html: target.word,
-          plain: `${target.word}（${target.zhuyin}）`,
-          answer: target.zhuyin,
-          choices,
-          speakText: target.word,
-          isUnit: false,
-          isWord: true
-        };
-      }
-
-      function generateUnitQuestion() {
-        const types = [
-          { from: '公尺', to: '公分', factor: 100, min: 1, max: 9 },
-          { from: '公分', to: '毫米', factor: 10, min: 1, max: 9 },
-          { from: '公斤', to: '公克', factor: 1000, min: 1, max: 5 },
-          { from: '公升', to: '毫升', factor: 1000, min: 1, max: 5 },
-          { from: '小時', to: '分鐘', factor: 60, min: 1, max: 4 },
-          { from: '分鐘', to: '秒', factor: 60, min: 1, max: 4 }
-        ];
-        const t = types[randInt(0, types.length - 1)];
-        const base = randInt(t.min, t.max);
-        if (Math.random() < 0.55) {
-          const ans = base * t.factor;
-          return { html: `${base} ${t.from} = <span class="answer-box" id="answerDisplay">?</span> ${t.to}`, plain: `${base} ${t.from} = ${ans} ${t.to}`, answer: String(ans), isUnit: true, isWord: false };
-        }
-        const given = base * t.factor;
-        return { html: `${given} ${t.to} = <span class="answer-box" id="answerDisplay">?</span> ${t.from}`, plain: `${given} ${t.to} = ${base} ${t.from}`, answer: String(base), isUnit: true, isWord: false };
-      }
-
-      function generateQuestion() {
-        if (state.mode === 'bopomofo') {
-          state.question = generateWordQuestion();
-        } else if (state.mode === 'unit3') {
-          state.question = generateUnitQuestion();
+      // ==================== 錢幣組合產生器（50 元以內） ====================
+      function generateCoinCombo() {
+        // 避免太多 1 元難以數清，設計合理的小一練習金額
+        let total = 0;
+        let coins = [];
+        const presetType = Math.random();
+        if (presetType < 0.14) {
+          // 單一 50 元或 10 元組合
+          total = 50;
+          coins = [50];
         } else {
-          let a = 1, b = 1, op = '+', answer = 2;
-          if (state.mode === 'add10') {
-            const sum = randInt(2, 10); a = randInt(1, sum - 1); b = sum - a; op = '+'; answer = sum;
-          } else if (state.mode === 'addsub20') {
-            if (Math.random() < 0.5) { const sum = randInt(4, 20); a = randInt(1, sum - 1); b = sum - a; op = '+'; answer = sum; }
-            else { a = randInt(2, 20); b = randInt(1, a); op = '−'; answer = a - b; }
-          } else {
-            const bases = [2, 5, 10]; a = bases[randInt(0, bases.length - 1)]; b = randInt(1, 10); op = '×'; answer = a * b;
+          total = randInt(3, 49);
+          let rem = total;
+          // 優先拆出 10 元
+          while (rem >= 10) {
+            coins.push(10);
+            rem -= 10;
           }
-          state.question = { html: `${a} ${op} ${b} = <span class="answer-box" id="answerDisplay">?</span>`, plain: `${a} ${op} ${b} = ${answer}`, answer: String(answer), isUnit: false, isWord: false };
+          // 適度使用 5 元
+          if (rem >= 5 && (rem >= 6 || Math.random() < 0.7)) {
+            coins.push(5);
+            rem -= 5;
+          }
+          // 剩餘用 1 元
+          while (rem > 0) {
+            coins.push(1);
+            rem -= 1;
+          }
         }
+        return { total, coins: shuffle(coins) };
+      }
+
+      // ==================== 題目生成器 ====================
+      function generateQuestion() {
+        const m = state.mode;
+
+        if (m === 'g1_bopomofo') {
+          const item = drawFromDeck('g1_bopomofo', WORD_BANK_G1);
+          const choices = buildConfusingChoices(item.zhuyin);
+          state.question = {
+            type: 'bopomofo',
+            html: `<div class="word-emoji-box">${item.emoji}</div><div>${item.word}</div>`,
+            plain: `${item.emoji} ${item.word}（${item.zhuyin}）`,
+            answer: item.zhuyin,
+            choices,
+            speakText: item.word,
+            speakLang: 'zh-TW',
+            speakBtnLabel: '🔊 唸出這個詞',
+            isUnit: false
+          };
+        } else if (m === 'g1_clock') {
+          const hour = randInt(1, 12);
+          const isHalf = Math.random() < 0.5;
+          const minute = isHalf ? 30 : 0;
+          const ansText = isHalf ? `${hour} 點半` : `${hour} 點整`;
+          const distractors = new Set();
+          // 故意放入同小時的整點/半點，以及相鄰小時干擾
+          distractors.add(isHalf ? `${hour} 點整` : `${hour} 點半`);
+          while (distractors.size < 3) {
+            const h = randInt(1, 12);
+            const half = Math.random() < 0.5;
+            const candidate = half ? `${h} 點半` : `${h} 點整`;
+            if (candidate !== ansText) distractors.add(candidate);
+          }
+          state.question = {
+            type: 'clock',
+            html: `<div class="clock-wrap">${renderClockSvg(hour, minute)}<div class="clock-prompt">請問現在是幾點？</div></div>`,
+            plain: ansText,
+            answer: ansText,
+            choices: shuffle([ansText, ...Array.from(distractors)]),
+            speakText: '請問現在是幾點？',
+            speakLang: 'zh-TW',
+            speakBtnLabel: '🔊 唸題目',
+            isUnit: false
+          };
+        } else if (m === 'g1_money') {
+          const { total, coins } = generateCoinCombo();
+          const coinsHtml = coins.map(v => `<div class="coin coin-${v}">${v}<small>元</small></div>`).join('');
+          state.question = {
+            type: 'keypad',
+            html: `<div class="money-wrap"><div class="coins-tray">${coinsHtml}</div><div class="money-answer-line">共有 <span class="answer-box" id="answerDisplay">?</span> 元</div></div>`,
+            plain: `${total} 元`,
+            answer: String(total),
+            choices: [],
+            speakText: '',
+            speakLang: 'zh-TW',
+            speakBtnLabel: '',
+            isUnit: false
+          };
+        } else if (m === 'g1_english') {
+          const item = drawFromDeck('g1_english', ENGLISH_G1_BANK);
+          const otherWords = shuffle(ENGLISH_G1_BANK.filter(w => w.en !== item.en)).slice(0, 3).map(w => w.en);
+          state.question = {
+            type: 'english',
+            html: `<div class="word-emoji-box">${item.emoji}</div><div class="english-meaning-pill">${item.zh}</div>`,
+            plain: `${item.emoji} ${item.en}（${item.zh}）`,
+            answer: item.en,
+            choices: shuffle([item.en, ...otherWords]),
+            speakText: item.en,
+            speakLang: 'en-US',
+            speakBtnLabel: '🔊 Listen 聽發音',
+            isUnit: false
+          };
+        } else if (m === 'g3_chinese' || m === 'g3_idiom' || m === 'g3_science') {
+          const bank = m === 'g3_chinese' ? CHINESE_G3_BANK : m === 'g3_idiom' ? IDIOM_G3_BANK : SCIENCE_G3_BANK;
+          const item = drawFromDeck(m, bank);
+          const tagCls = m === 'g3_idiom' ? 'quiz-tag idiom-tag' : 'quiz-tag';
+          state.question = {
+            type: 'quiz',
+            html: `<div><span class="${tagCls}">${item.tag}</span></div><div>${item.q}</div>`,
+            plain: item.a,
+            answer: item.a,
+            choices: shuffle(item.opts),
+            speakText: '',
+            speakLang: 'zh-TW',
+            speakBtnLabel: '',
+            isUnit: false
+          };
+        } else if (m === 'g3_unit') {
+          const types = [
+            { from: '公尺', to: '公分', factor: 100, min: 1, max: 9 },
+            { from: '公分', to: '毫米', factor: 10, min: 1, max: 12 },
+            { from: '公斤', to: '公克', factor: 1000, min: 1, max: 6 },
+            { from: '公升', to: '毫升', factor: 1000, min: 1, max: 6 },
+            { from: '小時', to: '分鐘', factor: 60, min: 1, max: 5 },
+            { from: '分鐘', to: '秒', factor: 60, min: 1, max: 5 }
+          ];
+          const t = types[randInt(0, types.length - 1)];
+          const base = randInt(t.min, t.max);
+          if (Math.random() < 0.55) {
+            const ans = base * t.factor;
+            state.question = {
+              type: 'keypad',
+              html: `${base} ${t.from} = <span class="answer-box" id="answerDisplay">?</span> ${t.to}`,
+              plain: `${base} ${t.from} = ${ans} ${t.to}`,
+              answer: String(ans),
+              choices: [],
+              speakText: '',
+              speakLang: 'zh-TW',
+              speakBtnLabel: '',
+              isUnit: true
+            };
+          } else {
+            const given = base * t.factor;
+            state.question = {
+              type: 'keypad',
+              html: `${given} ${t.to} = <span class="answer-box" id="answerDisplay">?</span> ${t.from}`,
+              plain: `${given} ${t.to} = ${base} ${t.from}`,
+              answer: String(base),
+              choices: [],
+              speakText: '',
+              speakLang: 'zh-TW',
+              speakBtnLabel: '',
+              isUnit: true
+            };
+          }
+        } else {
+          // 數學運算題：g1_addsub20 | g3_mul2x1
+          let a = 1, b = 1, op = '+', answer = 2;
+          if (m === 'g1_addsub20') {
+            if (Math.random() < 0.55) {
+              const sum = randInt(3, 20);
+              a = randInt(1, sum - 1);
+              b = sum - a;
+              op = '+';
+              answer = sum;
+            } else {
+              a = randInt(3, 20);
+              b = randInt(1, a - 1);
+              op = '−';
+              answer = a - b;
+            }
+          } else {
+            // g3_mul2x1
+            a = randInt(12, 49);
+            b = randInt(2, 9);
+            op = '×';
+            answer = a * b;
+          }
+          state.question = {
+            type: 'keypad',
+            html: `${a} ${op} ${b} = <span class="answer-box" id="answerDisplay">?</span>`,
+            plain: `${a} ${op} ${b} = ${answer}`,
+            answer: String(answer),
+            choices: [],
+            speakText: '',
+            speakLang: 'zh-TW',
+            speakBtnLabel: '',
+            isUnit: false
+          };
+        }
+
         state.currentInput = '';
         state.isLocked = false;
         renderQuestion();
       }
 
       function renderQuestion() {
+        const q = state.question;
         progressText.textContent = `第 ${state.currentQIndex + 1} / ${TOTAL_QUESTIONS} 題`;
-        questionText.innerHTML = state.question.html;
-        questionText.classList.toggle('unit-mode', state.question.isUnit);
-        questionText.classList.toggle('word-mode', state.question.isWord);
+        questionText.innerHTML = q.html;
+        questionText.classList.toggle('unit-mode', q.isUnit);
+        questionText.classList.toggle('word-mode', q.type === 'bopomofo' || q.type === 'english');
+        questionText.classList.toggle('quiz-mode', q.type === 'quiz');
+
         feedbackMsg.textContent = '';
         feedbackMsg.className = 'feedback-msg';
         comboBadge.classList.toggle('show', state.combo >= 3);
         if (state.combo >= 3) comboBadge.textContent = `🔥 連對 ${state.combo} 題！`;
 
-        if (state.question.isWord) {
+        const isChoiceType = ['bopomofo', 'clock', 'english', 'quiz'].includes(q.type);
+
+        if (isChoiceType) {
           keypad.style.display = 'none';
           choicesGrid.classList.add('active');
-          speakBtn.style.display = 'inline-flex';
-          bopomofoHint.style.display = 'block';
-          bopomofoHint.textContent = '仔細看聲調與捲舌音，選出正確的注音';
+          choicesGrid.classList.toggle('single-col', q.type === 'quiz');
+
+          if (q.speakText) {
+            audioControls.classList.add('active');
+            speakBtn.textContent = q.speakBtnLabel || '🔊 唸出來';
+            bopomofoHint.style.display = 'block';
+            if (q.type === 'bopomofo') {
+              bopomofoHint.textContent = '仔細分辨 ㄓ/ㄗ、ㄔ/ㄘ、ㄕ/ㄙ 與 ㄣ/ㄥ 喔！';
+            } else if (q.type === 'english') {
+              bopomofoHint.textContent = '聽發音、看圖片，選出正確的英文單字';
+            } else if (q.type === 'clock') {
+              bopomofoHint.textContent = '紅色短針看幾點，藍色長針看整點或半點';
+            }
+            if (autoSpeakCheck.checked) {
+              setTimeout(() => speakWord(q.speakText, q.speakLang), 160);
+            }
+          } else {
+            audioControls.classList.remove('active');
+            bopomofoHint.style.display = 'none';
+          }
+
           choicesGrid.innerHTML = '';
-          state.question.choices.forEach(zhuyin => {
+          q.choices.forEach(opt => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'choice-btn';
-            btn.textContent = zhuyin;
-            btn.addEventListener('click', () => evaluateAnswer(zhuyin, btn));
+            btn.textContent = opt;
+            btn.dataset.val = opt;
+            btn.addEventListener('click', () => evaluateAnswer(opt, btn));
             choicesGrid.appendChild(btn);
           });
         } else {
           keypad.style.display = 'grid';
-          choicesGrid.classList.remove('active');
-          speakBtn.style.display = 'none';
-          bopomofoHint.style.display = 'none';
+          choicesGrid.classList.remove('active', 'single-col');
+          audioControls.classList.remove('active');
+          bopomofoHint.style.display = state.mode === 'g1_money' ? 'block' : 'none';
+          if (state.mode === 'g1_money') {
+            bopomofoHint.textContent = '數一數硬幣總共多少元，再用數字鍵盤輸入';
+          }
           setKeypadDisabled(false);
         }
       }
 
-      function setKeypadDisabled(disabled) { keyButtons.forEach(btn => { btn.disabled = disabled; }); }
+      function setKeypadDisabled(disabled) {
+        keyButtons.forEach(btn => { btn.disabled = disabled; });
+      }
+
+      // ==================== 年級與模式切換 ====================
+      function renderModeButtons() {
+        const cfg = GRADE_CONFIG[state.grade];
+        modeSelector.className = `mode-selector cols-${cfg.modes.length}`;
+        modeSelector.innerHTML = '';
+        cfg.modes.forEach(m => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mode-btn' + (m.id === state.mode ? ' active' : '');
+          btn.dataset.mode = m.id;
+          btn.innerHTML = m.label;
+          btn.addEventListener('click', () => {
+            if (m.id === state.mode && summaryArea.style.display !== 'flex') return;
+            state.mode = m.id;
+            renderModeButtons();
+            startNewRound();
+          });
+          modeSelector.appendChild(btn);
+        });
+      }
+
+      function switchGrade(grade) {
+        if (state.grade === grade) return;
+        stopMilestoneAnimations(false);
+        state.grade = grade;
+        const cfg = GRADE_CONFIG[grade];
+        document.body.className = cfg.bodyClass;
+        appTitle.textContent = cfg.title;
+        gradeTabs.forEach(t => t.classList.toggle('active', t.dataset.grade === grade));
+        state.mode = cfg.defaultMode;
+        renderStats();
+        renderModeButtons();
+        startNewRound();
+      }
+
+      gradeTabs.forEach(tab => {
+        tab.addEventListener('click', () => switchGrade(tab.dataset.grade));
+      });
 
       function startNewRound() {
-        state.currentQIndex = 0; state.correctCount = 0; state.combo = 0;
-        if (state.mode === 'bopomofo') {
-          state.wordDeck = shuffle(WORD_BANK);
-        }
-        gameArea.style.display = ''; summaryArea.style.display = 'none';
+        stopMilestoneAnimations(false);
+        // 若原本選到已移除的 g3_mul，自動切換到 g3_mul2x1
+        if (state.mode === 'g3_mul') state.mode = 'g3_mul2x1';
+        state.currentQIndex = 0;
+        state.correctCount = 0;
+        state.combo = 0;
+        gameArea.style.display = '';
+        summaryArea.style.display = 'none';
         generateQuestion();
       }
 
       function advanceAfterAnswer() {
+        nextQuestionTimer = null;
         state.currentQIndex += 1;
         if (state.currentQIndex >= TOTAL_QUESTIONS) finishRound();
         else generateQuestion();
@@ -1123,7 +2595,8 @@
         if (state.isLocked) return;
         state.isLocked = true;
         setKeypadDisabled(true);
-        choicesGrid.querySelectorAll('.choice-btn').forEach(b => { b.disabled = true; });
+        const allChoiceBtns = choicesGrid.querySelectorAll('.choice-btn');
+        allChoiceBtns.forEach(b => { b.disabled = true; });
 
         const isCorrect = userAnswerStr === state.question.answer;
         let milestoneDelay = 0;
@@ -1132,62 +2605,49 @@
           if (clickedBtn) clickedBtn.classList.add('picked-correct');
           state.correctCount += 1;
           state.combo += 1;
-          state.record.totalStars += 1;
+          currentRecord().totalStars += 1;
           playSound('correct');
+
           feedbackMsg.textContent = state.combo >= 3
             ? `太厲害了！+1 ⭐（連對 ${state.combo} 題！）`
             : '答對了！得到 1 顆星星 ⭐';
           feedbackMsg.className = 'feedback-msg correct';
+
           if (state.combo >= 3) {
             comboBadge.textContent = `🔥 連對 ${state.combo} 題！`;
             comboBadge.classList.add('show');
           }
 
-          const total = state.record.totalStars;
-          const played = state.record.milestonesPlayed;
-          const check = (t) => total >= t && !played.includes(t);
-
-          if (check(50)) {
-            played.push(50); milestoneDelay = 10200;
-            showBanner('👑 傳說級！集滿 50 顆星星！30 隻熊貓＋超級煙火秀！', milestoneDelay - 300);
-            triggerFireworks('super', milestoneDelay); triggerPandaParade(30, 8800);
-          } else if (check(40)) {
-            played.push(40); milestoneDelay = 8200;
-            showBanner('🐼 太猛了！集滿 40 顆星星！5 隻熊貓來頒獎！', milestoneDelay - 300);
-            triggerPandaParade(5, 7200);
-          } else if (check(30)) {
-            played.push(30); milestoneDelay = 7800;
-            showBanner('🏆 超棒！集滿 30 顆星星！熊貓來送獎盃囉！', milestoneDelay - 300);
-            triggerPandaParade(1, 7000);
-          } else if (check(20)) {
-            played.push(20); milestoneDelay = 4700;
-            showBanner('🎆 太強了！集滿 20 顆星星！華麗煙火！', milestoneDelay - 200);
-            triggerFireworks('grand', milestoneDelay);
-          } else if (check(10)) {
-            played.push(10); milestoneDelay = 3500;
-            showBanner('🎉 好棒！集滿 10 顆星星！放煙火囉！', milestoneDelay - 200);
-            triggerFireworks('normal', milestoneDelay);
-          }
-          saveRecord();
+          milestoneDelay = runMilestoneShow(currentRecord().totalStars);
+          saveRecords();
         } else {
           if (clickedBtn) clickedBtn.classList.add('picked-gentle');
+          allChoiceBtns.forEach(b => {
+            if (b.dataset.val === state.question.answer) {
+              b.classList.add('picked-correct');
+            }
+          });
           state.combo = 0;
           comboBadge.classList.remove('show');
           playSound('gentle');
-          feedbackMsg.textContent = `再試一次看看！正確是：${state.question.plain}`;
+          feedbackMsg.textContent = `再加油！正確答案是：${state.question.plain}`;
           feedbackMsg.className = 'feedback-msg gentle';
         }
 
-        const delay = milestoneDelay || (isCorrect ? 950 : 1950);
+        const delay = milestoneDelay || (isCorrect ? 950 : 2100);
         activeNextCallback = advanceAfterAnswer;
-        setTimeout(() => { activeNextCallback = null; advanceAfterAnswer(); }, delay);
+        clearTimeout(nextQuestionTimer);
+        nextQuestionTimer = setTimeout(() => {
+          activeNextCallback = null;
+          advanceAfterAnswer();
+        }, delay);
       }
 
       function finishRound() {
         const accuracy = Math.round((state.correctCount / TOTAL_QUESTIONS) * 100);
-        if (accuracy > state.record.bestAccuracy) {
-          state.record.bestAccuracy = accuracy;
-          saveRecord();
+        if (accuracy > currentRecord().bestAccuracy) {
+          currentRecord().bestAccuracy = accuracy;
+          saveRecords();
         }
         roundScoreEl.textContent = `${state.correctCount} / ${TOTAL_QUESTIONS}`;
         roundStarsEl.textContent = `${state.correctCount} ⭐`;
@@ -1205,54 +2665,74 @@
         summaryArea.style.display = 'flex';
       }
 
+      // ==================== 輸入事件（觸控＋實體鍵盤） ====================
       speakBtn.addEventListener('click', () => {
-        if (state.question.isWord) speakWord(state.question.speakText);
+        if (state.question.speakText) {
+          speakWord(state.question.speakText, state.question.speakLang);
+        }
       });
 
-      modeButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const selected = btn.dataset.mode;
-          if (selected === state.mode && summaryArea.style.display !== 'flex') return;
-          modeButtons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          state.mode = selected;
-          startNewRound();
-        });
-      });
+      function handleDigitInput(val) {
+        if (state.isLocked || state.question.type !== 'keypad') return;
+        playSound('tap');
+        if (state.currentInput.length < 4) {
+          state.currentInput = state.currentInput === '0' ? val : state.currentInput + val;
+          const box = document.querySelector('.answer-box');
+          if (box) box.textContent = state.currentInput;
+        }
+      }
+
+      function handleClearInput() {
+        if (state.isLocked || state.question.type !== 'keypad') return;
+        playSound('tap');
+        state.currentInput = '';
+        const box = document.querySelector('.answer-box');
+        if (box) box.textContent = '?';
+      }
+
+      function handleSubmitInput() {
+        if (state.isLocked || state.question.type !== 'keypad') return;
+        if (state.currentInput !== '') evaluateAnswer(state.currentInput, null);
+      }
 
       keypad.addEventListener('click', (e) => {
         const btn = e.target.closest('.key-btn');
         if (!btn || state.isLocked) return;
         const val = btn.dataset.val, action = btn.dataset.action;
-        if (val !== undefined) {
-          playSound('tap');
-          if (state.currentInput.length < 4) {
-            state.currentInput = state.currentInput === '0' ? val : state.currentInput + val;
-            const box = document.querySelector('.answer-box');
-            if (box) box.textContent = state.currentInput;
-          }
-        } else if (action === 'clear') {
-          playSound('tap');
-          state.currentInput = '';
-          const box = document.querySelector('.answer-box');
-          if (box) box.textContent = '?';
-        } else if (action === 'submit') {
-          if (state.currentInput !== '') evaluateAnswer(state.currentInput, null);
+        if (val !== undefined) handleDigitInput(val);
+        else if (action === 'clear') handleClearInput();
+        else if (action === 'submit') handleSubmitInput();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (state.question.type !== 'keypad' || state.isLocked) return;
+        if (e.key >= '0' && e.key <= '9') {
+          e.preventDefault();
+          handleDigitInput(e.key);
+        } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === 'Escape') {
+          e.preventDefault();
+          handleClearInput();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          handleSubmitInput();
         }
       });
 
       restartBtn.addEventListener('click', startNewRound);
 
       parentResetBtn.addEventListener('click', () => {
-        const ok = window.confirm('確定要重設所有累積的星星數、里程碑與最佳正確率紀錄嗎？重設後無法復原喔。');
+        const gradeName = state.grade === 'g1' ? '一年級' : '三年級';
+        const ok = window.confirm(`確定要重設「${gradeName}」的所有累積星星、里程碑與最佳正確率紀錄嗎？（另一個年級的紀錄會保留）`);
         if (!ok) return;
         stopMilestoneAnimations(false);
-        state.record = { totalStars: 0, bestAccuracy: 0, milestonesPlayed: [] };
-        saveRecord();
+        state.records[state.grade] = { totalStars: 0, bestAccuracy: 0, milestonesPlayed: [] };
+        saveRecords();
         startNewRound();
       });
 
-      loadRecord();
+      // 初始化
+      loadRecords();
+      renderModeButtons();
       startNewRound();
     })();
   </script>
