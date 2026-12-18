@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>數學快問快答 集點小遊戲</title>
+  <style>
+    :root {
+      --bg-color: #f0f9ff;
+      --card-bg: #ffffff;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --soft-warn: #6366f1;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --key-bg: #f1f5f9;
+      --key-active: #e2e8f0;
+      --radius: 20px;
+      --shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      touch-action: manipulation; /* 禁止雙擊放大與延遲 */
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background-color: var(--bg-color);
+      background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 頂部資訊列 */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .stat-pill {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat-pill.best {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    /* 難度切換列 */
+    .mode-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode-btn {
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--text-muted);
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+    }
+
+    /* 遊戲主區 */
+    .game-area {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .combo-badge {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .combo-badge.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 3px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 24px 16px;
+      text-align: center;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .question-text {
+      font-size: clamp(2.4rem, 9vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .answer-box {
+      display: inline-block;
+      min-width: 84px;
+      padding: 2px 12px;
+      border-bottom: 5px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .feedback-msg {
+      min-height: 28px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      transition: opacity 0.2s;
+    }
+
+    .feedback-msg.correct {
+      color: var(--success);
+    }
+
+    .feedback-msg.gentle {
+      color: var(--soft-warn);
+    }
+
+    /* 螢幕數字鍵盤 */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .key-btn {
+      background: var(--key-bg);
+      border: none;
+      border-radius: 16px;
+      padding: 16px 0;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e1;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .key-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #cbd5e1;
+      background: var(--key-active);
+    }
+
+    .key-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .key-btn.clear-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      box-shadow: 0 4px 0 #fca5a5;
+      font-size: 1.2rem;
+    }
+
+    .key-btn.submit-btn {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 0 #1d4ed8;
+      font-size: 1.25rem;
+    }
+
+    .key-btn.submit-btn:active:not(:disabled) {
+      box-shadow: 0 1px 0 #1d4ed8;
+      background: var(--primary-hover);
+    }
+
+    /* 結算畫面 */
+    .summary-area {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .summary-emoji {
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    .summary-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .summary-stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .summary-box .label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .summary-box .value {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .summary-comment {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #475569;
+      background: #fef9c3;
+      padding: 10px 18px;
+      border-radius: 14px;
+      width: 100%;
+    }
+
+    .restart-btn {
+      width: 100%;
+      background: var(--success);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #047857;
+    }
+
+    .restart-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #047857;
+    }
+
+    /* 底部家長按鈕 */
+    .footer {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 4px;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+
+    /* ========== 煙火全畫面圖層 ========== */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 900;
+      display: none;
+    }
+
+    .milestone-banner {
+      position: fixed;
+      top: 14%;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      background: linear-gradient(135deg, #fef08a, #fbbf24);
+      color: #78350f;
+      border: 4px solid #fff;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: clamp(1.3rem, 5vw, 2rem);
+      font-weight: 900;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      z-index: 950;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+    }
+
+    .milestone-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* ========== 30 顆星星：熊貓頒獎動畫 ========== */
+    .panda-stage {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(2px);
+      z-index: 980;
+      display: none;
+      overflow: hidden;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .panda-stage.active {
+      display: flex;
+    }
+
+    .panda-actor {
+      position: absolute;
+      bottom: 8%;
+      left: -260px;
+      width: 240px;
+      height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      will-change: transform, left;
+    }
+
+    .panda-stage.active .panda-actor {
+      animation: pandaWalkSequence 7.2s ease-in-out forwards;
+    }
+
+    .panda-speech {
+      position: absolute;
+      top: -54px;
+      background: #ffffff;
+      color: #1e293b;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(10px) scale(0.8);
+    }
+
+    .panda-speech::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 8px 8px 0;
+      border-style: solid;
+      border-color: #ffffff transparent transparent;
+    }
+
+    .panda-stage.active .panda-speech {
+      animation: speechPop 7.2s ease forwards;
+    }
+
+    .panda-svg {
+      width: 210px;
+      height: 210px;
+      overflow: visible;
+    }
+
+    .panda-stage.active .panda-svg {
+      animation: pandaBob 0.55s ease-in-out infinite;
+    }
+
+    .panda-arm-right {
+      transform-origin: 145px 118px;
+    }
+
+    .panda-stage.active .panda-arm-right {
+      animation: pandaWave 7.2s ease-in-out forwards;
+    }
+
+    .panda-trophy {
+      position: absolute;
+      top: 90px;
+      right: -12px;
+      font-size: 3.4rem;
+      opacity: 0;
+      transform: scale(0.2) rotate(-20deg);
+      filter: drop-shadow(0 6px 12px rgba(245, 158, 11, 0.5));
+    }
+
+    .panda-stage.active .panda-trophy {
+      animation: trophyGive 7.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes pandaWalkSequence {
+      0% { left: -260px; transform: translateX(0); }
+      24% { left: 50%; transform: translateX(-50%); }
+      74% { left: 50%; transform: translateX(-50%); }
+      100% { left: calc(100vw + 80px); transform: translateX(0); }
+    }
+
+    @keyframes pandaBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pandaWave {
+      0%, 24% { transform: rotate(0deg); }
+      30% { transform: rotate(-110deg); }
+      36% { transform: rotate(-80deg); }
+      42% { transform: rotate(-115deg); }
+      48% { transform: rotate(-80deg); }
+      54% { transform: rotate(-110deg); }
+      62%, 100% { transform: rotate(0deg); }
+    }
+
+    @keyframes speechPop {
+      0%, 23% { opacity: 0; transform: translateY(10px) scale(0.8); }
+      28%, 70% { opacity: 1; transform: translateY(0) scale(1); }
+      76%, 100% { opacity: 0; transform: translateY(-6px) scale(0.85); }
+    }
+
+    @keyframes trophyGive {
+      0%, 40% { opacity: 0; transform: scale(0.2) rotate(-20deg) translateY(0); }
+      48% { opacity: 1; transform: scale(1.25) rotate(8deg) translateY(-18px); }
+      56% { opacity: 1; transform: scale(1.5) rotate(0deg) translateY(-28px); }
+      68% { opacity: 1; transform: scale(2.1) rotate(0deg) translateY(-65px); }
+      75%, 100% { opacity: 0; transform: scale(2.3) translateY(-90px); }
+    }
+
+    /* 平板橫向優化 */
+    @media (min-width: 680px) and (orientation: landscape) {
+      .app-container {
+        max-width: 780px;
+      }
+      .game-area {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto 1fr;
+        align-items: stretch;
+        gap: 16px;
+      }
+      .progress-row {
+        grid-column: 1 / -1;
+      }
+      .question-card {
+        min-height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <h1 class="title">🌟 數學快問快答</h1>
+      <div class="stats-bar">
+        <div class="stat-pill" id="totalStarsPill">⭐ <span id="totalStars">0</span> 顆</div>
+        <div class="stat-pill best">🏆 最佳 <span id="bestAccuracy">0</span>%</div>
+      </div>
+    </div>
+
+    <div class="mode-selector" id="modeSelector">
+      <button class="mode-btn active" data-mode="add10">加法 10 以內</button>
+      <button class="mode-btn" data-mode="addsub20">加減法 20 以內</button>
+      <button class="mode-btn" data-mode="mul">乘法暖身<br>(2、5、10)</button>
+    </div>
+
+    <!-- 遊戲區 -->
+    <div class="game-area" id="gameArea">
+      <div class="progress-row">
+        <span id="progressText">第 1 / 10 題</span>
+        <span class="combo-badge" id="comboBadge">🔥 連對 3 題！</span>
+      </div>
+
+      <div class="question-card">
+        <div class="question-text" id="questionText">
+          3 + 4 = <span class="answer-box" id="answerDisplay">?</span>
+        </div>
+        <div class="feedback-msg" id="feedbackMsg"></div>
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button class="key-btn" data-val="7">7</button>
+        <button class="key-btn" data-val="8">8</button>
+        <button class="key-btn" data-val="9">9</button>
+        <button class="key-btn" data-val="4">4</button>
+        <button class="key-btn" data-val="5">5</button>
+        <button class="key-btn" data-val="6">6</button>
+        <button class="key-btn" data-val="1">1</button>
+        <button class="key-btn" data-val="2">2</button>
+        <button class="key-btn" data-val="3">3</button>
+        <button class="key-btn clear-btn" data-action="clear">清除</button>
+        <button class="key-btn" data-val="0">0</button>
+        <button class="key-btn submit-btn" data-action="submit">送出</button>
+      </div>
+    </div>
+
+    <!-- 結算區 -->
+    <div class="summary-area" id="summaryArea">
+      <div class="summary-emoji" id="summaryEmoji">🎉</div>
+      <h2 class="summary-title">這一輪完成囉！</h2>
+      <div class="summary-stats">
+        <div class="summary-box">
+          <div class="label">答對題數</div>
+          <div class="value" id="roundScore">0 / 10</div>
+        </div>
+        <div class="summary-box">
+          <div class="label">本輪集到星星</div>
+          <div class="value" id="roundStars">0 ⭐</div>
+        </div>
+      </div>
+      <div class="summary-comment" id="summaryComment">太棒了，繼續保持！</div>
+      <button class="restart-btn" id="restartBtn">再玩一輪 🔄</button>
+    </div>
+
+    <div class="footer">
+      <button class="reset-btn" id="parentResetBtn">家長重設紀錄</button>
+    </div>
+  </div>
+
+  <!-- 煙火 Canvas 與里程碑橫幅 -->
+  <canvas id="fireworksCanvas"></canvas>
+  <div class="milestone-banner" id="milestoneBanner">🎉 太棒了！集滿 10 顆星星！</div>
+
+  <!-- 30 顆星星：熊貓頒獎舞台 -->
+  <div class="panda-stage" id="pandaStage" aria-hidden="true">
+    <div class="panda-actor">
+      <div class="panda-speech" id="pandaSpeech">嗨！你好棒！獎盃送給你！</div>
+      <div class="panda-trophy">🏆</div>
+      <svg class="panda-svg" viewBox="0 0 200 200">
+        <!-- 耳朵 -->
+        <circle cx="52" cy="52" r="22" fill="#1e293b"/>
+        <circle cx="148" cy="52" r="22" fill="#1e293b"/>
+        <!-- 身體 -->
+        <ellipse cx="100" cy="148" rx="48" ry="42" fill="#1e293b"/>
+        <ellipse cx="100" cy="146" rx="34" ry="30" fill="#ffffff"/>
+        <!-- 左手 -->
+        <ellipse cx="52" cy="136" rx="16" ry="28" transform="rotate(24 52 136)" fill="#1e293b"/>
+        <!-- 右手（會揮手） -->
+        <g class="panda-arm-right">
+          <ellipse cx="152" cy="132" rx="16" ry="28" transform="rotate(-24 152 132)" fill="#1e293b"/>
+          <circle cx="164" cy="154" r="10" fill="#334155"/>
+        </g>
+        <!-- 腳 -->
+        <ellipse cx="74" cy="184" rx="18" ry="12" fill="#1e293b"/>
+        <ellipse cx="126" cy="184" rx="18" ry="12" fill="#1e293b"/>
+        <!-- 頭 -->
+        <ellipse cx="100" cy="92" rx="58" ry="48" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+        <!-- 黑眼圈 -->
+        <ellipse cx="76" cy="88" rx="16" ry="19" transform="rotate(14 76 88)" fill="#1e293b"/>
+        <ellipse cx="124" cy="88" rx="16" ry="19" transform="rotate(-14 124 88)" fill="#1e293b"/>
+        <!-- 眼睛 -->
+        <circle cx="78" cy="86" r="6" fill="#ffffff"/>
+        <circle cx="122" cy="86" r="6" fill="#ffffff"/>
+        <circle cx="79" cy="85" r="2.8" fill="#0f172a"/>
+        <circle cx="121" cy="85" r="2.8" fill="#0f172a"/>
+        <!-- 腮紅 -->
+        <ellipse cx="60" cy="106" rx="9" ry="5" fill="#fda4af" opacity="0.8"/>
+        <ellipse cx="140" cy="106" rx="9" ry="5" fill="#fda4af" opacity="0.8"/>
+        <!-- 鼻子與嘴巴 -->
+        <ellipse cx="100" cy="102" rx="9" ry="6" fill="#1e293b"/>
+        <path d="M88 112 Q100 122 112 112" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'math_quiz_mvp_v1';
+      const TOTAL_QUESTIONS = 10;
+
+      // 遊戲狀態
+      let state = {
+        mode: 'add10',
+        currentQIndex: 0,
+        correctCount: 0,
+        combo: 0,
+        currentInput: '',
+        isLocked: false,
+        question: { a: 0, b: 0, op: '+', answer: 0 },
+        record: { totalStars: 0, bestAccuracy: 0 }
+      };
+
+      // DOM 元素
+      const totalStarsEl = document.getElementById('totalStars');
+      const bestAccuracyEl = document.getElementById('bestAccuracy');
+      const modeButtons = document.querySelectorAll('.mode-btn');
+      const gameArea = document.getElementById('gameArea');
+      const summaryArea = document.getElementById('summaryArea');
+      const progressText = document.getElementById('progressText');
+      const comboBadge = document.getElementById('comboBadge');
+      const questionText = document.getElementById('questionText');
+      const feedbackMsg = document.getElementById('feedbackMsg');
+      const keypad = document.getElementById('keypad');
+      const keyButtons = keypad.querySelectorAll('.key-btn');
+      const roundScoreEl = document.getElementById('roundScore');
+      const roundStarsEl = document.getElementById('roundStars');
+      const summaryEmoji = document.getElementById('summaryEmoji');
+      const summaryComment = document.getElementById('summaryComment');
+      const restartBtn = document.getElementById('restartBtn');
+      const parentResetBtn = document.getElementById('parentResetBtn');
+      const fireworksCanvas = document.getElementById('fireworksCanvas');
+      const fwCtx = fireworksCanvas.getContext('2d');
+      const milestoneBanner = document.getElementById('milestoneBanner');
+      const pandaStage = document.getElementById('pandaStage');
+
+      // Web Audio API 音效
+      let audioCtx = null;
+      function getAudioContext() {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'correct') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.12);
+            gain.gain.setValueAtTime(0.16, now + i * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.12);
+            osc.stop(now + i * 0.12 + 0.46);
+          });
+        } else if (type === 'gentle') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(329.63, now);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === 'tap') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        }
+      }
+
+      // ========== 煙火特效系統 ==========
+      let fwParticles = [];
+      let fwAnimId = null;
+
+      function resizeCanvas() {
+        fireworksCanvas.width = window.innerWidth;
+        fireworksCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function spawnBurst(x, y, count, palette, isGrand) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = (isGrand ? 3.5 : 2.5) + Math.random() * (isGrand ? 6.5 : 4.2);
+          fwParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.012 + Math.random() * 0.012,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            size: isGrand ? 3.5 + Math.random() * 2.5 : 2.8 + Math.random() * 1.8,
+            twinkle: isGrand && Math.random() < 0.4
+          });
+        }
+      }
+
+      function runFireworksLoop() {
+        fwCtx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+
+        for (let i = fwParticles.length - 1; i >= 0; i--) {
+          const p = fwParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06; // 重力
+          p.vx *= 0.985;
+          p.vy *= 0.985;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            fwParticles.splice(i, 1);
+            continue;
+          }
+
+          fwCtx.save();
+          fwCtx.globalAlpha = p.twinkle ? Math.max(0, p.life * (0.4 + 0.6 * Math.sin(Date.now() * 0.04))) : Math.max(0, p.life);
+          fwCtx.fillStyle = p.color;
+          fwCtx.beginPath();
+          fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fwCtx.fill();
+          fwCtx.restore();
+        }
+
+        if (fwParticles.length > 0) {
+          fwAnimId = requestAnimationFrame(runFireworksLoop);
+        } else {
+          fireworksCanvas.style.display = 'none';
+          fwAnimId = null;
+        }
+      }
+
+      function showBanner(text, duration) {
+        milestoneBanner.textContent = text;
+        milestoneBanner.classList.add('show');
+        setTimeout(() => {
+          milestoneBanner.classList.remove('show');
+        }, duration);
+      }
+
+      function triggerFireworks(isGrand) {
+        resizeCanvas();
+        fireworksCanvas.style.display = 'block';
+        playSound('fanfare');
+
+        const w = fireworksCanvas.width;
+        const h = fireworksCanvas.height;
+        const normalColors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6'];
+        const grandColors = ['#facc15', '#fb923c', '#f43f5e', '#38bdf8', '#4ade80', '#e879f9', '#ffffff'];
+
+        const bursts = isGrand ? 10 : 5;
+        const duration = isGrand ? 4600 : 3400;
+
+        showBanner(isGrand ? '🎆 太強了！集滿 20 顆星星！華麗煙火！' : '🎉 好棒！集滿 10 顆星星！放煙火囉！', duration - 200);
+
+        for (let i = 0; i < bursts; i++) {
+          setTimeout(() => {
+            const x = w * (0.15 + Math.random() * 0.7);
+            const y = h * (0.15 + Math.random() * 0.45);
+            spawnBurst(x, y, isGrand ? 70 : 42, isGrand ? grandColors : normalColors, isGrand);
+            if (!fwAnimId) runFireworksLoop();
+          }, i * (isGrand ? 360 : 480));
+        }
+
+        return duration;
+      }
+
+      function triggerPandaCelebration() {
+        playSound('fanfare');
+        pandaStage.classList.remove('active');
+        void pandaStage.offsetWidth; // 強制重啟動畫
+        pandaStage.classList.add('active');
+
+        setTimeout(() => {
+          pandaStage.classList.remove('active');
+        }, 7300);
+
+        return 7400;
+      }
+
+      // localStorage 存取
+      function loadRecord() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state.record.totalStars = Number.isFinite(parsed.totalStars) ? parsed.totalStars : 0;
+            state.record.bestAccuracy = Number.isFinite(parsed.bestAccuracy) ? parsed.bestAccuracy : 0;
+          }
+        } catch (e) {
+          state.record = { totalStars: 0, bestAccuracy: 0 };
+        }
+        renderStats();
+      }
+
+      function saveRecord() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.record));
+        } catch (e) {
+          // 忽略隱私模式寫入錯誤
+        }
+        renderStats();
+      }
+
+      function renderStats() {
+        totalStarsEl.textContent = state.record.totalStars;
+        bestAccuracyEl.textContent = state.record.bestAccuracy;
+      }
+
+      // 出題邏輯
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function generateQuestion() {
+        let a = 1, b = 1, op = '+', answer = 2;
+
+        if (state.mode === 'add10') {
+          const sum = randInt(2, 10);
+          a = randInt(1, sum - 1);
+          b = sum - a;
+          op = '+';
+          answer = sum;
+        } else if (state.mode === 'addsub20') {
+          const isAdd = Math.random() < 0.5;
+          if (isAdd) {
+            const sum = randInt(4, 20);
+            a = randInt(1, sum - 1);
+            b = sum - a;
+            op = '+';
+            answer = sum;
+          } else {
+            a = randInt(2, 20);
+            b = randInt(1, a);
+            op = '−';
+            answer = a - b;
+          }
+        } else {
+          const bases = [2, 5, 10];
+          a = bases[randInt(0, bases.length - 1)];
+          b = randInt(1, 10);
+          op = '×';
+          answer = a * b;
+        }
+
+        state.question = { a, b, op, answer };
+        state.currentInput = '';
+        state.isLocked = false;
+        setKeypadDisabled(false);
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        progressText.textContent = `第 ${state.currentQIndex + 1} / ${TOTAL_QUESTIONS} 題`;
+        const displayVal = state.currentInput === '' ? '?' : state.currentInput;
+        const { a, b, op } = state.question;
+        questionText.innerHTML = `${a} ${op} ${b} = <span class="answer-box">${displayVal}</span>`;
+        feedbackMsg.textContent = '';
+        feedbackMsg.className = 'feedback-msg';
+
+        if (state.combo >= 3) {
+          comboBadge.textContent = `🔥 連對 ${state.combo} 題！`;
+          comboBadge.classList.add('show');
+        } else {
+          comboBadge.classList.remove('show');
+        }
+      }
+
+      function setKeypadDisabled(disabled) {
+        keyButtons.forEach(btn => {
+          btn.disabled = disabled;
+        });
+      }
+
+      function startNewRound() {
+        state.currentQIndex = 0;
+        state.correctCount = 0;
+        state.combo = 0;
+        gameArea.style.display = '';
+        summaryArea.style.display = 'none';
+        generateQuestion();
+      }
+
+      function handleSubmit() {
+        if (state.isLocked || state.currentInput === '') return;
+        state.isLocked = true;
+        setKeypadDisabled(true);
+
+        const userVal = parseInt(state.currentInput, 10);
+        const { a, b, op, answer } = state.question;
+        let nextDelay = userVal === answer ? 950 : 1700;
+
+        if (userVal === answer) {
+          state.correctCount += 1;
+          state.combo += 1;
+          state.record.totalStars += 1;
+          saveRecord();
+          playSound('correct');
+          feedbackMsg.textContent = state.combo >= 3
+            ? `太厲害了！答對 +1 ⭐（連對 ${state.combo} 題！）`
+            : '答對了！得到 1 顆星星 ⭐';
+          feedbackMsg.className = 'feedback-msg correct';
+          if (state.combo >= 3) {
+            comboBadge.textContent = `🔥 連對 ${state.combo} 題！`;
+            comboBadge.classList.add('show');
+          }
+
+          // 檢查星星里程碑特效
+          const total = state.record.totalStars;
+          if (total === 10) {
+            nextDelay = triggerFireworks(false);
+          } else if (total === 20) {
+            nextDelay = triggerFireworks(true);
+          } else if (total === 30) {
+            nextDelay = triggerPandaCelebration();
+          }
+        } else {
+          state.combo = 0;
+          comboBadge.classList.remove('show');
+          playSound('gentle');
+          feedbackMsg.textContent = `再接再厲！正確算式是：${a} ${op} ${b} = ${answer}`;
+          feedbackMsg.className = 'feedback-msg gentle';
+        }
+
+        setTimeout(() => {
+          state.currentQIndex += 1;
+          if (state.currentQIndex >= TOTAL_QUESTIONS) {
+            finishRound();
+          } else {
+            generateQuestion();
+          }
+        }, nextDelay);
+      }
+
+      function finishRound() {
+        const accuracy = Math.round((state.correctCount / TOTAL_QUESTIONS) * 100);
+        if (accuracy > state.record.bestAccuracy) {
+          state.record.bestAccuracy = accuracy;
+          saveRecord();
+        }
+
+        roundScoreEl.textContent = `${state.correctCount} / ${TOTAL_QUESTIONS}`;
+        roundStarsEl.textContent = `${state.correctCount} ⭐`;
+
+        if (state.correctCount === 10) {
+          summaryEmoji.textContent = '👑';
+          summaryComment.textContent = '全部答對！你是超級數學小達人！';
+        } else if (state.correctCount >= 7) {
+          summaryEmoji.textContent = '🎉';
+          summaryComment.textContent = '表現超棒！離滿分只差一點點囉！';
+        } else {
+          summaryEmoji.textContent = '🌱';
+          summaryComment.textContent = '很棒的練習！每天玩一輪會越來越厲害喔！';
+        }
+
+        gameArea.style.display = 'none';
+        summaryArea.style.display = 'flex';
+      }
+
+      // 事件綁定
+      modeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selected = btn.dataset.mode;
+          if (selected === state.mode && summaryArea.style.display !== 'flex') return;
+          modeButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.mode = selected;
+          startNewRound();
+        });
+      });
+
+      keypad.addEventListener('click', (e) => {
+        const btn = e.target.closest('.key-btn');
+        if (!btn || state.isLocked) return;
+
+        const val = btn.dataset.val;
+        const action = btn.dataset.action;
+
+        if (val !== undefined) {
+          playSound('tap');
+          if (state.currentInput.length < 3) {
+            if (state.currentInput === '0') {
+              state.currentInput = val;
+            } else {
+              state.currentInput += val;
+            }
+            const answerBox = document.querySelector('.answer-box');
+            if (answerBox) answerBox.textContent = state.currentInput;
+          }
+        } else if (action === 'clear') {
+          playSound('tap');
+          state.currentInput = '';
+          const answerBox = document.querySelector('.answer-box');
+          if (answerBox) answerBox.textContent = '?';
+        } else if (action === 'submit') {
+          handleSubmit();
+        }
+      });
+
+      restartBtn.addEventListener('click', startNewRound);
+
+      parentResetBtn.addEventListener('click', () => {
+        const ok = window.confirm('確定要重設所有累積的星星數與最佳正確率紀錄嗎？重設後無法復原喔。');
+        if (!ok) return;
+        state.record = { totalStars: 0, bestAccuracy: 0 };
+        saveRecord();
+        startNewRound();
+      });
+
+      // 初始化
+      loadRecord();
+      startNewRound();
+    })();
+  </script>
+</body>
+</html>
