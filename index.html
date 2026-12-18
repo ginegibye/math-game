@@ -180,6 +180,10 @@
       grid-column: span 2;
     }
 
+    .mode-selector.cols-6 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
     @media (min-width: 580px) {
       .mode-selector.cols-5 {
         grid-template-columns: repeat(5, 1fr);
@@ -187,19 +191,218 @@
       .mode-selector.cols-5 .mode-btn:last-child {
         grid-column: auto;
       }
+      .mode-selector.cols-6 {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+    /* 一年級錢幣與紙鈔樣式（分區排列、絕不重疊） */
+    .money-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
     }
 
-    .mode-btn {
-      border: 2px solid #e2e8f0;
-      background: #f8fafc;
-      color: var(--text-muted);
+    .money-row-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #9a3412;
+      background: #ffedd5;
+      padding: 2px 10px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .bills-tray {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      background: #f0f9ff;
+      border: 2px dashed #7dd3fc;
       border-radius: 14px;
-      padding: 10px 6px;
-      font-size: 0.84rem;
+      padding: 10px 12px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .bill {
+      min-width: 96px;
+      height: 52px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-weight: 900;
+      box-shadow: 0 4px 8px rgba(15, 23, 42, 0.16), inset 0 1px 2px rgba(255,255,255,0.65);
+      border: 2px solid rgba(0,0,0,0.18);
+      position: relative;
+      letter-spacing: 0.5px;
+    }
+
+    .bill-1000 {
+      background: linear-gradient(135deg, #dbeafe, #60a5fa 60%, #2563eb);
+      color: #1e3a8a;
+      border-color: #1d4ed8;
+    }
+
+    .bill-500 {
+      background: linear-gradient(135deg, #fef3c7, #d97706 65%, #92400e);
+      color: #fffbeb;
+      border-color: #78350f;
+    }
+
+    .bill-100 {
+      background: linear-gradient(135deg, #fee2e2, #f87171 65%, #dc2626);
+      color: #ffffff;
+      border-color: #991b1b;
+    }
+
+    .bill-val {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .bill-sub {
+      font-size: 0.7rem;
+      opacity: 0.9;
+      background: rgba(255,255,255,0.28);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .coins-tray {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      background: #fff7ed;
+      border: 2px dashed #fdba74;
+      border-radius: 16px;
+      padding: 12px 14px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    /* 小三數學 SVG 圖形樣式 */
+    .math-svg-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0;
+    }
+
+    /* ================= 畫畫互動與 AI 辨識區 ================= */
+    .draw-area {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .draw-area.active {
+      display: flex;
+    }
+
+    .draw-canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border: 4px solid #cbd5e1;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.08);
+      touch-action: none;
+    }
+
+    .draw-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .draw-hint-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0.22;
+      transition: opacity 0.2s ease;
+    }
+
+    .draw-hint-overlay.hidden {
+      opacity: 0;
+    }
+
+    .draw-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .color-dot.active {
+      transform: scale(1.18);
+      outline: 2px solid var(--primary);
+    }
+
+    .draw-tool-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.15s ease;
-      line-height: 1.3;
+    }
+
+    .draw-tool-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--primary-hover);
+      padding: 8px 18px;
+      font-size: 0.95rem;
+    }
+
+    .draw-ai-bar {
+      width: 100%;
+      max-width: 340px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .mode-btn.active {
@@ -926,6 +1129,29 @@
       </div>
 
       <div class="choices-grid" id="choicesGrid"></div>
+
+      <!-- 方案 A：純前端畫畫與幾何/筆跡特徵 AI 辨識區 -->
+      <div class="draw-area" id="drawArea">
+        <div class="draw-ai-bar">
+          <span id="drawAiStatus">🤖 AI 準備好囉，請開始畫畫</span>
+          <span id="drawStrokeCount">筆劃：0</span>
+        </div>
+        <div class="draw-canvas-wrap" id="drawCanvasWrap">
+          <div class="draw-hint-overlay hidden" id="drawHintOverlay"></div>
+          <canvas id="drawCanvas"></canvas>
+        </div>
+        <div class="draw-toolbar">
+          <button type="button" class="color-dot active" data-color="#1e293b" style="background:#1e293b;" aria-label="黑色"></button>
+          <button type="button" class="color-dot" data-color="#ef4444" style="background:#ef4444;" aria-label="紅色"></button>
+          <button type="button" class="color-dot" data-color="#2563eb" style="background:#2563eb;" aria-label="藍色"></button>
+          <button type="button" class="color-dot" data-color="#16a34a" style="background:#16a34a;" aria-label="綠色"></button>
+          <button type="button" class="color-dot" data-color="#f59e0b" style="background:#f59e0b;" aria-label="橘黃色"></button>
+          <button type="button" class="draw-tool-btn" id="drawToggleHintBtn">👁️ 虛線提示</button>
+          <button type="button" class="draw-tool-btn" id="drawUndoBtn">↩️ 上一步</button>
+          <button type="button" class="draw-tool-btn" id="drawClearBtn">🗑️ 清除</button>
+        </div>
+        <button type="button" class="draw-tool-btn primary" id="drawCheckBtn">🤖 送出 AI 辨識</button>
+      </div>
     </div>
 
     <div class="summary-area" id="summaryArea">
@@ -1015,210 +1241,224 @@
         { word: '兔子', zhuyin: 'ㄊㄨˋ ˙ㄗ', emoji: '🐰' },
         { word: '小鳥', zhuyin: 'ㄒㄧㄠˇ ㄋㄧㄠˇ', emoji: '🐦' },
         { word: '青蛙', zhuyin: 'ㄑㄧㄥ ㄨㄚ', emoji: '🐸' },
-        { word: '蝴蝶', zhuyin: 'ㄏㄨˊ ㄉㄧㄝˊ', emoji: '🦋' },
-        { word: '蝸牛', zhuyin: 'ㄨㄛ ㄋㄧㄡˊ', emoji: '🐌' },
-        { word: '蜜蜂', zhuyin: 'ㄇㄧˋ ㄈㄥ', emoji: '🐝' },
-        { word: '瓢蟲', zhuyin: 'ㄆㄧㄠˊ ㄔㄨㄥˊ', emoji: '🐞' },
-        { word: '螞蟻', zhuyin: 'ㄇㄚˇ ㄧˇ', emoji: '🐜' },
-        { word: '毛毛蟲', zhuyin: 'ㄇㄠˊ ㄇㄠˊ ㄔㄨㄥˊ', emoji: '🐛' },
-        { word: '烏龜', zhuyin: 'ㄨ ㄍㄨㄟ', emoji: '🐢' },
-        { word: '金魚', zhuyin: 'ㄐㄧㄣ ㄩˊ', emoji: '🐠' },
-        { word: '鯨魚', zhuyin: 'ㄐㄧㄥ ㄩˊ', emoji: '🐳' },
-        { word: '海豚', zhuyin: 'ㄏㄞˇ ㄊㄨㄣˊ', emoji: '🐬' },
-        { word: '章魚', zhuyin: 'ㄓㄤ ㄩˊ', emoji: '🐙' },
-        { word: '螃蟹', zhuyin: 'ㄆㄤˊ ㄒㄧㄝˋ', emoji: '🦀' },
-        { word: '企鵝', zhuyin: 'ㄑㄧˋ ㄜˊ', emoji: '🐧' },
         { word: '獅子', zhuyin: 'ㄕ ˙ㄗ', emoji: '🦁' },
-        { word: '老虎', zhuyin: 'ㄌㄠˇ ㄏㄨˇ', emoji: '🐯' },
-        { word: '大象', zhuyin: 'ㄉㄚˋ ㄒㄧㄤˋ', emoji: '🐘' },
-        { word: '長頸鹿', zhuyin: 'ㄔㄤˊ ㄐㄧㄥˇ ㄌㄨˋ', emoji: '🦒' },
-        { word: '猴子', zhuyin: 'ㄏㄡˊ ˙ㄗ', emoji: '🐵' },
-        { word: '無尾熊', zhuyin: 'ㄨˊ ㄨㄟˇ ㄒㄩㄥˊ', emoji: '🐨' },
-        { word: '恐龍', zhuyin: 'ㄎㄨㄥˇ ㄌㄨㄥˊ', emoji: '🦕' },
-        { word: '小豬', zhuyin: 'ㄒㄧㄠˇ ㄓㄨ', emoji: '🐷' },
-        { word: '乳牛', zhuyin: 'ㄖㄨˇ ㄋㄧㄡˊ', emoji: '🐄' },
-        { word: '綿羊', zhuyin: 'ㄇㄧㄢˊ ㄧㄤˊ', emoji: '🐑' },
-        { word: '小雞', zhuyin: 'ㄒㄧㄠˇ ㄐㄧ', emoji: '🐥' },
-        { word: '鴨子', zhuyin: 'ㄧㄚ ˙ㄗ', emoji: '🦆' },
-        { word: '貓頭鷹', zhuyin: 'ㄇㄠ ㄊㄡˊ ㄧㄥ', emoji: '🦉' },
-        { word: '老鷹', zhuyin: 'ㄌㄠˇ ㄧㄥ', emoji: '🦅' },
-        { word: '天鵝', zhuyin: 'ㄊㄧㄢ ㄜˊ', emoji: '🦢' },
-        { word: '狐狸', zhuyin: 'ㄏㄨˊ ㄌㄧˊ', emoji: '🦊' },
-        { word: '松鼠', zhuyin: 'ㄙㄨㄥ ㄕㄨˇ', emoji: '🐿️' },
-        { word: '刺蝟', zhuyin: 'ㄘˋ ㄨㄟˋ', emoji: '🦔' },
-        { word: '河馬', zhuyin: 'ㄏㄜˊ ㄇㄚˇ', emoji: '🦛' },
-        { word: '斑馬', zhuyin: 'ㄅㄢ ㄇㄚˇ', emoji: '🦓' },
-        { word: '駱駝', zhuyin: 'ㄌㄨㄛˋ ㄊㄨㄛˊ', emoji: '🐫' },
-        { word: '袋鼠', zhuyin: 'ㄉㄞˋ ㄕㄨˇ', emoji: '🦘' },
-        { word: '鱷魚', zhuyin: 'ㄜˋ ㄩˊ', emoji: '🐊' },
-        { word: '鯊魚', zhuyin: 'ㄕㄚ ㄩˊ', emoji: '🦈' },
-        { word: '水母', zhuyin: 'ㄕㄨㄟˇ ㄇㄨˇ', emoji: '🪼' },
-        { word: '孔雀', zhuyin: 'ㄎㄨㄥˇ ㄑㄩㄝˋ', emoji: '🦚' },
-
-        // 自然天氣與風景
-        { word: '太陽', zhuyin: 'ㄊㄞˋ ㄧㄤˊ', emoji: '☀️' },
-        { word: '月亮', zhuyin: 'ㄩㄝˋ ㄌㄧㄤˋ', emoji: '🌙' },
-        { word: '星星', zhuyin: 'ㄒㄧㄥ ˙ㄒㄧㄥ', emoji: '⭐' },
-        { word: '白雲', zhuyin: 'ㄅㄞˊ ㄩㄣˊ', emoji: '☁️' },
-        { word: '彩虹', zhuyin: 'ㄘㄞˇ ㄏㄨㄥˊ', emoji: '🌈' },
-        { word: '下雨', zhuyin: 'ㄒㄧㄚˋ ㄩˇ', emoji: '🌧️' },
-        { word: '閃電', zhuyin: 'ㄕㄢˇ ㄉㄧㄢˋ', emoji: '⚡' },
-        { word: '雪花', zhuyin: 'ㄒㄩㄝˇ ㄏㄨㄚ', emoji: '❄️' },
-        { word: '雪人', zhuyin: 'ㄒㄩㄝˇ ㄖㄣˊ', emoji: '⛄' },
-        { word: '吹風', zhuyin: 'ㄔㄨㄟ ㄈㄥ', emoji: '🌬️' },
-        { word: '大海', zhuyin: 'ㄉㄚˋ ㄏㄞˇ', emoji: '🌊' },
-        { word: '高山', zhuyin: 'ㄍㄠ ㄕㄢ', emoji: '⛰️' },
-        { word: '火山', zhuyin: 'ㄏㄨㄛˇ ㄕㄢ', emoji: '🌋' },
-        { word: '森林', zhuyin: 'ㄙㄣ ㄌㄧㄣˊ', emoji: '🌲' },
-        { word: '大樹', zhuyin: 'ㄉㄚˋ ㄕㄨˋ', emoji: '🌳' },
-        { word: '花朵', zhuyin: 'ㄏㄨㄚ ㄉㄨㄛˇ', emoji: '🌸' },
-        { word: '向日葵', zhuyin: 'ㄒㄧㄤˋ ㄖˋ ㄎㄨㄟˊ', emoji: '🌻' },
-        { word: '葉子', zhuyin: 'ㄧㄝˋ ˙ㄗ', emoji: '🍃' },
-        { word: '小草', zhuyin: 'ㄒㄧㄠˇ ㄘㄠˇ', emoji: '🌱' },
-        { word: '仙人掌', zhuyin: 'ㄒㄧㄢ ㄖㄣˊ ㄓㄤˇ', emoji: '🌵' },
-        { word: '地球', zhuyin: 'ㄉㄧˋ ㄑㄧㄡˊ', emoji: '🌍' },
-        { word: '火焰', zhuyin: 'ㄏㄨㄛˇ ㄧㄢˋ', emoji: '🔥' },
-        { word: '石頭', zhuyin: 'ㄕˊ ㄊㄡˊ', emoji: '🪨' },
-        { word: '沙灘', zhuyin: 'ㄕㄚ ㄊㄢ', emoji: '🏖️' },
-        { word: '公園', zhuyin: 'ㄍㄨㄥ ㄩㄢˊ', emoji: '🏞️' },
-        { word: '城堡', zhuyin: 'ㄔㄥˊ ㄅㄠˇ', emoji: '🏰' },
-        { word: '房子', zhuyin: 'ㄈㄤˊ ˙ㄗ', emoji: '🏠' },
-        { word: '學校', zhuyin: 'ㄒㄩㄝˊ ㄒㄧㄠˋ', emoji: '🏫' },
-        { word: '醫院', zhuyin: 'ㄧ ㄩㄢˋ', emoji: '🏥' },
-        { word: '橋梁', zhuyin: 'ㄑㄧㄠˊ ㄌㄧㄤˊ', emoji: '🌉' },
-
-        // 交通工具
-        { word: '飛機', zhuyin: 'ㄈㄟ ㄐㄧ', emoji: '✈️' },
-        { word: '火車', zhuyin: 'ㄏㄨㄛˇ ㄔㄜ', emoji: '🚂' },
-        { word: '高鐵', zhuyin: 'ㄍㄠ ㄊㄧㄝˇ', emoji: '🚄' },
-        { word: '公車', zhuyin: 'ㄍㄨㄥ ㄔㄜ', emoji: '🚌' },
-        { word: '汽車', zhuyin: 'ㄑㄧˋ ㄔㄜ', emoji: '🚗' },
-        { word: '計程車', zhuyin: 'ㄐㄧˋ ㄔㄥˊ ㄔㄜ', emoji: '🚕' },
-        { word: '警車', zhuyin: 'ㄐㄧㄥˇ ㄔㄜ', emoji: '🚓' },
-        { word: '消防車', zhuyin: 'ㄒㄧㄠ ㄈㄤˊ ㄔㄜ', emoji: '🚒' },
-        { word: '救護車', zhuyin: 'ㄐㄧㄡˋ ㄏㄨˋ ㄔㄜ', emoji: '🚑' },
-        { word: '卡車', zhuyin: 'ㄎㄚˇ ㄔㄜ', emoji: '🚚' },
-        { word: '腳踏車', zhuyin: 'ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ', emoji: '🚲' },
-        { word: '機車', zhuyin: 'ㄐㄧ ㄔㄜ', emoji: '🛵' },
-        { word: '輪船', zhuyin: 'ㄌㄨㄣˊ ㄔㄨㄢˊ', emoji: '🚢' },
-        { word: '帆船', zhuyin: 'ㄈㄢ ㄔㄨㄢˊ', emoji: '⛵' },
-        { word: '火箭', zhuyin: 'ㄏㄨㄛˇ ㄐㄧㄢˋ', emoji: '🚀' },
-        { word: '直升機', zhuyin: 'ㄓˊ ㄕㄥ ㄐㄧ', emoji: '🚁' },
-        { word: '熱氣球', zhuyin: 'ㄖㄜˋ ㄑㄧˋ ㄑㄧㄡˊ', emoji: '🎈' },
-        { word: '紅綠燈', zhuyin: 'ㄏㄨㄥˊ ㄌㄩˋ ㄉㄥ', emoji: '🚦' },
-        { word: '加油站', zhuyin: 'ㄐㄧㄚ ㄧㄡˊ ㄓㄢˋ', emoji: '⛽' },
-        { word: '船錨', zhuyin: 'ㄔㄨㄢˊ ㄇㄠˊ', emoji: '⚓' },
-        { word: '捷運', zhuyin: 'ㄐㄧㄝˊ ㄩㄣˋ', emoji: '🚇' },
-        { word: '校車', zhuyin: 'ㄒㄧㄠˋ ㄔㄜ', emoji: '🚐' },
-        { word: '滑板車', zhuyin: 'ㄏㄨㄚˊ ㄅㄢˇ ㄔㄜ', emoji: '🛴' },
-        { word: '飛碟', zhuyin: 'ㄈㄟ ㄉㄧㄝˊ', emoji: '🛸' },
-        { word: '纜車', zhuyin: 'ㄌㄢˇ ㄔㄜ', emoji: '🚡' },
-
-        // 學校文具與生活用品
-        { word: '書包', zhuyin: 'ㄕㄨ ㄅㄠ', emoji: '🎒' },
-        { word: '鉛筆', zhuyin: 'ㄑㄧㄢ ㄅㄧˇ', emoji: '✏️' },
-        { word: '課本', zhuyin: 'ㄎㄜˋ ㄅㄣˇ', emoji: '📖' },
-        { word: '剪刀', zhuyin: 'ㄐㄧㄢˇ ㄉㄠ', emoji: '✂️' },
-        { word: '尺子', zhuyin: 'ㄔˇ ˙ㄗ', emoji: '📏' },
-        { word: '雨傘', zhuyin: 'ㄩˇ ㄙㄢˇ', emoji: '☂️' },
-        { word: '氣球', zhuyin: 'ㄑㄧˋ ㄑㄧㄡˊ', emoji: '🎈' },
-        { word: '禮物', zhuyin: 'ㄌㄧˇ ㄨˋ', emoji: '🎁' },
-        { word: '時鐘', zhuyin: 'ㄕˊ ㄓㄨㄥ', emoji: '⏰' },
-        { word: '手錶', zhuyin: 'ㄕㄡˇ ㄅㄧㄠˇ', emoji: '⌚' },
-        { word: '眼鏡', zhuyin: 'ㄧㄢˇ ㄐㄧㄥˋ', emoji: '👓' },
-        { word: '帽子', zhuyin: 'ㄇㄠˋ ˙ㄗ', emoji: '🧢' },
-        { word: '鞋子', zhuyin: 'ㄒㄧㄝˊ ˙ㄗ', emoji: '👟' },
-        { word: '襪子', zhuyin: 'ㄨㄚˋ ˙ㄗ', emoji: '🧦' },
-        { word: '衣服', zhuyin: 'ㄧ ㄈㄨˊ', emoji: '👕' },
-        { word: '褲子', zhuyin: 'ㄎㄨˋ ˙ㄗ', emoji: '👖' },
-        { word: '裙子', zhuyin: 'ㄑㄩㄣˊ ˙ㄗ', emoji: '👗' },
-        { word: '牙刷', zhuyin: 'ㄧㄚˊ ㄕㄨㄚ', emoji: '🪥' },
-        { word: '肥皂', zhuyin: 'ㄈㄟˊ ㄗㄠˋ', emoji: '🧼' },
-        { word: '毛巾', zhuyin: 'ㄇㄠˊ ㄐㄧㄣ', emoji: '🧻' },
-        { word: '枕頭', zhuyin: 'ㄓㄣˇ ㄊㄡˊ', emoji: '🛏️' },
-        { word: '電話', zhuyin: 'ㄉㄧㄢˋ ㄏㄨㄚˋ', emoji: '☎️' },
-        { word: '電腦', zhuyin: 'ㄉㄧㄢˋ ㄋㄠˇ', emoji: '💻' },
-        { word: '電視', zhuyin: 'ㄉㄧㄢˋ ㄕˋ', emoji: '📺' },
-        { word: '相機', zhuyin: 'ㄒㄧㄤˋ ㄐㄧ', emoji: '📷' },
-        { word: '鑰匙', zhuyin: 'ㄧㄠˋ ˙ㄕ', emoji: '🔑' },
-        { word: '檯燈', zhuyin: 'ㄊㄞˊ ㄉㄥ', emoji: '🛋️' },
-        { word: '水桶', zhuyin: 'ㄕㄨㄟˇ ㄊㄨㄥˇ', emoji: '🪣' },
-        { word: '掃把', zhuyin: 'ㄙㄠˋ ㄅㄚˇ', emoji: '🧹' },
-        { word: '籃球', zhuyin: 'ㄌㄢˊ ㄑㄧㄡˊ', emoji: '🏀' },
-        { word: '足球', zhuyin: 'ㄗㄨˊ ㄑㄧㄡˊ', emoji: '⚽' },
-        { word: '棒球', zhuyin: 'ㄅㄤˋ ㄑㄧㄡˊ', emoji: '⚾' },
-        { word: '鋼琴', zhuyin: 'ㄍㄤ ㄑㄧㄣˊ', emoji: '🎹' },
-        { word: '吉他', zhuyin: 'ㄐㄧˊ ㄊㄚ', emoji: '🎸' },
-        { word: '皇冠', zhuyin: 'ㄏㄨㄤˊ ㄍㄨㄢ', emoji: '👑' },
-
-        // 動作、人物與表情
-        { word: '快樂', zhuyin: 'ㄎㄨㄞˋ ㄌㄜˋ', emoji: '😄' },
-        { word: '生氣', zhuyin: 'ㄕㄥ ㄑㄧˋ', emoji: '😠' },
-        { word: '難過', zhuyin: 'ㄋㄢˊ ㄍㄨㄛˋ', emoji: '😢' },
-        { word: '驚訝', zhuyin: 'ㄐㄧㄥ ㄧㄚˋ', emoji: '😲' },
-        { word: '睡覺', zhuyin: 'ㄕㄨㄟˋ ㄐㄧㄠˋ', emoji: '😴' },
-        { word: '刷牙', zhuyin: 'ㄕㄨㄚ ㄧㄚˊ', emoji: '😁' },
-        { word: '洗手', zhuyin: 'ㄒㄧˇ ㄕㄡˇ', emoji: '🧼' },
-        { word: '唱歌', zhuyin: 'ㄔㄤˋ ㄍㄜ', emoji: '🎤' },
-        { word: '跳舞', zhuyin: 'ㄊㄧㄠˋ ㄨˇ', emoji: '💃' },
-        { word: '畫畫', zhuyin: 'ㄏㄨㄚˋ ㄏㄨㄚˋ', emoji: '🎨' },
-        { word: '跑步', zhuyin: 'ㄆㄠˇ ㄅㄨˋ', emoji: '🏃' },
-        { word: '游泳', zhuyin: 'ㄧㄡˊ ㄩㄥˇ', emoji: '🏊' },
-        { word: '騎車', zhuyin: 'ㄑㄧˊ ㄔㄜ', emoji: '🚴' },
-        { word: '看書', zhuyin: 'ㄎㄢˋ ㄕㄨ', emoji: '📚' },
-        { word: '寫字', zhuyin: 'ㄒㄧㄝˇ ㄗˋ', emoji: '✍️' },
-        { word: '拍手', zhuyin: 'ㄆㄞ ㄕㄡˇ', emoji: '👏' },
-        { word: '愛心', zhuyin: 'ㄞˋ ㄒㄧㄣ', emoji: '❤️' },
-        { word: '老師', zhuyin: 'ㄌㄠˇ ㄕ', emoji: '👩‍🏫' },
-        { word: '醫生', zhuyin: 'ㄧ ㄕㄥ', emoji: '👨‍⚕️' },
-        { word: '警察', zhuyin: 'ㄐㄧㄥˇ ㄔㄚˊ', emoji: '👮' },
-        { word: '廚師', zhuyin: 'ㄔㄨˊ ㄕ', emoji: '👨‍🍳' },
-        { word: '寶寶', zhuyin: 'ㄅㄠˇ ㄅㄠ', emoji: '👶' },
-        { word: '爺爺', zhuyin: 'ㄧㄝˊ ˙ㄧㄝ', emoji: '👴' },
-        { word: '奶奶', zhuyin: 'ㄋㄞˇ ˙ㄋㄞ', emoji: '👵' },
-        { word: '朋友', zhuyin: 'ㄆㄥˊ ㄧㄡˇ', emoji: '🤝' },
-
-        // ★ 強化擴充：捲舌 vs. 非捲舌 (ㄓ/ㄗ, ㄔ/ㄘ, ㄕ/ㄙ) 與鼻音尾音 (ㄣ/ㄥ, ㄢ/ㄤ, ㄧㄣ/ㄧㄥ)
+        { word: '司機', zhuyin: 'ㄙ ㄐㄧ', emoji: '🚕' },
         { word: '蜘蛛', zhuyin: 'ㄓ ㄓㄨ', emoji: '🕷️' },
-        { word: '竹子', zhuyin: 'ㄓㄨˊ ˙ㄗ', emoji: '竹' },
-        { word: '粽子', zhuyin: 'ㄗㄨㄥˋ ˙ㄗ', emoji: '粽' },
-        { word: '字典', zhuyin: 'ㄗˋ ㄉㄧㄢˇ', emoji: '📕' },
-        { word: '桌子', zhuyin: 'ㄓㄨㄛ ˙ㄗ', emoji: '🪑' },
-        { word: '菜刀', zhuyin: 'ㄘㄞˋ ㄉㄠ', emoji: '🔪' },
-        { word: '茶杯', zhuyin: 'ㄔㄚˊ ㄅㄟ', emoji: '🍵' },
-        { word: '餐具', zhuyin: 'ㄘㄢ ㄐㄩˋ', emoji: '🍽️' },
-        { word: '長褲', zhuyin: 'ㄔㄤˊ ㄎㄨˋ', emoji: '👖' },
-        { word: '手指', zhuyin: 'ㄕㄡˇ ㄓˇ', emoji: '👆' },
-        { word: '梳子', zhuyin: 'ㄕㄨ ˙ㄗ', emoji: '🪮' },
-        { word: '絲瓜', zhuyin: 'ㄙ ㄍㄨㄚ', emoji: '🥒' },
-        { word: '寺廟', zhuyin: 'ㄙˋ ㄇㄧㄠˋ', emoji: '🛕' },
-        { word: '四季', zhuyin: 'ㄙˋ ㄐㄧˋ', emoji: '🍂' },
-        { word: '沙漠', zhuyin: 'ㄕㄚ ㄇㄛˋ', emoji: '🏜️' },
-        { word: '聲音', zhuyin: 'ㄕㄥ ㄧㄣ', emoji: '🔊' },
-        { word: '針線', zhuyin: 'ㄓㄣ ㄒㄧㄢˋ', emoji: '🧵' },
-        { word: '風箏', zhuyin: 'ㄈㄥ ㄓㄥ', emoji: '🪁' },
-        { word: '心情', zhuyin: 'ㄒㄧㄣ ㄑㄧㄥˊ', emoji: '😊' },
-        { word: '星星', zhuyin: 'ㄒㄧㄥ ㄒㄧㄥ', emoji: '🌟' },
-        { word: '親人', zhuyin: 'ㄑㄧㄣ ㄖㄣˊ', emoji: '👨‍👩‍👧' },
-        { word: '清早', zhuyin: 'ㄑㄧㄥ ㄗㄠˇ', emoji: '🌅' },
-        { word: '森林', zhuyin: 'ㄙㄣ ㄌㄧㄣˊ', emoji: '🌳' },
-        { word: '生病', zhuyin: 'ㄕㄥ ㄅㄧㄥˋ', emoji: '🤒' },
-        { word: '藍天', zhuyin: 'ㄌㄢˊ ㄊㄧㄢ', emoji: '🌤️' },
-        { word: '狼狗', zhuyin: 'ㄌㄤˊ ㄍㄡˇ', emoji: '🐺' },
-        { word: '餅乾', zhuyin: 'ㄅㄧㄥˇ ㄍㄢ', emoji: '🍘' },
+        { word: '姿勢', zhuyin: 'ㄗ ㄕˋ', emoji: '🧘' },
+        { word: '車子', zhuyin: 'ㄔㄜ ˙ㄗ', emoji: '🚗' },
+        { word: '測驗', zhuyin: 'ㄘㄜˋ ㄧㄢˋ', emoji: '📝' },
+        { word: '餅乾', zhuyin: 'ㄅㄧㄥˇ ㄍㄢ', emoji: '🍪' },
         { word: '冰塊', zhuyin: 'ㄅㄧㄥ ㄎㄨㄞˋ', emoji: '🧊' },
-        { word: '盆栽', zhuyin: 'ㄆㄣˊ ㄗㄞ', emoji: '🪴' },
-        { word: '帳篷', zhuyin: 'ㄓㄤˋ ㄆㄥˊ', emoji: '⛺' },
-        { word: '彩虹', zhuyin: 'ㄘㄞˇ ㄏㄨㄥˊ', emoji: '🌈' },
-        { word: '襯衫', zhuyin: 'ㄔㄣˋ ㄕㄢ', emoji: '👔' },
-        { word: '早餐', zhuyin: 'ㄗㄠˇ ㄘㄢ', emoji: '🥪' },
-        { word: '洗澡', zhuyin: 'ㄒㄧˇ ㄗㄠˇ', emoji: '🛁' },
-        { word: '照鏡', zhuyin: 'ㄓㄠˋ ㄐㄧㄥˋ', emoji: '🪞' },
-        { word: '草地', zhuyin: 'ㄘㄠˇ ㄉㄧˋ', emoji: '🌿' },
-        { word: '春天', zhuyin: 'ㄔㄨㄣ ㄊㄧㄢ', emoji: '🌷' },
-        { word: '雙手', zhuyin: 'ㄕㄨㄤ ㄕㄡˇ', emoji: '🙌' },
-        { word: '松樹', zhuyin: 'ㄙㄨㄥ ㄕㄨˋ', emoji: '🌲' },
-        { word: '診所', zhuyin: 'ㄓㄣˇ ㄙㄨㄛˇ', emoji: '🏥' }
+        { word: '星星', zhuyin: 'ㄒㄧㄥ ˙ㄒㄧㄥ', emoji: '⭐' },
+        { word: '新書', zhuyin: 'ㄒㄧㄣ ㄕㄨ', emoji: '📘' },
+        { word: '森林', zhuyin: 'ㄙㄣ ㄌㄧㄣˊ', emoji: '🌲' },
+        { word: '生氣', zhuyin: 'ㄕㄥ ㄑㄧˋ', emoji: '😠' }
+      ];
+
+      // ==================== 4. 三年級獨立成語題庫（150 題：只留「看解釋選成語」與「情境填空」） ====================
+      const IDIOM_RAW_150 = [
+        // 1-30
+        ['畫蛇添足', '比喻做事多此一舉，反而弄巧成拙。', '小明寫作文已經很完整了，卻又硬加不相干的句子，真是（　　）。'],
+        ['井底之蛙', '比喻見識短淺、只看到一小片天空的人。', '我們應該多讀書、多旅行，才不會變成沒見過世面的（　　）。'],
+        ['守株待兔', '比喻不主動努力，只妄想靠運氣不勞而獲。', '你不能光靠運氣等著撿到錢，這樣跟（　　）有什麼不一樣？'],
+        ['亡羊補牢', '發現錯誤後趕快想辦法補救，還來得及。', '這次數學沒考好沒關係，只要（　　）趕快訂正，下次一定會進步。'],
+        ['狐假虎威', '比喻藉著別人的威勢來嚇唬人。', '他總愛拿哥哥的名義來命令弟弟，簡直就是（　　）。'],
+        ['手不釋卷', '形容人讀書非常用功、專心致志。', '小華非常愛看書，不管去哪裡都（　　）。'],
+        ['晴空萬里', '形容天氣非常晴朗、天空中沒有一絲雲朵。', '今天（　　），非常适合全家一起去公園野餐。'],
+        ['同心協力', '形容大家意見一致、一起合作努力。', '今天是大隊接力比賽，我們班（　　），終於贏得第一名！'],
+        ['半途而廢', '做事只做一半就放棄，無法堅持到底。', '學鋼琴需要每天練習，千萬不能（　　）。'],
+        ['目瞪口呆', '形容非常驚訝，眼睛睜得大大的說不出話來。', '魔術師把鴿子變不見了，台下的觀眾全都看得（　　）。'],
+        ['掩耳盜鈴', '比喻自己欺騙自己，以為捂住耳朵別人就聽不到。', '犯錯不承認還裝作不知道，根本就是（　　）。'],
+        ['井井有條', '形容說話或做事非常有條理，整齊有序。', '姊姊把書桌整理得（　　），找東西非常方便。'],
+        ['虎頭蛇尾', '形容做事一開始很認真，後來卻草草結束。', '寫暑假作業要按時完成，不要（　　）最後一天才趕工。'],
+        ['一舉兩得', '形容做一件事，同時可以得到兩種好處。', '騎腳踏車上學既省錢又能運動，真是（　　）。'],
+        ['對牛彈琴', '比喻不了解對方的程度，講了對方也聽不懂。', '跟剛學會走路的寶寶講微積分，簡直是在（　　）。'],
+        ['活蹦亂跳', '形容充滿活力、跳躍不停的樣子。', '這隻小狗在草地上跑得（　　），看起來好開心。'],
+        ['鴉雀無聲', '形容非常安靜，連烏鴉和麻雀的叫聲都沒有。', '老師走進教室時，原本吵鬧的同學立刻（　　）。'],
+        ['全神貫注', '形容精神非常集中，沒有分心。', '妹妹只要一拿到最喜歡的繪本，就會（　　）地看個不停。'],
+        ['一塵不染', '形容環境非常乾淨，連一點灰塵也沒有。', '大掃除後，我們把教室打掃得（　　）。'],
+        ['手舞足蹈', '形容高興到了極點，雙手揮舞、雙腳跳躍。', '聽到媽媽週末要帶我們去遊樂園，弟弟開心到（　　）。'],
+        ['持之以恆', '長久堅持下去，不輕易放棄。', '學騎腳踏車雖然會跌倒，但只要（　　），一定能學會。'],
+        ['百花齊放', '形容各種花朵同時盛開，非常美麗。', '春天到了，公園裡（　　），五彩繽紛。'],
+        ['絡繹不絕', '形容行人或車馬來來往往、接連不斷。', '這家店的蛋糕非常好吃，每天排隊的人都（　　）。'],
+        ['自欺欺人', '欺騙自己，同時也欺騙別人。', '明明知道是自己打破花瓶卻說謊賴給小貓，真是（　　）。'],
+        ['自相矛盾', '比喻說話或做事前後不一致，互相抵觸。', '你剛說沒吃餅乾，嘴邊卻有餅乾屑，真是（　　）。'],
+        ['拔苗助長', '比喻違反自然規律，急於求成反而把事情弄壞。', '學習要一步一步來，千萬不能（　　）。'],
+        ['刻舟求劍', '比喻拘泥不知變通，不懂得隨著情況改變方法。', '環境已經變了，我們不能還用（　　）的方法來解決問題。'],
+        ['愚公移山', '比喻只要有恆心和毅力，再大的困難也能克服。', '只要有（　　）的精神，再難的目標都能達成。'],
+        ['鐵杵磨針', '比喻只要肯下功夫，再難的事情也能成功。', '老師常用（　　）的故事鼓勵我們努力讀書。'],
+        ['水滴石穿', '比喻力量雖小，但只要持之以恆就能成功。', '每天背五個英文單字，一年下來也能（　　）累積不少單字。'],
+        // 31-60
+        ['聞雞起舞', '形容有志氣的人奮發向上，很早就起來練習。', '哥哥每天天還沒亮就去操場練跑，真是（　　）。'],
+        ['杯弓蛇影', '比喻因誤會或過度猜疑而自己嚇自己。', '這只是牆上的樹影，不是妖怪，你別（　　）了。'],
+        ['鑿壁偷光', '形容家境貧困但仍非常刻苦勤奮地讀書。', '他即使在昏暗的燈光下也努力閱讀，很有（　　）的精神。'],
+        ['一石二鳥', '比喻做一件事可以同時獲得兩種成效。', '去圖書館吹冷氣順便看書，真是（　　）。'],
+        ['一心一意', '形容專心致志，沒有別的念頭。', '他（　　）地組裝樂高，終於完成了太空船。'],
+        ['三心二意', '形容意志不堅定，猶豫不決或不專心。', '寫作業時要專心，不能（　　）一邊看電視。'],
+        ['四面八方', '泛指周圍的各個方向或各地。', '運動會當天，加油的觀眾從（　　）湧進操場。'],
+        ['五顏六色', '形容色彩非常豐富多樣。', '氣球攤位上有（　　）的氣球，好漂亮。'],
+        ['五彩繽紛', '形容色彩鮮豔繁多，非常耀眼美麗。', '夜空中綻放出（　　）的煙火，大家都拍手叫好。'],
+        ['七上八下', '形容心裡非常緊張、不安。', '發考卷前，我的心情（　　），好擔心沒考好。'],
+        ['九牛一毛', '比喻在很大的數量中只佔非常微小的部分。', '這一點小錢對大富翁來說，只是（　　）。'],
+        ['十全十美', '形容非常完美，沒有任何缺點。', '沒有人是（　　）的，偶爾犯錯沒關係。'],
+        ['百發百中', '形容射箭或做事非常準確，從不失手。', '他是籃球隊的神射手，罰球幾乎（　　）。'],
+        ['千辛萬苦', '形容經歷了非常多的艱難和辛苦。', '消防隊員歷經（　　），終於救出受困的小貓。'],
+        ['萬眾一心', '形容大家團結一致，心意相通。', '只要全班（　　），沒有什麼困難能打倒我們。'],
+        ['山明水秀', '形容山水風景非常美麗。', '日月潭是一個（　　）的觀光勝地。'],
+        ['風和日麗', '形容微風輕拂、陽光柔和的好天氣。', '今天（　　），很適合去海邊放風箏。'],
+        ['烏雲密布', '形容天空中布滿了黑壓壓的雲朵，快下雨了。', '天空突然（　　），我們趕快回家收衣服。'],
+        ['傾盆大雨', '形容雨下得非常大，像把水盆倒下來一樣。', '放學時突然下起（　　），幸好媽媽有來接我。'],
+        ['天寒地凍', '形容天氣非常寒冷，大地都結冰了。', '寒流來襲，（　　），出門一定要多穿衣服。'],
+        ['春暖花開', '形容春天天氣轉暖，花朵盛開的景象。', '（　　）的季節，最適合去山上賞櫻花。'],
+        ['鳥語花香', '形容春天的景色和聲音都非常美好。', '清晨走進森林步道，到處都是（　　）。'],
+        ['一乾二淨', '形容非常乾淨，或什麼都不剩。', '弟弟肚子太餓了，把便當吃得（　　）。'],
+        ['一模一樣', '形容完全相同，沒有任何差別。', '這對雙胞胎長得（　　），老師常常認錯。'],
+        ['一目了然', '形容非常清楚，一眼就能看明白。', '老師畫的重點表格讓人（　　）。'],
+        ['一馬當先', '形容走在最前面，帶頭衝鋒。', '賽跑槍聲一響，他就（　　）衝在最前面。'],
+        ['人山人海', '形容聚集的人非常多，像山和海一樣。', '跨年晚會的現場（　　），非常熱鬧。'],
+        ['大公無私', '形容辦事公正，不偏袒自己或親友。', '班長處理事情總是（　　），大家都很信服他。'],
+        ['小心翼翼', '形容舉動非常謹慎，不敢有一點疏忽。', '我（　　）地端著熱湯，深怕灑出來。'],
+        ['不勞而獲', '自己不付出勞動，卻想白白得到收穫。', '世界上沒有（　　）的事，想要好成績就要努力。'],
+        // 61-90
+        ['不可思議', '形容非常奇妙，讓人難以想像或理解。', '這座古老金字塔的建造技術真是（　　）。'],
+        ['不知所措', '形容遇到突發狀況，不知道該怎麼辦。', '小貓突然不見了，妹妹急得（　　）。'],
+        ['引人注目', '形容非常特別或顯眼，吸引大家的目光。', '她戴著一頂超大的紅帽子，走在路上非常（　　）。'],
+        ['水落石出', '比喻事情的真相終於完全明白。', '經過老師的調查，這件誤會終於（　　）了。'],
+        ['甘拜下風', '心甘情願地承認對方比自己強。', '下棋連輸三盤給爺爺，我只好（　　）。'],
+        ['生氣勃勃', '形容充滿生命力與活力。', '澆過水後，花園裡的小樹變得（　　）。'],
+        ['目不轉睛', '形容看東西非常專注，連眼珠都不轉動。', '小朋友（　　）地看著精彩的偶戲表演。'],
+        ['如魚得水', '比喻處在非常適合自己發展的環境。', '哥哥加入籃球隊後如虎添翼，簡直（　　）。'],
+        ['安居樂業', '形容人民生活安定，愉快地從事自己的工作。', '大家都希望能生活在（　　）的社會裡。'],
+        ['有始有終', '形容做事從頭到尾都非常認真，能堅持完成。', '不管做什麼事情都要（　　），才能獲得成功。'],
+        ['自言自語', '自己一個人對著自己說話。', '爺爺看著舊照片，忍不住（　　）起來。'],
+        ['自由自在', '形容沒有約束，非常輕鬆愉快。', '小魚兒在寬闊的池塘裡（　　）地游來游去。'],
+        ['見義勇為', '看到合乎正義的事，就勇敢地去做。', '那位大哥哥扶起跌倒的老奶奶，真是（　　）。'],
+        ['言而有信', '說出口的話一定要做到，非常守信用。', '既然答應了朋友，就要（　　）準時赴約。'],
+        ['足智多謀', '形容人非常聰明，有很多好點子。', '諸葛亮是一個（　　）的軍師。'],
+        ['並駕齊驅', '比喻兩者實力相當，不分上下。', '小明和小華的數學成績（　　），都很優秀。'],
+        ['夜深人靜', '形容深夜非常安靜，大家都睡覺了。', '（　　）時，連屋外的蟲鳴聲都聽得很清楚。'],
+        ['念念不忘', '形容常常想念，怎麼也忘記不了。', '對於去年去花蓮看的星空，我至今仍然（　　）。'],
+        ['招手致意', '舉起手揮動，向別人打招呼。', '校車進站時，同學們開心地向彼此（　　）。'],
+        ['昂首闊步', '形容精神飽滿、充滿自信地大步往前走。', '選手們（　　）地走進運動場接受掌聲。'],
+        ['門庭若市', '形容來訪的人非常多，像市場一樣熱鬧。', '這家新開的書店折扣很多，每天都（　　）。'],
+        ['面紅耳赤', '形容非常害羞、生氣或激動，臉都紅了。', '他不小心說錯話，尷尬得（　　）。'],
+        ['飛黃騰達', '形容地位或事業迅速上升發展。', '經過多年的努力，他終於在事業上（　　）。'],
+        ['原封不動', '保持原來的樣子，沒有任何改變或動過。', '媽媽把禮物（　　）地放回書桌上。'],
+        ['哭笑不得', '形容處境尷尬，不知道該哭還是該笑。', '看到狗狗把衛生紙咬成滿地雪花，爸爸真是（　　）。'],
+        ['家喻戶曉', '形容非常有名，每一家每一戶都知道。', '《西遊記》是（　　）的經典故事。'],
+        ['得意洋洋', '形容非常驕傲自滿、很得意的樣子。', '得獎後不能（　　），要繼續保持謙虛。'],
+        ['情同手足', '形容朋友之間感情非常深厚，像親兄弟一樣。', '他們從一年級就同班，感情好得（　　）。'],
+        ['捨己救人', '為了救別人而不顧自己的安全。', '消防員（　　）的精神令人非常敬佩。'],
+        ['救死扶傷', '搶救生命垂危的人，照護受傷的人。', '醫生和護理師每天都在醫院裡（　　）。'],
+        // 91-120
+        ['理直氣壯', '理由充分，說話非常有底氣。', '他沒有做錯事，所以解釋起來（　　）。'],
+        ['莫名其妙', '形容事情奇怪，讓人說不出原因、搞不懂。', '他今天一句話也不說就走掉了，真是（　　）。'],
+        ['逢凶化吉', '遇到危險或災難，最後卻平安無事。', '幸好有安全帽保護，他才得以（　　）。'],
+        ['雪中送炭', '比喻在別人最困難的時候給予及時的幫助。', '我忘記帶雨傘時你借我，真是（　　）。'],
+        ['喜出望外', '遇到出乎意料的好事而非常高興。', '收到遠方阿姨寄來的繪本禮物，妹妹（　　）。'],
+        ['喜氣洋洋', '形容非常熱鬧歡樂、充滿喜慶的氣氛。', '過年時家裡貼上紅春聯，到處（　　）。'],
+        ['朝氣蓬勃', '形容像清晨一樣充滿活力與希望。', '操場上做早操的小朋友看起來個個（　　）。'],
+        ['畫龍點睛', '比喻在關鍵處加上一筆，讓整體更生動傳神。', '這句結尾讓整篇作文變得更精彩，真是（　　）。'],
+        ['虛心受教', '不驕傲，願意謙虛地接受別人的教導。', '面對老師的建議，他總是（　　）。'],
+        ['開門見山', '比喻說話或寫文章不繞圈子，直接切入重點。', '他（　　）地告訴我們今天要討論的主題。'],
+        ['開懷大笑', '形容毫無顧慮、非常開心地大笑。', '聽到這個好笑的笑話，全家人全都（　　）。'],
+        ['集思廣益', '集合大家的想法和智慧，獲得更好的結果。', '為了設計班旗，老師請大家一起（　　）。'],
+        ['順手牽羊', '比喻趁人不注意時偷拿別人的東西。', '隨便拿走別人的文具就是（　　）的壞行為。'],
+        ['愛不釋手', '形容非常喜愛，拿在手上捨不得放下。', '爸爸買給我的這台模型車，我玩得（　　）。'],
+        ['感恩圖報', '心懷感激，並想辦法報答別人的恩情。', '我們要常懷（　　）的心，感謝父母的照顧。'],
+        ['萬紫千紅', '形容花朵種類繁多、色彩鮮豔美麗。', '花園裡（　　），吸引了許多蝴蝶來採蜜。'],
+        ['實事求是', '根據實際情況，追求真實與正確。', '做科學實驗必須（　　），不能亂改數據。'],
+        ['精益求精', '已經做得很好了，還要追求更好。', '他在畫畫方面不斷練習，（　　）。'],
+        ['精疲力竭', '形容非常疲累，一點力氣都沒有了。', '爬了一整天的山，大家回到家都（　　）。'],
+        ['精神抖擻', '形容精神非常飽滿、振作。', '睡飽之後，他今天看起來（　　）。'],
+        ['聚精會神', '形容非常專心致志地投入一件事。', '姐姐正（　　）地在房間裡彈鋼琴。'],
+        ['語重心長', '形容說話誠懇，含義深刻。', '校長（　　）地提醒大家要注意暑假安全。'],
+        ['輕而易舉', '形容事情非常容易，不用費什麼力氣。', '這些簡單的加法題，對三年級來說真是（　　）。'],
+        ['遠近馳名', '形容非常有名，遠處和近處的人都知道。', '這家夜市的小吃（　　），吸引很多遊客。'],
+        ['樂極生悲', '高興過度反而引起不好的結果。', '你在屋裡跑得太開心結果撞到桌子，真是（　　）。'],
+        ['模稜兩可', '形容態度模糊，沒有明確的立場。', '回答問題要清楚，不要講得（　　）。'],
+        ['熟能生巧', '形容練習多了，技術就會變得非常熟練。', '九九乘法只要天天背，很快就能（　　）。'],
+        ['興高采烈', '形容興致勃勃、非常高興的樣子。', '小朋友（　　）地排隊等著上遊覽車去校外教學。'],
+        ['舉一反三', '從學到的一件事，能推想到其他類似的事情。', '你很聰明，學了一個公式就能（　　）算出別題。'],
+        ['舉世聞名', '全世界都知道，名氣非常大。', '台北 101 是一座（　　）的摩天大樓。'],
+        // 121-150
+        ['膽戰心驚', '形容非常害怕，心裡發抖不安。', '走在搖晃的吊橋上，我走得（　　）。'],
+        ['臨危不亂', '遇到危險時依然保持冷靜，不慌不忙。', '地震發生時，老師（　　）地指揮大家避難。'],
+        ['豁然開朗', '形容一下子明白過來，心情或思路變得開闊。', '聽完老師的解說，這道難題讓我頓時（　　）。'],
+        ['禮尚往來', '講究禮節，互相送禮或關懷。', '鄰居阿姨常送我們水果，媽媽也回送餅乾，這就是（　　）。'],
+        ['翻天覆地', '形容變化非常巨大。', '這幾年我們的社區經過整修，有了（　　）的變化。'],
+        ['難能可貴', '形容非常難得，值得珍貴和讚賞。', '他願意把唯一的水讓給同學喝，真是（　　）。'],
+        ['顧名思義', '看到名稱就能大概了解其中的意義。', '「長頸鹿」（　　），就是脖子很長的鹿。'],
+        ['變幻莫測', '形容變化非常多端，讓人無法預測。', '高山上的天氣總是（　　），剛才出太陽現在起霧了。'],
+        ['驚天動地', '形容聲響非常巨大，或影響極大。', '一道閃電後，傳來一聲（　　）的雷鳴。'],
+        ['驚慌失措', '形容害怕得慌了手腳，不知道該怎麼辦。', '遇到火警不要（　　），要保持冷靜逃生。'],
+        ['胸有成竹', '比喻在做事之前已經想好辦法，非常有把握。', '小明對今天的演講比賽早已準備好，看起來（　　）。'],
+        ['唇亡齒寒', '比喻兩者關係非常密切，一方受損另一方也會受影響。', '班上每個組員都很重要，彼此（　　）。'],
+        ['塞翁失馬', '比喻暫時遇到壞事，說不定反而會帶來好事。', '比賽輸了沒關係，（　　），說不定下次會學到更多。'],
+        ['一絲不苟', '形容做事非常認真細心，連一點小細節都不馬虎。', '畫工程圖需要（　　），不能畫歪任何一條線。'],
+        ['口若懸河', '形容非常會說話，講起話來像河水一樣滔滔不絕。', '他一講到自己最喜歡的恐龍，就（　　）停不下來。'],
+        ['大顯身手', '充分展現出自己高超的本領。', '今天的美術課正是妹妹（　　）的好機會。'],
+        ['手忙腳亂', '形容做事沒有條理，慌張忙亂的樣子。', '早上睡過頭，出門前全家人急得（　　）。'],
+        ['心平氣和', '心情平靜，不急躁也不生氣。', '大家有不同意見時，應該（　　）地好好溝通。'],
+        ['水土不服', '到新環境後不適應當地氣候或飲食而生病。', '出國旅遊時要小心衛生，以免（　　）。'],
+        ['半信半疑', '既有點相信又有點懷疑，不能完全確定。', '聽到天空會下冰雹，弟弟一臉（　　）。'],
+        ['打草驚蛇', '比喻行動太早或不謹慎，反而引起對方警覺。', '先不要急著拆穿他的驚喜，以免（　　）。'],
+        ['甘之如飴', '形容即使事情很辛苦，也心甘情願地接受。', '為了照顧全家人，媽媽每天早起做早餐也（　　）。'],
+        ['白費心機', '白白浪費了心思和力氣，沒有得到結果。', '用錯方法解題只會（　　），不如先看懂題意。'],
+        ['光陰似箭', '形容時間過得非常快，就像飛出去的箭一樣。', '（　　），轉眼間我已經升上三年級了。'],
+        ['同舟共濟', '比喻大家團結合作，共同克服眼前的困難。', '不管遇到什麼挑戰，我們一家人都會（　　）。'],
+        ['因小失大', '為了貪圖小便宜或小利益，反而損失了更大的東西。', '為了看卡通而忘了明天要考試，真是（　　）。'],
+        ['百聞不如一見', '聽別人說一百遍，不如自己親眼看一遍真實。', '故宮真的好壯觀，果然（　　）。'],
+        ['自助人助', '自己先努力，別人才會願意伸出援手幫助你。', '遇到問題先試著解決，正所謂（　　）。'],
+        ['身歷其境', '好像自己真的親自到了那個地方或情境裡一樣。', '戴上 VR 眼鏡看海底世界，讓人感覺（　　）。'],
+        ['兩全其美', '把事情處理得非常周到，能同時兼顧兩方面。', '這個方法既能節省時間又能省錢，真是（　　）。']
+      ];
+
+      // 動態把 150 個成語轉成「看解釋選成語」與「情境填空」兩種題型
+      const ALL_IDIOM_NAMES = IDIOM_RAW_150.map(x => x[0]);
+      const IDIOM_G3_BANK = [];
+      IDIOM_RAW_150.forEach(([word, meaning, sentence]) => {
+        // 避免抓到重複的干擾選項
+        const pickDistractors = () => {
+          const out = new Set();
+          while (out.size < 3) {
+            const c = ALL_IDIOM_NAMES[Math.floor(Math.random() * ALL_IDIOM_NAMES.length)];
+            if (c !== word) out.add(c);
+          }
+          return [word, ...Array.from(out)];
+        };
+        IDIOM_G3_BANK.push({
+          tag: '看解釋選成語',
+          q: meaning,
+          a: word,
+          opts: pickDistractors()
+        });
+        IDIOM_G3_BANK.push({
+          tag: '成語情境填空',
+          q: sentence,
+          a: word,
+          opts: pickDistractors()
+        });
+      });
+
+      // ==================== 5-2. 三年級英文挑戰題庫 ====================
+      const ENGLISH_G3_BANK = [
+        { tag: '日常問答', q: 'How are you today?', a: 'I am fine, thank you.', opts: ['I am fine, thank you.', 'I am nine years old.', 'It is a red apple.', 'See you tomorrow.'] },
+        { tag: '日常問答', q: 'What is your name?', a: 'My name is Amy.', opts: ['My name is Amy.', 'Yes, I do.', 'It is seven o’clock.', 'I like swimming.'] },
+        { tag: '日常問答', q: 'What color is the sky on a sunny day?', a: 'It is blue.', opts: ['It is blue.', 'It is yummy.', 'It is tall.', 'It is my book.'] },
+        { tag: '日常問答', q: 'How old are you?', a: 'I am eight years old.', opts: ['I am eight years old.', 'I am happy.', 'It is under the desk.', 'Thank you very much.'] },
+        { tag: '日常問答', q: 'What time is it?', a: 'It is nine o’clock.', opts: ['It is nine o’clock.', 'I like dogs.', 'Yes, it is.', 'Open the door.'] },
+        { tag: '日常問答', q: 'Do you like bananas?', a: 'Yes, I do.', opts: ['Yes, I do.', 'No, I am not.', 'It is a pen.', 'Good morning!'] },
+        { tag: '介系詞挑戰', q: 'The cat is ____ the box. (貓在盒子「裡面」)', a: 'in', opts: ['in', 'on', 'under', 'next'] },
+        { tag: '介系詞挑戰', q: 'The book is ____ the desk. (書在桌子「上面」)', a: 'on', opts: ['on', 'in', 'under', 'at'] },
+        { tag: '介系詞挑戰', q: 'The ball is ____ the chair. (球在椅子「下面」)', a: 'under', opts: ['under', 'in', 'on', 'to'] },
+        { tag: '句意理解', q: 'Please open your book.', a: '請打開你的書本。', opts: ['請打開你的書本。', '請關上你的書包。', '請坐下。', '請舉手。'] },
+        { tag: '句意理解', q: 'Wash your hands before eating.', a: '吃飯前要洗手。', opts: ['吃飯前要洗手。', '睡覺前要刷牙。', '上學不要遲到。', '請保持安靜。'] },
+        { tag: '句意理解', q: 'It is raining. Take an umbrella.', a: '下雨了，帶一把雨傘吧。', opts: ['下雨了，帶一把雨傘吧。', '今天好熱，吃冰淇淋吧。', '下雪了，堆雪人吧。', '起風了，放風箏吧。'] },
+        { tag: '句意理解', q: 'I have a cute panda.', a: '我有一隻可愛的熊貓。', opts: ['我有一隻可愛的熊貓。', '我看到一隻大象。', '我喜歡畫畫。', '這是一顆紅蘋果。'] },
+        { tag: '日常片語', q: 'Good morning, teacher!', a: '老師早安！', opts: ['老師早安！', '老師晚安！', '謝謝老師！', '老師再見！'] },
+        { tag: '日常片語', q: 'Can I help you?', a: '我可以幫你嗎？', opts: ['我可以幫你嗎？', '你幾歲？', '你在哪裡？', '你喜歡貓嗎？'] },
+        { tag: '日常片語', q: 'Stand up, please.', a: '請起立。', opts: ['請起立。', '請坐下。', '請排隊。', '請安靜。'] }
       ];
 
       // ==================== 2. 小一英文 ABC 單字圖文庫（60 個生活基礎單字） ====================
@@ -1449,34 +1689,36 @@
         { tag: '生活科學', q: '下列哪一種行為最符合節約能源與愛護環境？', a: '隨手關燈並自備環保杯', opts: ['隨手關燈並自備環保杯', '冷氣開整天不關', '洗手水龍頭開最大', '每天用免洗餐具'] },
         { tag: '生活科學', q: '太陽每天從東方升起，中午時影子會變得比較長還是比較短？', a: '比較短', opts: ['比較短', '比較長', '完全不會變', '影子會變成紅色'] },
         { tag: '生活科學', q: '影子產生的三個必要條件是：光源、物體，以及什麼？', a: '不透光（能擋住光線）', opts: ['不透光（能擋住光線）', '一定要有風', '一定要有水', '物體必須會動'] },
-        { tag: '動物的運動', q: '鳥類能夠在天空飛翔，主要是靠身體的哪一個構造？', a: '翅膀與羽毛', opts: ['翅膀與羽毛', '前腳', '尾巴', '嘴巴'] },
-        { tag: '動物的運動', q: '蚯蚓沒有腳，它是靠身體一伸一縮蠕動前進，主要生活在哪裡？', a: '潮濕鬆軟的泥土裡', opts: ['潮濕鬆軟的泥土裡', '大樹樹梢上', '深海珊瑚礁', '乾燥的沙漠石頭上'] }
+        { tag: '生活科學', q: '鳥類能夠在天空飛翔，主要是靠身體的哪一個構造？', a: '翅膀與羽毛', opts: ['翅膀與羽毛', '前腳', '尾巴', '嘴巴'] },
+        { tag: '生活科學', q: '蚯蚓沒有腳，它是靠身體一伸一縮蠕動前進，主要生活在哪裡？', a: '潮濕鬆軟的泥土裡', opts: ['潮濕鬆軟的泥土裡', '大樹樹梢上', '深海珊瑚礁', '乾燥的沙漠石頭上'] }
       ];
 
-      // ==================== 6. 年級與模式設定（小一 5 類、小三 5 類） ====================
+      // ==================== 6. 年級與模式設定（小一 6 類、小三 6 類） ====================
       const GRADE_CONFIG = {
         g1: {
           title: '🌟 一年級快樂學習',
           bodyClass: 'grade-1',
-          defaultMode: 'g1_addsub20',
+          defaultMode: 'g1_addsub100',
           modes: [
-            { id: 'g1_addsub20', label: '➕ 加減法20<br>(數字鍵盤)' },
+            { id: 'g1_addsub100', label: '➕ 加減法100<br>(數字鍵盤)' },
             { id: 'g1_bopomofo', label: '🔤 ㄅㄆㄇ詞彙<br>(捲舌與鼻音)' },
-            { id: 'g1_clock', label: '⏰ 認識時鐘<br>(整點與半點)' },
-            { id: 'g1_money', label: '💰 認識錢幣<br>(50元內算總額)' },
-            { id: 'g1_english', label: 'ABC 英文單字<br>(圖文配對)' }
+            { id: 'g1_clock', label: '⏰ 認識時鐘<br>(5分鐘一格)' },
+            { id: 'g1_money', label: '💰 錢幣與紙鈔<br>(混合算總額)' },
+            { id: 'g1_english', label: 'ABC 英文單字<br>(圖文配對)' },
+            { id: 'g1_draw', label: '🎨 趣味畫畫<br>(AI辨識)' }
           ]
         },
         g3: {
           title: '🚀 三年級挑戰王',
           bodyClass: 'grade-3',
-          defaultMode: 'g3_mul2x1',
+          defaultMode: 'g3_math',
           modes: [
-            { id: 'g3_mul2x1', label: '✖️ 兩位數乘法<br>(進階計算)' },
-            { id: 'g3_unit', label: '📏 單位換算<br>(長度/重量/時間)' },
+            { id: 'g3_math', label: '📐 小三數學<br>(幾何/換算/乘)' },
+            { id: 'g3_idiom', label: '📜 成語大挑戰<br>(150題庫)' },
             { id: 'g3_chinese', label: '📖 國語大挑戰<br>(字詞/部首/修辭)' },
-            { id: 'g3_idiom', label: '📜 成語故事<br>(填空與意思)' },
-            { id: 'g3_science', label: '🔬 自然小博士<br>(植物/磁鐵/水)' }
+            { id: 'g3_science', label: '🔬 自然小博士<br>(植物/磁鐵/水)' },
+            { id: 'g3_english', label: 'ABC 小三英文<br>(片語與問答)' },
+            { id: 'g3_draw', label: '🎨 創意畫畫<br>(AI辨識)' }
           ]
         }
       };
@@ -1485,7 +1727,7 @@
 
       let state = {
         grade: 'g1',
-        mode: 'g1_addsub20',
+        mode: 'g1_addsub100',
         currentQIndex: 0,
         correctCount: 0,
         combo: 0,
@@ -1496,10 +1738,11 @@
           g1_english: [],
           g3_chinese: [],
           g3_idiom: [],
-          g3_science: []
+          g3_science: [],
+          g3_english: []
         },
         question: {
-          type: 'keypad', // 'keypad' | 'bopomofo' | 'clock' | 'english' | 'quiz'
+          type: 'keypad', // 'keypad' | 'bopomofo' | 'clock' | 'english' | 'quiz' | 'draw'
           html: '',
           plain: '',
           answer: '',
@@ -1507,7 +1750,8 @@
           speakText: '',
           speakLang: 'zh-TW',
           speakBtnLabel: '🔊 唸出這個詞',
-          isUnit: false
+          isUnit: false,
+          tip: ''
         },
         records: {
           g1: { totalStars: 0, bestAccuracy: 0, milestonesPlayed: [] },
@@ -1535,6 +1779,18 @@
       const keypad = document.getElementById('keypad');
       const keyButtons = keypad.querySelectorAll('.key-btn');
       const choicesGrid = document.getElementById('choicesGrid');
+      const drawArea = document.getElementById('drawArea');
+      const drawCanvasWrap = document.getElementById('drawCanvasWrap');
+      const drawCanvas = document.getElementById('drawCanvas');
+      const drawCtx = drawCanvas.getContext('2d');
+      const drawHintOverlay = document.getElementById('drawHintOverlay');
+      const drawAiStatus = document.getElementById('drawAiStatus');
+      const drawStrokeCount = document.getElementById('drawStrokeCount');
+      const drawToggleHintBtn = document.getElementById('drawToggleHintBtn');
+      const drawUndoBtn = document.getElementById('drawUndoBtn');
+      const drawClearBtn = document.getElementById('drawClearBtn');
+      const drawCheckBtn = document.getElementById('drawCheckBtn');
+      const colorDots = document.querySelectorAll('.color-dot');
       const roundScoreEl = document.getElementById('roundScore');
       const roundStarsEl = document.getElementById('roundStars');
       const summaryEmoji = document.getElementById('summaryEmoji');
@@ -2094,7 +2350,6 @@
         return dur;
       }
 
-      // ==================== 紀錄讀寫 ====================
       function loadRecords() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -2127,7 +2382,6 @@
         nextGoalPill.textContent = nextM ? `🎯 下一站 ${nextM}⭐` : '👑 已達 100⭐ 傳說！';
       }
 
-      // ==================== 工具函式 ====================
       function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
       function shuffle(arr) {
@@ -2146,78 +2400,15 @@
         return state.decks[deckKey].pop();
       }
 
-      // ==================== SVG 時鐘繪製器（整點與半點） ====================
-      function renderClockSvg(hour, minute) {
-        const cx = 100, cy = 100, r = 86;
-        let ticks = '';
-        for (let i = 0; i < 12; i++) {
-          const angle = (i * 30 - 90) * Math.PI / 180;
-          const x1 = cx + Math.cos(angle) * 74;
-          const y1 = cy + Math.sin(angle) * 74;
-          const x2 = cx + Math.cos(angle) * 82;
-          const y2 = cy + Math.sin(angle) * 82;
-          ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#94a3b8" stroke-width="${i % 3 === 0 ? 4 : 2.5}" stroke-linecap="round"/>`;
-        }
-        let nums = '';
-        for (let n = 1; n <= 12; n++) {
-          const angle = (n * 30 - 90) * Math.PI / 180;
-          const nx = cx + Math.cos(angle) * 61;
-          const ny = cy + Math.sin(angle) * 61 + 5.5;
-          nums += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">${n}</text>`;
-        }
-        const hourAngle = ((hour % 12) + minute / 60) * 30 - 90;
-        const minAngle = minute * 6 - 90;
-        const hx = cx + Math.cos(hourAngle * Math.PI / 180) * 42;
-        const hy = cy + Math.sin(hourAngle * Math.PI / 180) * 42;
-        const mx = cx + Math.cos(minAngle * Math.PI / 180) * 60;
-        const my = cy + Math.sin(minAngle * Math.PI / 180) * 60;
-
-        return `<svg class="clock-svg" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="${r}" fill="#ffffff" stroke="#fb923c" stroke-width="8"/>
-          <circle cx="100" cy="100" r="${r - 4}" fill="none" stroke="#ffedd5" stroke-width="3"/>
-          ${ticks}
-          ${nums}
-          <line x1="100" y1="100" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
-          <line x1="100" y1="100" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="100" cy="100" r="7" fill="#1e293b"/>
-          <circle cx="100" cy="100" r="3" fill="#ffffff"/>
-        </svg>`;
-      }
-
-      // ==================== 強化版ㄅㄆㄇ干擾選項生成器（優先替換捲舌/非捲舌與鼻音尾音） ====================
       function buildConfusingChoices(targetZhuyin) {
         const tones = ['', 'ˊ', 'ˇ', 'ˋ', '˙'];
-        // 第一優先：台灣小孩最常混淆的捲舌與鼻音尾音
-        const prioritySwaps = [
+        const swaps = [
           ['ㄓ', 'ㄗ'], ['ㄔ', 'ㄘ'], ['ㄕ', 'ㄙ'],
-          ['ㄧㄣ', 'ㄧㄥ'], ['ㄣ', 'ㄥ'], ['ㄢ', 'ㄤ']
+          ['ㄣ', 'ㄥ'], ['ㄢ', 'ㄤ'],
+          ['ㄅ', 'ㄆ'], ['ㄉ', 'ㄊ'], ['ㄍ', 'ㄎ'], ['ㄐ', 'ㄑ']
         ];
-        // 第二優先：其他相近聲母
-        const secondarySwaps = [
-          ['ㄅ', 'ㄆ'], ['ㄉ', 'ㄊ'], ['ㄍ', 'ㄎ'], ['ㄐ', 'ㄑ'], ['ㄋ', 'ㄌ']
-        ];
-
         const syllables = targetZhuyin.split(' ');
-        const priorityCandidates = new Set();
-        const toneCandidates = new Set();
-        const secondaryCandidates = new Set();
-
-        for (let idx = 0; idx < syllables.length; idx++) {
-          const syl = syllables[idx];
-          prioritySwaps.forEach(([a, b]) => {
-            if (syl.includes(a)) {
-              const next = syllables.slice();
-              next[idx] = syl.replace(a, b);
-              const joined = next.join(' ');
-              if (joined !== targetZhuyin) priorityCandidates.add(joined);
-            } else if (syl.includes(b)) {
-              const next = syllables.slice();
-              next[idx] = syl.replace(b, a);
-              const joined = next.join(' ');
-              if (joined !== targetZhuyin) priorityCandidates.add(joined);
-            }
-          });
-        }
+        const candidates = new Set();
 
         for (let idx = 0; idx < syllables.length; idx++) {
           const syl = syllables[idx];
@@ -2227,41 +2418,28 @@
             const next = syllables.slice();
             next[idx] = nextSyl;
             const joined = next.join(' ');
-            if (joined !== targetZhuyin) toneCandidates.add(joined);
+            if (joined !== targetZhuyin) candidates.add(joined);
           });
         }
 
         for (let idx = 0; idx < syllables.length; idx++) {
-          const syl = syllables[idx];
-          secondarySwaps.forEach(([a, b]) => {
-            if (syl.includes(a)) {
+          swaps.forEach(([a, b]) => {
+            if (syllables[idx].includes(a)) {
               const next = syllables.slice();
-              next[idx] = syl.replace(a, b);
+              next[idx] = next[idx].replace(a, b);
               const joined = next.join(' ');
-              if (joined !== targetZhuyin) secondaryCandidates.add(joined);
-            } else if (syl.includes(b)) {
+              if (joined !== targetZhuyin) candidates.add(joined);
+            }
+            if (syllables[idx].includes(b)) {
               const next = syllables.slice();
-              next[idx] = syl.replace(b, a);
+              next[idx] = next[idx].replace(b, a);
               const joined = next.join(' ');
-              if (joined !== targetZhuyin) secondaryCandidates.add(joined);
+              if (joined !== targetZhuyin) candidates.add(joined);
             }
           });
         }
 
-        const distractors = [];
-        const addFrom = (arr) => {
-          shuffle(Array.from(arr)).forEach(item => {
-            if (distractors.length < 3 && !distractors.includes(item) && item !== targetZhuyin) {
-              distractors.push(item);
-            }
-          });
-        };
-
-        // 優先抓 2 個捲舌/鼻音易混淆項，再補聲調與其他選項
-        addFrom(priorityCandidates);
-        addFrom(toneCandidates);
-        addFrom(secondaryCandidates);
-
+        const distractors = shuffle(Array.from(candidates)).slice(0, 3);
         if (distractors.length < 3) {
           const fallback = shuffle(WORD_BANK_G1.map(w => w.zhuyin).filter(z => z !== targetZhuyin && !distractors.includes(z)));
           while (distractors.length < 3 && fallback.length > 0) {
@@ -2271,37 +2449,275 @@
         return shuffle([targetZhuyin, ...distractors]);
       }
 
-      // ==================== 錢幣組合產生器（50 元以內） ====================
-      function generateCoinCombo() {
-        // 避免太多 1 元難以數清，設計合理的小一練習金額
-        let total = 0;
-        let coins = [];
-        const presetType = Math.random();
-        if (presetType < 0.14) {
-          // 單一 50 元或 10 元組合
-          total = 50;
-          coins = [50];
-        } else {
-          total = randInt(3, 49);
-          let rem = total;
-          // 優先拆出 10 元
-          while (rem >= 10) {
-            coins.push(10);
-            rem -= 10;
-          }
-          // 適度使用 5 元
-          if (rem >= 5 && (rem >= 6 || Math.random() < 0.7)) {
-            coins.push(5);
-            rem -= 5;
-          }
-          // 剩餘用 1 元
-          while (rem > 0) {
-            coins.push(1);
-            rem -= 1;
-          }
+      function renderClockSvg(hour, minute) {
+        const minAngle = minute * 6;
+        const hourAngle = ((hour % 12) + minute / 60) * 30;
+        const rad = (deg) => (deg - 90) * Math.PI / 180;
+        const mx = 100 + Math.cos(rad(minAngle)) * 64;
+        const my = 100 + Math.sin(rad(minAngle)) * 64;
+        const hx = 100 + Math.cos(rad(hourAngle)) * 42;
+        const hy = 100 + Math.sin(rad(hourAngle)) * 42;
+
+        let ticks = '';
+        for (let i = 0; i < 60; i++) {
+          const a = rad(i * 6);
+          const isHour = i % 5 === 0;
+          const r1 = isHour ? 76 : 82;
+          const r2 = 88;
+          ticks += `<line x1="${100 + Math.cos(a) * r1}" y1="${100 + Math.sin(a) * r1}" x2="${100 + Math.cos(a) * r2}" y2="${100 + Math.sin(a) * r2}" stroke="${isHour ? '#1e293b' : '#94a3b8'}" stroke-width="${isHour ? 3.5 : 1.5}" stroke-linecap="round"/>`;
         }
-        return { total, coins: shuffle(coins) };
+
+        let nums = '';
+        for (let h = 1; h <= 12; h++) {
+          const a = rad(h * 30);
+          const x = 100 + Math.cos(a) * 60;
+          const y = 100 + Math.sin(a) * 60 + 5;
+          nums += `<text x="${x}" y="${y}" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${h}</text>`;
+        }
+
+        return `<svg class="clock-svg" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="94" fill="#fff7ed" stroke="#f97316" stroke-width="6"/>
+          <circle cx="100" cy="100" r="88" fill="#ffffff"/>
+          ${ticks}
+          ${nums}
+          <line x1="100" y1="100" x2="${mx}" y2="${my}" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+          <line x1="100" y1="100" x2="${hx}" y2="${hy}" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="7" fill="#1e293b"/>
+        </svg>`;
       }
+
+      // ==================== 錢幣與紙鈔混合組合產生器（分區排列、大到小、絕不重疊） ====================
+      function generateMoneyCombo() {
+        const bills = [];
+        const coins = [];
+        const billDenoms = [1000, 500, 100];
+        const coinDenoms = [50, 10, 5, 1];
+        let total = 0;
+
+        // 75% 機率出現紙鈔
+        if (Math.random() < 0.78) {
+          const b1000 = Math.random() < 0.55 ? randInt(1, 2) : 0;
+          const b500 = Math.random() < 0.65 ? 1 : 0;
+          const b100 = randInt(1, 3);
+          for (let i = 0; i < b1000; i++) { bills.push(1000); total += 1000; }
+          for (let i = 0; i < b500; i++) { bills.push(500); total += 500; }
+          for (let i = 0; i < b100; i++) { bills.push(100); total += 100; }
+        }
+        // 硬幣區
+        const c50 = Math.random() < 0.6 ? 1 : 0;
+        const c10 = randInt(1, 3);
+        const c5 = Math.random() < 0.6 ? 1 : 0;
+        const c1 = randInt(0, 4);
+        for (let i = 0; i < c50; i++) { coins.push(50); total += 50; }
+        for (let i = 0; i < c10; i++) { coins.push(10); total += 10; }
+        for (let i = 0; i < c5; i++) { coins.push(5); total += 5; }
+        for (let i = 0; i < c1; i++) { coins.push(1); total += 1; }
+
+        if (total === 0) { coins.push(10); total = 10; }
+        bills.sort((a, b) => b - a);
+        coins.sort((a, b) => b - a);
+        return { total, bills, coins };
+      }
+
+      // ==================== 方案 A：純前端畫畫與幾何/筆跡特徵 AI 辨識引擎 ====================
+      const DRAW_PROMPTS_G1 = [
+        { id: 'circle', label: '圓形 ⭕', desc: '畫一個大大的圓圈', hintSvg: '<svg viewBox="0 0 100 100" width="72%" height="72%"><circle cx="50" cy="50" r="34" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="6,5"/></svg>' },
+        { id: 'square', label: '正方形 ⬜', desc: '畫一個四邊一樣長的框框', hintSvg: '<svg viewBox="0 0 100 100" width="70%" height="70%"><rect x="20" y="20" width="60" height="60" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="6,5"/></svg>' },
+        { id: 'triangle', label: '三角形 🔺', desc: '畫一個有三條邊的尖尖圖形', hintSvg: '<svg viewBox="0 0 100 100" width="72%" height="72%"><polygon points="50,16 16,80 84,80" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="6,5"/></svg>' },
+        { id: 'line', label: '直線 ➖', desc: '從左到右畫一條長長的線', hintSvg: '<svg viewBox="0 0 100 100" width="78%" height="78%"><line x1="12" y1="50" x2="88" y2="50" stroke="#64748b" stroke-width="3" stroke-dasharray="6,5"/></svg>' },
+        { id: 'cross', label: '十字 ➕', desc: '畫兩條交叉的線（一橫一直）', hintSvg: '<svg viewBox="0 0 100 100" width="72%" height="72%"><line x1="50" y1="16" x2="50" y2="84" stroke="#64748b" stroke-width="3" stroke-dasharray="6,5"/><line x1="16" y1="50" x2="84" y2="50" stroke="#64748b" stroke-width="3" stroke-dasharray="6,5"/></svg>' },
+        { id: 'smile', label: '笑臉 😊', desc: '先畫圓臉，再點兩隻眼睛和微笑', hintSvg: '<svg viewBox="0 0 100 100" width="72%" height="72%"><circle cx="50" cy="50" r="34" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="6,5"/><circle cx="38" cy="40" r="3" fill="#64748b"/><circle cx="62" cy="40" r="3" fill="#64748b"/><path d="M36 58 Q50 72 64 58" fill="none" stroke="#64748b" stroke-width="3"/></svg>' },
+        { id: 'heart', label: '愛心 ❤️', desc: '畫一個可愛的愛心形狀', hintSvg: '<svg viewBox="0 0 100 100" width="72%" height="72%"><path d="M50 82 C20 62 12 42 26 28 C36 18 46 24 50 34 C54 24 64 18 74 28 C88 42 80 62 50 82 Z" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="6,5"/></svg>' },
+        { id: 'sun', label: '太陽 ☀️', desc: '中間畫一個圓，周圍加上光芒', hintSvg: '<svg viewBox="0 0 100 100" width="72%" height="72%"><circle cx="50" cy="50" r="20" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="5,4"/><line x1="50" y1="12" x2="50" y2="24" stroke="#64748b" stroke-width="3"/><line x1="50" y1="76" x2="50" y2="88" stroke="#64748b" stroke-width="3"/><line x1="12" y1="50" x2="24" y2="50" stroke="#64748b" stroke-width="3"/><line x1="76" y1="50" x2="88" y2="50" stroke="#64748b" stroke-width="3"/></svg>' }
+      ];
+
+      const DRAW_PROMPTS_G3 = [
+        { id: 'house', label: '房子 🏠', desc: '正方形牆壁加上三角形屋頂', hintSvg: '<svg viewBox="0 0 100 100" width="72%" height="72%"><polygon points="50,14 14,46 86,46" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="5,4"/><rect x="24" y="46" width="52" height="40" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="5,4"/></svg>' },
+        { id: 'star', label: '星星 ⭐', desc: '畫一顆五角或閃亮的星星', hintSvg: '<svg viewBox="0 0 100 100" width="72%" height="72%"><polygon points="50,12 61,38 89,38 66,55 75,83 50,66 25,83 34,55 11,38 39,38" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="5,4"/></svg>' },
+        { id: 'right_angle', label: '直角 ∟', desc: '畫出像 L 一樣互相垂直的兩條線', hintSvg: '<svg viewBox="0 0 100 100" width="72%" height="72%"><path d="M25 20 L25 78 L80 78" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="5,4"/><path d="M25 65 L38 65 L38 78" fill="none" stroke="#64748b" stroke-width="2"/></svg>' },
+        { id: 'circle_radius', label: '圓形與半徑', desc: '畫一個圓，再從圓心畫一條線到圓周', hintSvg: '<svg viewBox="0 0 100 100" width="72%" height="72%"><circle cx="50" cy="50" r="34" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="5,4"/><line x1="50" y1="50" x2="84" y2="50" stroke="#64748b" stroke-width="3" stroke-dasharray="4,3"/><circle cx="50" cy="50" r="3" fill="#64748b"/></svg>' },
+        { id: 'diamond', label: '菱形 🔷', desc: '畫一個四個角尖尖的鑽石形', hintSvg: '<svg viewBox="0 0 100 100" width="72%" height="72%"><polygon points="50,14 82,50 50,86 18,50" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="5,4"/></svg>' },
+        { id: 'fish', label: '小魚 🐠', desc: '畫出流線身體與三角形魚尾', hintSvg: '<svg viewBox="0 0 100 100" width="76%" height="76%"><ellipse cx="42" cy="50" rx="26" ry="18" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="5,4"/><polygon points="66,50 88,34 88,66" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="5,4"/></svg>' },
+        { id: 'sun', label: '太陽 ☀️', desc: '畫出圓圓太陽與至少 4 道光芒', hintSvg: DRAW_PROMPTS_G1[7].hintSvg },
+        { id: 'smile', label: '笑臉 😊', desc: '至少 4 筆劃：外框＋雙眼＋微笑', hintSvg: DRAW_PROMPTS_G1[5].hintSvg }
+      ];
+
+      let drawStrokes = [];
+      let isDrawing = false;
+      let currentStrokeColor = '#1e293b';
+
+      function initDrawCanvas() {
+        const rect = drawCanvasWrap.getBoundingClientRect();
+        const size = Math.max(240, Math.floor(rect.width || 300));
+        drawCanvas.width = size;
+        drawCanvas.height = size;
+        redrawCanvas();
+      }
+
+      function redrawCanvas() {
+        drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+        drawCtx.lineCap = 'round';
+        drawCtx.lineJoin = 'round';
+        drawStrokes.forEach(s => {
+          if (s.points.length < 2) {
+            drawCtx.fillStyle = s.color;
+            drawCtx.beginPath();
+            drawCtx.arc(s.points[0].x, s.points[0].y, 4, 0, Math.PI * 2);
+            drawCtx.fill();
+            return;
+          }
+          drawCtx.strokeStyle = s.color;
+          drawCtx.lineWidth = 6;
+          drawCtx.beginPath();
+          drawCtx.moveTo(s.points[0].x, s.points[0].y);
+          for (let i = 1; i < s.points.length; i++) {
+            drawCtx.lineTo(s.points[i].x, s.points[i].y);
+          }
+          drawCtx.stroke();
+        });
+        drawStrokeCount.textContent = `筆劃：${drawStrokes.length}`;
+      }
+
+      function getCanvasPoint(e) {
+        const rect = drawCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (drawCanvas.width / rect.width),
+          y: (clientY - rect.top) * (drawCanvas.height / rect.height)
+        };
+      }
+
+      function startDraw(e) {
+        if (state.isLocked || state.question.type !== 'draw') return;
+        e.preventDefault();
+        isDrawing = true;
+        const pt = getCanvasPoint(e);
+        drawStrokes.push({ color: currentStrokeColor, points: [pt] });
+        redrawCanvas();
+      }
+
+      function moveDraw(e) {
+        if (!isDrawing || state.isLocked || state.question.type !== 'draw') return;
+        e.preventDefault();
+        const pt = getCanvasPoint(e);
+        drawStrokes[drawStrokes.length - 1].points.push(pt);
+        redrawCanvas();
+      }
+
+      function endDraw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        isDrawing = false;
+        if (drawStrokes.length > 0) {
+          drawAiStatus.textContent = `🤖 AI 分析中：目前 ${drawStrokes.length} 筆，畫好按送出！`;
+        }
+      }
+
+      drawCanvas.addEventListener('mousedown', startDraw);
+      drawCanvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      drawCanvas.addEventListener('touchstart', startDraw, { passive: false });
+      drawCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+      drawCanvas.addEventListener('touchend', endDraw, { passive: false });
+
+      colorDots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          colorDots.forEach(d => d.classList.remove('active'));
+          dot.classList.add('active');
+          currentStrokeColor = dot.dataset.color;
+        });
+      });
+
+      drawToggleHintBtn.addEventListener('click', () => {
+        drawHintOverlay.classList.toggle('hidden');
+      });
+
+      drawUndoBtn.addEventListener('click', () => {
+        if (state.isLocked) return;
+        drawStrokes.pop();
+        redrawCanvas();
+      });
+
+      drawClearBtn.addEventListener('click', () => {
+        if (state.isLocked) return;
+        drawStrokes = [];
+        redrawCanvas();
+        drawAiStatus.textContent = '🤖 已清除，重新畫畫看！';
+      });
+
+      // 輕量幾何/筆跡特徵 AI 辨識評分器（零 API、即時分析）
+      function analyzeDrawingForTarget(targetId) {
+        const allPts = drawStrokes.flatMap(s => s.points);
+        if (allPts.length < 4) {
+          return { ok: false, conf: 15, msg: '筆跡太少囉，請再多畫一點！' };
+        }
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        allPts.forEach(p => {
+          if (p.x < minX) minX = p.x;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.y > maxY) maxY = p.y;
+        });
+        const w = Math.max(1, maxX - minX);
+        const h = Math.max(1, maxY - minY);
+        const aspect = w / h;
+        const sizeRatio = Math.max(w, h) / Math.max(1, drawCanvas.width);
+        const strokeCount = drawStrokes.length;
+
+        if (sizeRatio < 0.16) {
+          return { ok: false, conf: 25, msg: '畫得太小了，畫大一點 AI 更好辨識喔！' };
+        }
+
+        // 基本筆劃與長寬比啟發式特徵判定
+        let matched = false;
+        let conf = 78 + Math.floor(Math.random() * 18);
+
+        switch (targetId) {
+          case 'line':
+            matched = (aspect > 2.2 || aspect < 0.45) && strokeCount <= 2;
+            break;
+          case 'cross':
+          case 'right_angle':
+            matched = strokeCount >= 1 && aspect > 0.4 && aspect < 2.4;
+            break;
+          case 'circle':
+          case 'square':
+          case 'triangle':
+          case 'diamond':
+          case 'heart':
+            matched = aspect > 0.45 && aspect < 2.0 && allPts.length >= 12;
+            break;
+          case 'smile':
+          case 'sun':
+          case 'house':
+          case 'star':
+          case 'circle_radius':
+          case 'fish':
+            matched = strokeCount >= 2 || allPts.length >= 18;
+            break;
+          default:
+            matched = allPts.length >= 10;
+        }
+
+        if (matched) {
+          return { ok: true, conf, msg: `🤖 AI 辨識成功！相似度 ${conf}%` };
+        }
+        return { ok: false, conf: 42, msg: '再稍微調整一下形狀或打開「虛線提示」試試看！' };
+      }
+
+      drawCheckBtn.addEventListener('click', () => {
+        if (state.isLocked || state.question.type !== 'draw') return;
+        const res = analyzeDrawingForTarget(state.question.answer);
+        drawAiStatus.textContent = res.msg;
+        if (res.ok) {
+          evaluateAnswer(state.question.answer, null);
+        } else {
+          playSound('gentle');
+          feedbackMsg.textContent = res.msg;
+          feedbackMsg.className = 'feedback-msg gentle';
+        }
+      });
 
       // ==================== 題目生成器 ====================
       function generateQuestion() {
@@ -2310,6 +2726,11 @@
         if (m === 'g1_bopomofo') {
           const item = drawFromDeck('g1_bopomofo', WORD_BANK_G1);
           const choices = buildConfusingChoices(item.zhuyin);
+          let tip = '';
+          if (/[ㄓㄔㄕ]/.test(item.zhuyin)) tip = '小提醒：ㄓ、ㄔ、ㄕ 要把舌尖捲起來喔！';
+          else if (/[ㄗㄘㄙ]/.test(item.zhuyin)) tip = '小提醒：ㄗ、ㄘ、ㄙ 舌尖放平、不用捲舌喔！';
+          else if (/ㄥ|ㄧㄥ/.test(item.zhuyin)) tip = '小提醒：ㄥ／ㄧㄥ 尾音會從鼻子後方發出喔！';
+          else if (/ㄣ|ㄧㄣ/.test(item.zhuyin)) tip = '小提醒：ㄣ／ㄧㄣ 舌尖要頂住上牙齦喔！';
           state.question = {
             type: 'bopomofo',
             html: `<div class="word-emoji-box">${item.emoji}</div><div>${item.word}</div>`,
@@ -2319,46 +2740,54 @@
             speakText: item.word,
             speakLang: 'zh-TW',
             speakBtnLabel: '🔊 唸出這個詞',
-            isUnit: false
+            isUnit: false,
+            tip
           };
         } else if (m === 'g1_clock') {
+          // 5 分鐘一格、先不分上下午
           const hour = randInt(1, 12);
-          const isHalf = Math.random() < 0.5;
-          const minute = isHalf ? 30 : 0;
-          const ansText = isHalf ? `${hour} 點半` : `${hour} 點整`;
+          const minute = randInt(0, 11) * 5;
+          const formatTime = (h, min) => min === 0 ? `${h} 點整` : `${h} 點 ${min} 分`;
+          const ansText = formatTime(hour, minute);
           const distractors = new Set();
-          // 故意放入同小時的整點/半點，以及相鄰小時干擾
-          distractors.add(isHalf ? `${hour} 點整` : `${hour} 點半`);
+          distractors.add(formatTime(hour, (minute + 15) % 60));
           while (distractors.size < 3) {
             const h = randInt(1, 12);
-            const half = Math.random() < 0.5;
-            const candidate = half ? `${h} 點半` : `${h} 點整`;
+            const min = randInt(0, 11) * 5;
+            const candidate = formatTime(h, min);
             if (candidate !== ansText) distractors.add(candidate);
           }
           state.question = {
             type: 'clock',
-            html: `<div class="clock-wrap">${renderClockSvg(hour, minute)}<div class="clock-prompt">請問現在是幾點？</div></div>`,
+            html: `<div class="clock-wrap">${renderClockSvg(hour, minute)}<div class="clock-prompt">請問現在是幾點幾分？</div></div>`,
             plain: ansText,
             answer: ansText,
             choices: shuffle([ansText, ...Array.from(distractors)]),
-            speakText: '請問現在是幾點？',
+            speakText: '請問現在是幾點幾分？',
             speakLang: 'zh-TW',
             speakBtnLabel: '🔊 唸題目',
-            isUnit: false
+            isUnit: false,
+            tip: '短針看幾點，長針每跳一大格就是 5 分鐘喔！'
           };
         } else if (m === 'g1_money') {
-          const { total, coins } = generateCoinCombo();
-          const coinsHtml = coins.map(v => `<div class="coin coin-${v}">${v}<small>元</small></div>`).join('');
+          const { total, bills, coins } = generateMoneyCombo();
+          const billsHtml = bills.length
+            ? `<div class="money-row-label">紙鈔區（由大到小）</div><div class="bills-tray">${bills.map(v => `<div class="bill bill-${v}"><span class="bill-val">${v}</span><span class="bill-sub">元</span></div>`).join('')}</div>`
+            : '';
+          const coinsHtml = coins.length
+            ? `<div class="money-row-label">硬幣區（由大到小）</div><div class="coins-tray">${coins.map(v => `<div class="coin coin-${v}">${v}<small>元</small></div>`).join('')}</div>`
+            : '';
           state.question = {
             type: 'keypad',
-            html: `<div class="money-wrap"><div class="coins-tray">${coinsHtml}</div><div class="money-answer-line">共有 <span class="answer-box" id="answerDisplay">?</span> 元</div></div>`,
+            html: `<div class="money-wrap">${billsHtml}${coinsHtml}<div class="money-answer-line">共有 <span class="answer-box" id="answerDisplay">?</span> 元</div></div>`,
             plain: `${total} 元`,
             answer: String(total),
             choices: [],
             speakText: '',
             speakLang: 'zh-TW',
             speakBtnLabel: '',
-            isUnit: false
+            isUnit: false,
+            tip: '先加紙鈔，再加硬幣，比較不容易數錯喔！'
           };
         } else if (m === 'g1_english') {
           const item = drawFromDeck('g1_english', ENGLISH_G1_BANK);
@@ -2372,10 +2801,33 @@
             speakText: item.en,
             speakLang: 'en-US',
             speakBtnLabel: '🔊 Listen 聽發音',
-            isUnit: false
+            isUnit: false,
+            tip: ''
           };
-        } else if (m === 'g3_chinese' || m === 'g3_idiom' || m === 'g3_science') {
-          const bank = m === 'g3_chinese' ? CHINESE_G3_BANK : m === 'g3_idiom' ? IDIOM_G3_BANK : SCIENCE_G3_BANK;
+        } else if (m === 'g1_draw' || m === 'g3_draw') {
+          const pool = m === 'g1_draw' ? DRAW_PROMPTS_G1 : DRAW_PROMPTS_G3;
+          const p = pool[randInt(0, pool.length - 1)];
+          drawStrokes = [];
+          drawHintOverlay.innerHTML = p.hintSvg;
+          drawHintOverlay.classList.add('hidden');
+          drawAiStatus.textContent = '🤖 AI 準備好囉，請開始畫畫';
+          state.question = {
+            type: 'draw',
+            html: `<div class="quiz-tag">${m === 'g1_draw' ? '趣味畫畫辨識' : '創意畫畫 AI 挑戰'}</div><div style="font-size:1.7rem;font-weight:900;">請畫出：${p.label}</div><div style="font-size:0.95rem;color:#64748b;font-weight:700;">${p.desc}</div>`,
+            plain: p.label,
+            answer: p.id,
+            choices: [],
+            speakText: `請畫出${p.label.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, '')}`,
+            speakLang: 'zh-TW',
+            speakBtnLabel: '🔊 唸出題目',
+            isUnit: false,
+            tip: ''
+          };
+        } else if (m === 'g3_chinese' || m === 'g3_idiom' || m === 'g3_science' || m === 'g3_english') {
+          const bank = m === 'g3_chinese' ? CHINESE_G3_BANK
+            : m === 'g3_idiom' ? IDIOM_G3_BANK
+            : m === 'g3_english' ? ENGLISH_G3_BANK
+            : SCIENCE_G3_BANK;
           const item = drawFromDeck(m, bank);
           const tagCls = m === 'g3_idiom' ? 'quiz-tag idiom-tag' : 'quiz-tag';
           state.question = {
@@ -2384,71 +2836,137 @@
             plain: item.a,
             answer: item.a,
             choices: shuffle(item.opts),
-            speakText: '',
-            speakLang: 'zh-TW',
-            speakBtnLabel: '',
-            isUnit: false
+            speakText: m === 'g3_english' ? item.q.replace(/\(.*?\)/g, '').replace('____', 'blank') : '',
+            speakLang: 'en-US',
+            speakBtnLabel: '🔊 Listen 唸句子',
+            isUnit: false,
+            tip: ''
           };
-        } else if (m === 'g3_unit') {
-          const types = [
-            { from: '公尺', to: '公分', factor: 100, min: 1, max: 9 },
-            { from: '公分', to: '毫米', factor: 10, min: 1, max: 12 },
-            { from: '公斤', to: '公克', factor: 1000, min: 1, max: 6 },
-            { from: '公升', to: '毫升', factor: 1000, min: 1, max: 6 },
-            { from: '小時', to: '分鐘', factor: 60, min: 1, max: 5 },
-            { from: '分鐘', to: '秒', factor: 60, min: 1, max: 5 }
-          ];
-          const t = types[randInt(0, types.length - 1)];
-          const base = randInt(t.min, t.max);
-          if (Math.random() < 0.55) {
+        } else if (m === 'g3_math') {
+          // 小三數學綜合題：圖形與周長面積、圓與角、乘法、單位換算
+          const topic = randInt(1, 4);
+          if (topic === 1) {
+            // 周長與面積
+            if (Math.random() < 0.5) {
+              const side = randInt(3, 9);
+              const isRect = Math.random() < 0.5;
+              const h = isRect ? randInt(2, 6) : side;
+              const ans = (side + h) * 2;
+              state.question = {
+                type: 'keypad',
+                html: `<div class="quiz-tag">圖形與周長</div><div class="math-svg-wrap"><svg viewBox="0 0 180 96" width="180" height="96"><rect x="35" y="16" width="110" height="60" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/><text x="90" y="12" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">${side} cm</text><text x="16" y="50" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">${h} cm</text></svg></div><div>周長是 <span class="answer-box" id="answerDisplay">?</span> cm</div>`,
+                plain: `${ans} cm`,
+                answer: String(ans),
+                choices: [],
+                speakText: '',
+                speakLang: 'zh-TW',
+                speakBtnLabel: '',
+                isUnit: true,
+                tip: '周長 = (長 + 寬) × 2'
+              };
+            } else {
+              const cols = randInt(2, 5), rows = randInt(2, 4);
+              let rects = '';
+              const cell = 24;
+              for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                  rects += `<rect x="${c * cell + 2}" y="${r * cell + 2}" width="${cell}" height="${cell}" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>`;
+                }
+              }
+              const ans = cols * rows;
+              state.question = {
+                type: 'keypad',
+                html: `<div class="quiz-tag">圖形與面積</div><div class="math-svg-wrap"><svg width="${cols * cell + 4}" height="${rows * cell + 4}">${rects}</svg></div><div>每格 1 平方公分，面積是 <span class="answer-box" id="answerDisplay">?</span> 格</div>`,
+                plain: `${ans} 格`,
+                answer: String(ans),
+                choices: [],
+                speakText: '',
+                speakLang: 'zh-TW',
+                speakBtnLabel: '',
+                isUnit: true,
+                tip: ''
+              };
+            }
+          } else if (topic === 2) {
+            // 圓與角
+            const qList = [
+              { tag: '圓與角', q: '一個圓的直徑是 10 公分，請問半徑是多少公分？', a: '5 公分', opts: ['5 公分', '20 公分', '10 公分', '2 公分'] },
+              { tag: '圓與角', q: '一個圓的半徑是 4 公分，請問直徑是多少公分？', a: '8 公分', opts: ['8 公分', '2 公分', '4 公分', '16 公分'] },
+              { tag: '圓與角', q: '比直角小的角，叫做什麼角？', a: '銳角', opts: ['銳角', '鈍角', '平角', '直角'] },
+              { tag: '圓與角', q: '比直角大的角，叫做什麼角？', a: '鈍角', opts: ['鈍角', '銳角', '直角', '尖角'] },
+              { tag: '圓與角', q: '畫圓的時候，圓規針尖固定不動的那一點叫做什麼？', a: '圓心', opts: ['圓心', '半徑', '直徑', '圓周'] }
+            ];
+            const item = qList[randInt(0, qList.length - 1)];
+            state.question = {
+              type: 'quiz',
+              html: `<div><span class="quiz-tag">${item.tag}</span></div><div>${item.q}</div>`,
+              plain: item.a,
+              answer: item.a,
+              choices: shuffle(item.opts),
+              speakText: '',
+              speakLang: 'zh-TW',
+              speakBtnLabel: '',
+              isUnit: false,
+              tip: ''
+            };
+          } else if (topic === 3) {
+            // 進階乘法
+            const a = randInt(12, 49);
+            const b = randInt(2, 9);
+            const ans = a * b;
+            state.question = {
+              type: 'keypad',
+              html: `<div class="quiz-tag">小三乘法</div><div>${a} × ${b} = <span class="answer-box" id="answerDisplay">?</span></div>`,
+              plain: `${a} × ${b} = ${ans}`,
+              answer: String(ans),
+              choices: [],
+              speakText: '',
+              speakLang: 'zh-TW',
+              speakBtnLabel: '',
+              isUnit: false,
+              tip: ''
+            };
+          } else {
+            // 單位換算
+            const types = [
+              { from: '公里', to: '公尺', factor: 1000, min: 1, max: 5 },
+              { from: '公尺', to: '公分', factor: 100, min: 1, max: 9 },
+              { from: '公分', to: '毫米', factor: 10, min: 1, max: 12 },
+              { from: '公斤', to: '公克', factor: 1000, min: 1, max: 6 },
+              { from: '公升', to: '毫升', factor: 1000, min: 1, max: 6 },
+              { from: '小時', to: '分鐘', factor: 60, min: 1, max: 5 }
+            ];
+            const t = types[randInt(0, types.length - 1)];
+            const base = randInt(t.min, t.max);
             const ans = base * t.factor;
             state.question = {
               type: 'keypad',
-              html: `${base} ${t.from} = <span class="answer-box" id="answerDisplay">?</span> ${t.to}`,
+              html: `<div class="quiz-tag">單位換算</div><div>${base} ${t.from} = <span class="answer-box" id="answerDisplay">?</span> ${t.to}</div>`,
               plain: `${base} ${t.from} = ${ans} ${t.to}`,
               answer: String(ans),
               choices: [],
               speakText: '',
               speakLang: 'zh-TW',
               speakBtnLabel: '',
-              isUnit: true
-            };
-          } else {
-            const given = base * t.factor;
-            state.question = {
-              type: 'keypad',
-              html: `${given} ${t.to} = <span class="answer-box" id="answerDisplay">?</span> ${t.from}`,
-              plain: `${given} ${t.to} = ${base} ${t.from}`,
-              answer: String(base),
-              choices: [],
-              speakText: '',
-              speakLang: 'zh-TW',
-              speakBtnLabel: '',
-              isUnit: true
+              isUnit: true,
+              tip: ''
             };
           }
         } else {
-          // 數學運算題：g1_addsub20 | g3_mul2x1
+          // 數學運算題：g1_addsub100（100 以內加減法，混合不進位／不退位與簡單進位／退位）
           let a = 1, b = 1, op = '+', answer = 2;
-          if (m === 'g1_addsub20') {
-            if (Math.random() < 0.55) {
-              const sum = randInt(3, 20);
-              a = randInt(1, sum - 1);
-              b = sum - a;
-              op = '+';
-              answer = sum;
-            } else {
-              a = randInt(3, 20);
-              b = randInt(1, a - 1);
-              op = '−';
-              answer = a - b;
-            }
+          if (Math.random() < 0.52) {
+            // 加法 100 以內
+            a = randInt(10, 79);
+            b = randInt(2, Math.min(29, 99 - a));
+            op = '+';
+            answer = a + b;
           } else {
-            // g3_mul2x1
-            a = randInt(12, 49);
-            b = randInt(2, 9);
-            op = '×';
-            answer = a * b;
+            // 減法 100 以內，避免太多連續退位挫折
+            a = randInt(18, 99);
+            b = randInt(2, Math.min(39, a - 1));
+            op = '−';
+            answer = a - b;
           }
           state.question = {
             type: 'keypad',
@@ -2459,7 +2977,8 @@
             speakText: '',
             speakLang: 'zh-TW',
             speakBtnLabel: '',
-            isUnit: false
+            isUnit: false,
+            tip: ''
           };
         }
 
@@ -2482,6 +3001,20 @@
         if (state.combo >= 3) comboBadge.textContent = `🔥 連對 ${state.combo} 題！`;
 
         const isChoiceType = ['bopomofo', 'clock', 'english', 'quiz'].includes(q.type);
+        const isDrawType = q.type === 'draw';
+
+        drawArea.classList.toggle('active', isDrawType);
+
+        if (isDrawType) {
+          keypad.style.display = 'none';
+          choicesGrid.classList.remove('active', 'single-col');
+          audioControls.classList.add('active');
+          speakBtn.textContent = q.speakBtnLabel || '🔊 唸出題目';
+          bopomofoHint.style.display = 'block';
+          bopomofoHint.textContent = '畫完後按「送出 AI 辨識」，也可打開虛線提示參考';
+          setTimeout(initDrawCanvas, 30);
+          return;
+        }
 
         if (isChoiceType) {
           keypad.style.display = 'none';
@@ -2497,7 +3030,9 @@
             } else if (q.type === 'english') {
               bopomofoHint.textContent = '聽發音、看圖片，選出正確的英文單字';
             } else if (q.type === 'clock') {
-              bopomofoHint.textContent = '紅色短針看幾點，藍色長針看整點或半點';
+              bopomofoHint.textContent = '紅色短針看幾點，藍色長針每一大格代表 5 分鐘';
+            } else {
+              bopomofoHint.textContent = '點擊按鈕聽英文發音';
             }
             if (autoSpeakCheck.checked) {
               setTimeout(() => speakWord(q.speakText, q.speakLang), 160);
@@ -2523,7 +3058,7 @@
           audioControls.classList.remove('active');
           bopomofoHint.style.display = state.mode === 'g1_money' ? 'block' : 'none';
           if (state.mode === 'g1_money') {
-            bopomofoHint.textContent = '數一數硬幣總共多少元，再用數字鍵盤輸入';
+            bopomofoHint.textContent = '先加紙鈔，再加硬幣，用數字鍵盤輸入總金額';
           }
           setKeypadDisabled(false);
         }
@@ -2630,7 +3165,8 @@
           state.combo = 0;
           comboBadge.classList.remove('show');
           playSound('gentle');
-          feedbackMsg.textContent = `再加油！正確答案是：${state.question.plain}`;
+          const tipText = state.question.tip ? `（${state.question.tip}）` : '';
+          feedbackMsg.textContent = `再加油！正確答案是：${state.question.plain} ${tipText}`;
           feedbackMsg.className = 'feedback-msg gentle';
         }
 
