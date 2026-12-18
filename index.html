@@ -3285,16 +3285,17 @@
           return { score: 12, guess: '筆畫太小了，再畫大一點！', hint: target.tip };
         }
 
-        const closedStrokes = infos.filter(s => s.isClosed);
-        const largeClosed = closedStrokes.filter(s => s.diag > 55);
-        let score = 20;
+        // 放寬封閉圖形判定：滑鼠手繪只要夠大、點數夠多也算完整圖形
+        const closedStrokes = infos.filter(s => s.isClosed || s.diag > 65);
+        const largeClosed = closedStrokes.filter(s => s.diag > 45);
+        let score = 28;
 
         // 基礎筆畫數量加分
-        if (drawStrokes.length >= target.minStrokes) score += 22;
-        else score += Math.round((drawStrokes.length / target.minStrokes) * 18);
+        if (drawStrokes.length >= target.minStrokes) score += 24;
+        else score += Math.round((drawStrokes.length / target.minStrokes) * 20);
 
         // 畫幅大小適中加分
-        if (global.w > 70 && global.h > 70) score += 15;
+        if (global.w > 60 && global.h > 60) score += 18;
 
         // 依據不同圖形規則進行結構特徵驗證
         switch (target.rule) {
